@@ -5,6 +5,26 @@ import format from './format/index.js'
 // return the nth elem of a doc
 export const getNth = (doc, n) => (typeof n === 'number' ? doc.eq(n) : doc)
 
+// accept a number, or an italian number as a string - 'otto' or '8'
+const toNum = function (view, n) {
+  if (typeof n !== 'string') {
+    return n
+  }
+  const m = view.fromText(n).numbers()
+  // the whole string must be one number
+  if (m.length !== 1 || m.text('normal') !== m.all().text('normal')) {
+    return null
+  }
+  const num = parse(m).num
+  return typeof num === 'number' && !isNaN(num) ? num : null
+}
+
+// the new text has its own sign, so remove one left in the punctuation - '-|3,5'
+const dropSign = function (val) {
+  const term = val.docs[0][0]
+  term.pre = term.pre.replace(/[-−]$/, '')
+}
+
 const api = function (View) {
   /**   */
   class Numbers extends View {
@@ -13,15 +33,20 @@ const api = function (View) {
       this.viewType = 'Numbers'
     }
     parse(n) {
-      return getNth(this, n).map(parse)
+      return getNth(this, n).map(parse, [])
     }
     get(n) {
-      return getNth(this, n).map(parse).map(o => o.num)
+      return getNth(this, n).map(parse, []).map(o => o.num)
     }
-    json(n) {
+    json(opts, n) {
+      // support .json(n) and .json(opts, n)
+      if (typeof opts === 'number') {
+        n = opts
+        opts = undefined
+      }
       const doc = getNth(this, n)
       return doc.map(p => {
-        const json = p.toView().json(n)[0]
+        const json = p.toView().json(opts)[0] || {}
         const parsed = parse(p)
         json.number = {
           prefix: parsed.prefix,
@@ -56,6 +81,7 @@ const api = function (View) {
         const fmt = val.has('#Ordinal') ? 'Ordinal' : 'Cardinal'
         const str = format(obj, fmt)
         if (str) {
+          dropSign(val)
           val.replaceWith(str, { tags: true })
           val.tag('NumericValue')
         }
@@ -71,12 +97,14 @@ const api = function (View) {
           return val
         }
         const obj = parse(val)
-        if (obj.num === null) {
+        // there are no words for '3,5'
+        if (obj.num === null || !Number.isInteger(obj.num)) {
           return val
         }
         const fmt = val.has('#Ordinal') ? 'TextOrdinal' : 'TextCardinal'
         const str = format(obj, fmt)
         if (str) {
+          dropSign(val)
           val.replaceWith(str, { tags: true })
           val.tag('TextValue')
         }
@@ -98,6 +126,7 @@ const api = function (View) {
         const fmt = val.has('#TextValue') ? 'TextCardinal' : 'Cardinal'
         const str = format(obj, fmt)
         if (str) {
+          dropSign(val)
           val.replaceWith(str, { tags: true })
           val.tag('Cardinal')
         }
@@ -119,6 +148,7 @@ const api = function (View) {
         const fmt = val.has('#TextValue') ? 'TextOrdinal' : 'Ordinal'
         const str = format(obj, fmt)
         if (str) {
+          dropSign(val)
           val.replaceWith(str, { tags: true })
           val.tag('Ordinal')
         }
@@ -160,8 +190,9 @@ const api = function (View) {
       if (n === undefined) {
         return this // don't bother
       }
-      if (typeof n === 'string') {
-        n = parse(n).num
+      n = toNum(this, n)
+      if (typeof n !== 'number') {
+        return this // not a number
       }
       const m = this
       const res = m.map((val) => {
@@ -174,12 +205,9 @@ const api = function (View) {
         if (val.has('#TextValue')) {
           fmt = val.has('#Ordinal') ? 'TextOrdinal' : 'TextCardinal'
         }
-        let str = format(obj, fmt)
-        // add commas to number
-        if (obj.hasComma && fmt === 'Cardinal') {
-          str = Number(str).toLocaleString()
-        }
+        const str = format(obj, fmt)
         if (str) {
+          dropSign(val)
           val = val.not('#Currency')
           val.replaceWith(str, { tags: true })
           // handle plural/singular unit
@@ -193,8 +221,9 @@ const api = function (View) {
       if (!n) {
         return this // don't bother
       }
-      if (typeof n === 'string') {
-        n = parse(n).num
+      n = toNum(this, n)
+      if (typeof n !== 'number' || n === 0) {
+        return this // not a number
       }
       const m = this
       const res = m.map((val) => {
@@ -209,6 +238,7 @@ const api = function (View) {
         }
         const str = format(obj, fmt)
         if (str) {
+          dropSign(val)
           val.replaceWith(str, { tags: true })
           // handle plural/singular unit
           // agreeUnits(agree, val, obj)
@@ -219,6 +249,10 @@ const api = function (View) {
     }
     /** decrease each number by n*/
     subtract(n, agree) {
+      n = toNum(this, n)
+      if (typeof n !== 'number') {
+        return this // not a number
+      }
       return this.add(n * -1, agree)
     }
     /** increase each number by 1 */

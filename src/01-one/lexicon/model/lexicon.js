@@ -3,6 +3,7 @@ import { unpack } from 'efrt'
 import verbs from '../methods/verbs/index.js'
 import adjective from '../methods/adjectives/index.js'
 import misc from './misc.js'
+import { properNouns } from 'compromise/shared'
 // import models from '../methods/models.js'
 
 const tagMap = {
@@ -15,48 +16,65 @@ const tagMap = {
 }
 
 let words = {}
+// every form of every adjective, even the ones that lose their place in the lexicon to a noun - 'pubblico', 'dolce'
+const adjForms = new Set()
+
+// a bare 'Verb' says less than a conjugation does - 'faranno'
+// .. and so does a tense with no person - 'sapevo'
+const bare = new Set(['Verb', 'PastTense', 'PresentTense'])
+const isEmpty = (w) => !words[w] || bare.has(words[w])
+
+// these are nothing else - (but 'abbi' is also in our list of names)
+const ownImperatives = new Set(['sii', 'abbi', 'sappi', 'vogli'])
 
 const addVerbs = function (w) {
   // do present-tense
   let res = verbs.toPresent(w)
   Object.keys(res).forEach((k) => {
-    if (!words[res[k]]) {
+    if (isEmpty(res[k])) {
       words[res[k]] = [tagMap[k], 'PresentTense']
     }
   })
   // past-tense
   res = verbs.toPast(w)
   Object.keys(res).forEach((k) => {
-    if (!words[res[k]]) {
+    if (isEmpty(res[k])) {
       words[res[k]] = [tagMap[k], 'PastTense']
     }
   })
   // future-tense
   res = verbs.toFuture(w)
   Object.keys(res).forEach((k) => {
-    if (!words[res[k]]) {
+    if (isEmpty(res[k])) {
       words[res[k]] = [tagMap[k], 'FutureTense']
     }
   })
   // conditonal
   res = verbs.toConditional(w)
   Object.keys(res).forEach((k) => {
-    if (!words[res[k]]) {
+    if (isEmpty(res[k])) {
       words[res[k]] = [tagMap[k], 'ConditionalVerb']
     }
   })
   // imperfect
   res = verbs.toImperfect(w)
   Object.keys(res).forEach((k) => {
-    if (!words[res[k]]) {
+    if (isEmpty(res[k])) {
       words[res[k]] = [tagMap[k], 'ImperfectVerb']
     }
   })
   // imperfect
   res = verbs.toSubjunctive(w)
   Object.keys(res).forEach((k) => {
-    if (!words[res[k]]) {
+    if (isEmpty(res[k])) {
       words[res[k]] = [tagMap[k], 'Subjunctive']
+    }
+  })
+  // imperatives are present-tense forms, but for a few - 'sii', 'abbi', 'sappi'
+  res = verbs.toImperative(w)
+  ;['second', 'secondPlural'].forEach((k) => {
+    if (res[k] && !/'/.test(res[k]) && (isEmpty(res[k]) || ownImperatives.has(res[k]))) {
+      words[res[k]] = ['Imperative']
     }
   })
   // gerunds
@@ -107,16 +125,21 @@ tagList.forEach((tag) => {
     if (tag === 'MaleAdjective' || tag === 'Adjective') {
       let adj = adjective.toFemale(w)
       words[adj] = words[adj] || 'FemaleAdjective'
+      adjForms.add(w).add(adj)
       adj = adjective.toPlural(w)
       words[adj] = words[adj] || 'PluralAdjective'
+      adjForms.add(adj)
       adj = adjective.toFemalePlural(w)
       words[adj] = words[adj] || 'FemaleAdjective'
+      adjForms.add(adj)
     }
     if (tag === 'FemaleAdjective') {
       let adj = adjective.fromFemale(w)
       words[adj] = words[adj] || 'MaleAdjective'
+      adjForms.add(w).add(adj)
       adj = adjective.toPlural(w)
       words[adj] = words[adj] || 'PluralAdjective'
+      adjForms.add(adj)
     }
     if (tag === 'Infinitive') {
       addVerbs(w)
@@ -138,7 +161,23 @@ tagList.forEach((tag) => {
 //   })
 // })
 
+// first-names, even the ones that lose their place in the lexicon to another word - 'Luca', 'Rosa'
+const names = new Set()
+const nameTags = ['FirstName', 'MaleName', 'FemaleName']
+nameTags.forEach((tag) => {
+  Object.keys(unpack(lexData[tag] || '')).forEach((w) => names.add(w))
+  Object.keys(unpack(properNouns[tag] || '')).forEach((w) => names.add(w))
+})
+
 words = Object.assign({}, words, misc)
 // console.log(Object.keys(lexicon).length.toLocaleString(), 'words')
 // console.log(words['dice'])
+// names of people and places, shared by every language - our own words win
+Object.keys(properNouns).forEach(tag => {
+  Object.keys(unpack(properNouns[tag])).forEach(w => {
+    words[w] = words[w] || tag
+  })
+})
+
+export { names, adjForms }
 export default words

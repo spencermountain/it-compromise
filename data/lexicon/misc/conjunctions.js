@@ -1,6 +1,5 @@
 export default [
   'e',//and
-  'anche',//also
   'inoltre',//besides
   'né',//nor
   'o',//or
@@ -35,8 +34,6 @@ export default [
   'dunque',//therefor
   'tuttavia',//nevertheless
   'pure',//also
-  'grazie a',//thanks to
-  'a causa di',//because of
   'anzi',//actually
   'piuttosto che',//rather than
   'anziché',//rather than

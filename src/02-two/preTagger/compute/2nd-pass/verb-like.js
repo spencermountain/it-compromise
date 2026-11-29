@@ -17,13 +17,19 @@ const verbLike = function (terms, i, world) {
   if (pre) {
     const base = term.normal.slice(pre[0].length)
     const lexicon = world.model.one.lexicon || {}
-    if (base.length > 3 && lexicon[base] !== undefined) {
+    // (only our own words - 'constructor' is on every object)
+    if (base.length > 3 && Object.prototype.hasOwnProperty.call(lexicon, base)) {
       setTag([term], lexicon[base], world, false, '2-prefix-compound')
       return true
     }
   }
   if (cliticInfinitive.test(term.normal)) {
     setTag([term], 'Infinitive', world, false, '2-clitic-infinitive')
+    return true
+  }
+  // '-iere' is a noun, of a job or a thing - 'cameriere', 'bicchiere', 'quartiere'
+  if (/iere$/.test(term.normal)) {
+    setTag([term], ['Noun', 'MaleNoun', 'Singular'], world, false, '2-iere-noun')
     return true
   }
   if (infinitive.test(term.normal)) {

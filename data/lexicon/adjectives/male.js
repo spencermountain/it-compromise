@@ -509,7 +509,6 @@ export default [
   'onesto',
   'onomastico',
   'onorario',
-  'operaio',
   'operativo',
   'opportuno',
   'opposto',
@@ -1447,4 +1446,6 @@ export default [
   "vuoto",
   "zoppo",
 
+  // 'capelli ricci', 'acqua frizzante', 'una terrazza panoramica'
+  'riccio', 'frizzante', 'panoramico', 'limpido',
 ]

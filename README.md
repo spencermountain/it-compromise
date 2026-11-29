@@ -47,6 +47,14 @@ doc.match('#Noun').json()
 // [{text:'autoradio'}, {text:'mano'}]
 ```
 
+### Documentazione
+
+- [Introduzione](./docs/index.md)
+- [Set di tag](./docs/tagset.md)
+- [Sintassi dei pattern](./docs/match.md)
+- [API](./docs/api.md)
+- [Contribuire](./docs/contributing.md)
+
 <!-- spacer -->
 <img height="15px" src="https://user-images.githubusercontent.com/399657/68221862-17ceb980-ffb8-11e9-87d4-7b30b6488f16.png"/>
 
@@ -186,7 +194,6 @@ _(match methods use the [match-syntax](https://docs.compromise.cool/compromise-m
 _(these methods are on the main `nlp` object)_
 
 - **[nlp.tokenize(str)](https://observablehq.com/@spencermountain/compromise-tokenization)** - parse text without running POS-tagging
-- **[nlp.lazy(str, match)](https://observablehq.com/@spencermountain/compromise-performance)** - scan through a text with minimal analysis
 - **[nlp.plugin({})](https://observablehq.com/@spencermountain/compromise-constructor-methods)** - mix in a compromise-plugin
 - **[nlp.parseMatch(str)](https://observablehq.com/@spencermountain/compromise-constructor-methods)** - pre-parse any match statements into json
 - **[nlp.world()](https://observablehq.com/@spencermountain/compromise-constructor-methods)** - grab or change library internals
@@ -250,6 +257,30 @@ doc.has('{guidare} al #Noun')
 <div align="right">
   <a href="https://docs.compromise.cool/compromise-root">root docs</a>
 </div>
+<!-- spacer -->
+<img height="85px" src="https://user-images.githubusercontent.com/399657/68221862-17ceb980-ffb8-11e9-87d4-7b30b6488f16.png"/>
+
+### Tempi verbali
+
+può cambiare il tempo dei verbi, mantenendo la persona
+
+```js
+let doc = nlp('io parlo italiano e lei mangia il pane')
+doc.verbs().toPastTense()
+doc.text()
+// 'io parlavo italiano e lei mangiava il pane'
+
+doc.verbs().toFutureTense()
+doc.text()
+// 'io parlerò italiano e lei mangerà il pane'
+
+doc.verbs().toPresentTense()
+doc.text()
+// 'io parlo italiano e lei mangia il pane'
+```
+
+`.toPastTense()` usa l'imperfetto - i verbi al passato prossimo o al passato remoto sono già al passato, e non cambiano.
+
 <!-- spacer -->
 <img height="85px" src="https://user-images.githubusercontent.com/399657/68221862-17ceb980-ffb8-11e9-87d4-7b30b6488f16.png"/>
 

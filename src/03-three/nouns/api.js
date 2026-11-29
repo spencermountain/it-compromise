@@ -11,6 +11,40 @@ const getRoot = function (m) {
   return str
 }
 
+// the noun of an elision has no text of its own - "l'amica"
+const getText = function (m, fmt) {
+  return m.text(fmt) || m.docs[0][0].implicit || ''
+}
+
+// ..it is written inside its article
+const replace = function (m, str) {
+  const term = m.docs[0][0]
+  if (term.text || !term.implicit) {
+    return m.replaceWith(str)
+  }
+  const [n, i] = m.fullPointer[0]
+  const host = m.document[n].slice(0, i).reverse().find((t) => t.text)
+  if (host) {
+    host.text = host.text.replace(/(['’]).*$/, '$1' + str)
+    host.normal = host.normal.replace(/'.*$/, "'" + str)
+    term.implicit = str
+    term.machine = str
+    delete term.root
+  }
+  return m
+}
+
+// a hint for the inflector - 'la turista' vs 'il turista'
+const getGender = function (m) {
+  if (m.has('#FemaleNoun')) {
+    return 'f'
+  }
+  if (m.has('#MaleNoun')) {
+    return 'm'
+  }
+  return undefined
+}
+
 const api = function (View) {
   class Nouns extends View {
     constructor(document, pointer, groups) {
@@ -20,11 +54,11 @@ const api = function (View) {
     conjugate(n) {
       const methods = this.methods.two.transform.noun
       return getNth(this, n).map(m => {
-        const str = m.text()
+        const str = getText(m)
         if (m.has('#PluralNoun')) {
           return {
             plural: str,
-            singular: methods.fromPlural(str)
+            singular: methods.fromPlural(str, getGender(m))
           }
         }
         if (m.has('#Uncountable')) {
@@ -35,7 +69,7 @@ const api = function (View) {
         }
         return {
           singular: str,
-          plural: methods.toPlural(str)
+          plural: methods.toPlural(str, getGender(m))
         }
       }, [])
     }
@@ -46,16 +80,19 @@ const api = function (View) {
       const methods = this.methods.two.transform.noun
       return getNth(this, n).if('#Singular').map(m => {
         const str = getRoot(m)
-        const plural = methods.toPlural(str)
-        return m.replaceWith(plural)
+        const plural = methods.toPlural(str, getGender(m))
+        replace(m, plural)
+        return m.tag('PluralNoun', 'toPlural')
       })
     }
     toSingular(n) {
       const methods = this.methods.two.transform.noun
       return getNth(this, n).if('#PluralNoun').map(m => {
-        const str = getRoot(m)
-        const singular = methods.fromPlural(str)
-        return m.replaceWith(singular)
+        // nb: the root of a plural noun is already singular - so use the word itself
+        const str = getText(m, 'normal')
+        const singular = methods.fromPlural(str, getGender(m))
+        replace(m, singular)
+        return m.tag('Singular', 'toSingular')
       })
     }
   }

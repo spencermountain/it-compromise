@@ -36,7 +36,6 @@ export default [
   'qualcuno',// someone
   'ognuno',// each one
   'chiunque',// anyone
-  'così',
   'quale',
   'ne'
 ]

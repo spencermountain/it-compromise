@@ -38,6 +38,7 @@ import adverbs from './misc/adverbs.js'
 import conjunctions from './misc/conjunctions.js'
 import currencies from './misc/currencies.js'
 import expressions from './misc/expressions.js'
+import questionWords from './misc/questionWords.js'
 import determiners from './misc/determiners.js'
 import prepositions from './misc/prepositions.js'
 //add-in the generic, flat word-lists.
@@ -45,6 +46,7 @@ import prepositions from './misc/prepositions.js'
 //function-words and closed classes first, proper-noun lists last,
 //so 'sei'(essere) is never clobbered by 'sei'(six), or 'mia' by the name Mia.
 const data = [
+  [questionWords, 'QuestionWord'],
   [determiners, 'Determiner'],
   [prepositions, 'Preposition'],
   [pronouns, 'Pronoun'],

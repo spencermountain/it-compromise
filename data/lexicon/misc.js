@@ -1,5 +1,5 @@
 const pr = ['Pronoun', 'Possessive']
-import aux from './aux.js'
+import aux from './auxiliary.js'
 
 const misc = {
 
@@ -50,6 +50,9 @@ const misc = {
   'niente': 'Negative',// (nothing)
   'nulla': 'Negative',// (nothing)
   'mai': 'Negative',// (never)
+  'neanche': 'Negative',// (not even)
+  'nemmeno': 'Negative',
+  'neppure': 'Negative',
 
 
 

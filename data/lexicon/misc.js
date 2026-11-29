@@ -1,5 +1,5 @@
 const pr = ['Pronoun', 'Possessive']
-import aux from './aux.js'
+import aux from './auxiliary.js'
 
 const misc = {
 

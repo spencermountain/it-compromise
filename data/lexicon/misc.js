@@ -50,6 +50,9 @@ const misc = {
   'niente': 'Negative',// (nothing)
   'nulla': 'Negative',// (nothing)
   'mai': 'Negative',// (never)
+  'neanche': 'Negative',// (not even)
+  'nemmeno': 'Negative',
+  'neppure': 'Negative',
 
 
 

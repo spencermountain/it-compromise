@@ -4,9 +4,12 @@ const periodAcronym = /([A-ZÄÖÜ]\.)+[A-ZÄÖÜ]?,?$/
 const noPeriodAcronym = /[A-ZÄÖÜ]{2,}('s|,)?$/
 const lowerCaseAcronym = /([a-zäöü]\.)+[a-zäöü]\.?$/
 
+// 'E poi?', 'A domani', 'I gatti', 'O questo o quello'
 const oneLetterWord = {
   I: true,
   A: true,
+  E: true,
+  O: true,
 }
 // just uppercase acronyms, no periods - 'UNOCHA'
 const isNoPeriodAcronym = function (term, model) {
@@ -19,7 +22,7 @@ const isNoPeriodAcronym = function (term, model) {
   if (str.length > 5) {
     return false
   }
-  // 'I' is not a acronym
+  // 'E' is not an acronym
   if (oneLetterWord.hasOwnProperty(str)) {
     return false
   }

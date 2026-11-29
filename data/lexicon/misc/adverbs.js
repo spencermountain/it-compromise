@@ -92,7 +92,6 @@ export default [
   "intanto",
   "dietro",
   "tutto",
-  "sì",
   "perché",
   "là",
   "ancor",
@@ -107,10 +106,6 @@ export default [
   "attraverso",
 
   "adesso",
-  "stasera",
-  "stamattina",
-  "stanotte",
-  "dopodomani",
   "ecco",
   "davvero",
   "purtroppo",

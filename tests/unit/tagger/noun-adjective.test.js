@@ -47,7 +47,7 @@ test('adjective beside a noun stays an adjective:', function (t) {
     ['il vino rosso è caro', '#Determiner #Noun #Adjective #Verb #Adjective'],
     // no determiner right before it
     ['la casa è grande', '#Determiner #Noun #Verb #Adjective'],
-    ['questo è bello', '#Determiner #Verb #Adjective'],
+    ['questo è bello', '#Pronoun #Verb #Adjective'],
     ['la più bella del mondo', '#Determiner #Adverb #Adjective'],
     ['sono tutti felici', '#Verb tutti #Adjective'],
     ['voglio quello rosso', '#Verb quello #Adjective'],

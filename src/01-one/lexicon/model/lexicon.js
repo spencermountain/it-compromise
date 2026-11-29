@@ -16,6 +16,8 @@ const tagMap = {
 }
 
 let words = {}
+// every form of every adjective, even the ones that lose their place in the lexicon to a noun - 'pubblico', 'dolce'
+const adjForms = new Set()
 
 // a bare 'Verb' says less than a conjugation does - 'faranno'
 // .. and so does a tense with no person - 'sapevo'
@@ -123,16 +125,21 @@ tagList.forEach((tag) => {
     if (tag === 'MaleAdjective' || tag === 'Adjective') {
       let adj = adjective.toFemale(w)
       words[adj] = words[adj] || 'FemaleAdjective'
+      adjForms.add(w).add(adj)
       adj = adjective.toPlural(w)
       words[adj] = words[adj] || 'PluralAdjective'
+      adjForms.add(adj)
       adj = adjective.toFemalePlural(w)
       words[adj] = words[adj] || 'FemaleAdjective'
+      adjForms.add(adj)
     }
     if (tag === 'FemaleAdjective') {
       let adj = adjective.fromFemale(w)
       words[adj] = words[adj] || 'MaleAdjective'
+      adjForms.add(w).add(adj)
       adj = adjective.toPlural(w)
       words[adj] = words[adj] || 'PluralAdjective'
+      adjForms.add(adj)
     }
     if (tag === 'Infinitive') {
       addVerbs(w)
@@ -154,6 +161,14 @@ tagList.forEach((tag) => {
 //   })
 // })
 
+// first-names, even the ones that lose their place in the lexicon to another word - 'Luca', 'Rosa'
+const names = new Set()
+const nameTags = ['FirstName', 'MaleName', 'FemaleName']
+nameTags.forEach((tag) => {
+  Object.keys(unpack(lexData[tag] || '')).forEach((w) => names.add(w))
+  Object.keys(unpack(properNouns[tag] || '')).forEach((w) => names.add(w))
+})
+
 words = Object.assign({}, words, misc)
 // console.log(Object.keys(lexicon).length.toLocaleString(), 'words')
 // console.log(words['dice'])
@@ -164,4 +179,5 @@ Object.keys(properNouns).forEach(tag => {
   })
 })
 
+export { names, adjForms }
 export default words

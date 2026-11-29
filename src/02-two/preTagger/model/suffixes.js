@@ -213,6 +213,13 @@ export default [
     pica: jj,
     sima: jj,
     iosa: jj,
+    losa: jj, //scivolosa
+    nosa: jj, //luminosa
+    rosa: jj, //generosa
+    mosa: jj, //famosa
+    dosa: jj, //fangosa
+    gosa: jj,
+    uosa: jj, //affettuosa
     tosa: jj,
     siva: jj,
     nghe: jj,
@@ -229,6 +236,9 @@ export default [
     dese: jj,
     lese: jj,
     iose: jj,
+    lose: jj,
+    mose: jj,
+    gose: jj,
     nose: jj,
     rose: jj,
     tose: jj,
@@ -244,10 +254,24 @@ export default [
     timi: jj,
     iori: jj,
     rosi: jj,
+    losi: jj,
+    nosi: jj,
+    iosi: jj,
+    uosi: jj,
     sivi: jj,
     gico: jj,
     tico: jj,
     lido: jj,
+    // 'limpido', 'timido', 'rigido', 'morbido', 'nitido', 'torrido', 'fluido', 'livido', 'placido'
+    pido: jj,
+    mido: jj,
+    gido: jj,
+    bido: jj,
+    tido: jj,
+    rido: jj,
+    uido: jj,
+    vido: jj,
+    cido: jj,
     anea: jj,
 
     teca: nn,

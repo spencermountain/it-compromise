@@ -28,6 +28,9 @@ add('questo quel', m, s)
 add('questa quella', f, s)
 add('questi quei quegli', m, p)
 add('queste quelle', f, p)
+// .. and so are the feminine ones - 'quella grigia', 'queste rosse' - unless the adjective is a kind of person - 'quella vecchia'
+const bareDemonstratives = new Set(['questa', 'quella', 'queste', 'quelle'])
+const people = new Set(['vecchia', 'vecchie', 'giovane', 'giovani', 'piccola', 'piccole', 'povera', 'povere', 'ricca', 'ricche', 'malata', 'malate', 'anziana', 'anziane'])
 // quantifiers - 'tutti' and 'pochi' are left out, they often sit before a real adjective ('sono tutti felici')
 add('nessun ciascun', m, s)
 add('nessuna ciascuna', f, s)
@@ -64,6 +67,30 @@ const getDet = function (term) {
   return dets.hasOwnProperty(term.normal) ? dets[term.normal] : null
 }
 
+// adjectives that go before their noun - 'la bella italiana', 'i giovani studenti', 'un grande amico'
+const prenominal = new Set(
+  ('bello bella belli belle bel bei begli buono buona buoni buone buon grande grandi gran piccolo piccola piccoli piccole ' +
+    'giovane giovani vecchio vecchia vecchi vecchie nuovo nuova nuovi nuove primo prima primi prime ultimo ultima ultimi ultime ' +
+    'altro altra altri altre stesso stessa stessi stesse vero vera veri vere caro cara cari care povero povera poveri povere ' +
+    'brutto brutta brutti brutte lungo lunga lunghi lunghe breve brevi grosso grossa grossi grosse santo santa certo certa ' +
+    'certi certe solo sola soli sole unico unica unici uniche proprio propria propri proprie vario varia vari varie ' +
+    'diverso diversa diversi diverse numeroso numerosa numerosi numerose semplice semplici doppio doppia prossimo prossima ' +
+    'prossimi prossime scorso scorsa antico antica antichi antiche famoso famosa noto nota celebre ricco ricca ricchi ricche ' +
+    'alto alta alti alte basso bassa bassi basse mezzo mezza tale tali simile simili seguente seguenti').split(' ')
+)
+const hasPunct = (term) => /[,;:.!?]/.test(term.post || '')
+// 'i [piatti] puliti', 'un [italiano] simpatico' - two adjectives after a determiner, and no noun: the first one is the noun
+const isPair = function (terms, i) {
+  const term = terms[i]
+  const next = terms[i + 1]
+  const after = terms[i + 2]
+  if (!next || !next.tags.has('Adjective') || hasPunct(term) || prenominal.has(term.normal)) {
+    return false
+  }
+  // 'i giovani italiani simpatici', 'le calde giornate'
+  return hasPunct(next) || !after || !(after.tags.has('Noun') || after.tags.has('Adjective') || after.tags.has('Value'))
+}
+
 // would this word be the noun of the phrase, instead?
 const isHead = function (term) {
   if (!term) {
@@ -86,8 +113,17 @@ const tagNounAdjectives = function (doc) {
       if (!term.tags.has('Adjective')) {
         return
       }
-      const det = getDet(terms[i - 1])
-      if (!det || isHead(terms[i + 1])) {
+      let det = getDet(terms[i - 1])
+      // 'la bella [italiana]', 'i giovani [italiani]' - the second of two adjectives is the noun, when the first goes before its noun
+      const before = terms[i - 1]
+      if (!det && before && before.tags.has('Adjective') && prenominal.has(before.normal) && !hasPunct(before) && !isHead(terms[i + 1])) {
+        det = getDet(terms[i - 2])
+      }
+      if (!det || (isHead(terms[i + 1]) && !isPair(terms, i))) {
+        return
+      }
+      // 'di quella [grigia]', 'preferisco queste [rosse]' - the demonstrative is the pronoun, there
+      if (before && !before.implicit && bareDemonstratives.has(before.normal) && !people.has(term.normal)) {
         return
       }
       const wasFemale = term.tags.has('FemaleAdjective')

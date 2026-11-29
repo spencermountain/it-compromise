@@ -48,7 +48,7 @@ const isInfinitive = function (str, lexicon) {
 }
 
 // the infinitive of this participle, in any agreement - 'partita' -> 'partire'
-const fromParticiple = function (str, world) {
+export const fromParticiple = function (str, world) {
   if (!/[ts][oaie]$/.test(str)) {
     return null
   }

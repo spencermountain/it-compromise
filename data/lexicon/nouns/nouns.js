@@ -17,7 +17,6 @@ export default [
   'animali',
   'ansia',
   'antibiotico',
-  'antico',
   'ape',
   'appassionato',
   'aramaico',
@@ -225,7 +224,6 @@ export default [
   'nome',
   'nomi',
   'numero',
-  'nutre',
   'obiettivo',
   'occhio',
   'oggi',
@@ -606,11 +604,18 @@ export default [
   'piante',
   'accordo',
 
-
-
-
-
-
-
-
+  // everyday nouns that are also a verb-form - 'la domanda', 'in fretta'
+  // (as a verb, they are found again by the postTagger - 'lui domanda', 'tu sogni')
+  // - nouns that can follow lo/gli/l' are not here, but in postTagger/article-clitic.js - 'lo aiuto'
+  'domanda', 'domande', 'collega', 'colleghi', 'colleghe', 'fretta', 'quadri', 'tetto', 'tetti',
+  'cappotto', 'cappotti', 'ballo', 'pilota', 'piloti', 'postino', 'postini', 'bacio', 'bisogno',
+  'premio', 'premi', 'doccia', 'lista', 'multa', 'fatica', 'goccia', 'traccia', 'progetti', 'viaggi',
+  'disegni', 'sogni',
+  // -ere nouns, which look like an infinitive
+  'ingegnere', 'ingegneri', 'carattere', 'caratteri', 'polvere', 'carcere',
+  // people, by their work
+  'contadino', 'contadina', 'contadini', 'operaio', 'operaia', 'operai', 'musicista', 'musicisti',
+  'automobile', 'automobili',
+  // nouns that an ending, or a verb, was taking - 'in fondo', 'una collana', 'mio cognato'
+  'fondo', 'pesca', 'collana', 'cognato', 'cognata',
 ]

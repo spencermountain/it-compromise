@@ -31,4 +31,15 @@ export default [
   'dopo',//after
   'contro',
   'fino',
+  'senza',//without
+  'verso',//toward
+  'durante',//during
+  'mediante',//by means of
+  'tranne',//except
+  'eccetto',
+  'nonostante',//despite
+  'malgrado',
+  'presso',//at, near
+  'grazie a',//thanks to
+  'a causa di',//because of
 ]

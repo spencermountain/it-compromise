@@ -319,6 +319,11 @@ const tagArticles = function (doc) {
         }
         continue
       }
+      // 'a tutte le [telefonate]', 'con le [risate]' - no object-pronoun goes after a preposition
+      if (!gender && isVerb && prev && !hasPunct(prev) && (prev.tags.has('Preposition') || beforeNoun.has(getStr(prev))) && !term.tags.has('Infinitive') && !term.tags.has('Gerund')) {
+        toNoun(terms, i, art, null)
+        continue
+      }
       if (gender) {
         // a noun that we know, after its article
         if (verbBefore(prev, verb)) {

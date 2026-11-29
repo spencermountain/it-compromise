@@ -7,6 +7,7 @@ import acronym from './2nd-pass/acronym.js'
 import fallback from './2nd-pass/fallback.js'
 import suffixCheck from './2nd-pass/suffix-lookup.js'
 import verbLike from './2nd-pass/verb-like.js'
+import nounPlural from './2nd-pass/noun-plural.js'
 import imperative from './2nd-pass/imperative.js'
 // // 3rd
 import guessNounGender from './3rd-pass/noun-gender.js'
@@ -33,6 +34,7 @@ const firstPass = function (terms, world) {
 const secondPass = function (terms, world) {
   for (let i = 0; i < terms.length; i += 1) {
     let found = acronym(terms, i, world)
+    found = found || nounPlural(terms, i, world)
     found = found || imperative(terms, i, world)
     found = found || verbLike(terms, i, world)
     found = found || suffixCheck(terms, i, world)

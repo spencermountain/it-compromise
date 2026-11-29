@@ -4,7 +4,7 @@
   (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.itCompromise = factory());
 })(this, (function () { 'use strict';
 
-  const methods$n = {
+  const methods$o = {
     one: {},
     two: {},
     three: {},
@@ -19,7 +19,7 @@
   const compute$7 = {};
   const hooks = [];
 
-  var tmpWrld = { methods: methods$n, model: model$6, compute: compute$7, hooks };
+  var tmpWrld = { methods: methods$o, model: model$6, compute: compute$7, hooks };
 
   const fns$4 = {
     /** add metadata to term objects */
@@ -285,10 +285,10 @@
   utils.lastTerm = utils.lastTerms;
   utils.firstTerm = utils.firstTerms;
 
-  const methods$m = { ...utils, ...fns$4, ...loops };
+  const methods$n = { ...utils, ...fns$4, ...loops };
 
   // aliases
-  methods$m.get = methods$m.eq;
+  methods$n.get = methods$n.eq;
 
   class View {
     constructor(document, pointer, groups = {}) {
@@ -410,7 +410,7 @@
       return m
     }
   }
-  Object.assign(View.prototype, methods$m);
+  Object.assign(View.prototype, methods$n);
   // subclasses set their own name on their prototype
   View.prototype.viewType = 'View';
 
@@ -896,13 +896,13 @@
     return cache
   };
 
-  var methods$l = {
+  var methods$m = {
     one: {
       cacheDoc: createCache,
     },
   };
 
-  const methods$k = {
+  const methods$l = {
     /** */
     cache: function () {
       this._cache = this.methods.one.cacheDoc(this.document);
@@ -915,7 +915,7 @@
     },
   };
   const addAPI$3 = function (View) {
-    Object.assign(View.prototype, methods$k);
+    Object.assign(View.prototype, methods$l);
   };
 
   var compute$6 = {
@@ -927,7 +927,7 @@
   var cache$3 = {
     api: addAPI$3,
     compute: compute$6,
-    methods: methods$l,
+    methods: methods$m,
   };
 
   // visit every term of a nested document: fn(term, terms, t, n)
@@ -979,7 +979,7 @@
   };
 
   // case logic for the first character of a word
-  const isTitleCase$2 = str => /^\p{Lu}[\p{Ll}'’]/u.test(str) || /^\p{Lu}$/u.test(str);
+  const isTitleCase$3 = str => /^\p{Lu}[\p{Ll}'’]/u.test(str) || /^\p{Lu}$/u.test(str);
   const toTitleCase$1 = str => str.replace(/^\p{Ll}/u, x => x.toUpperCase());
   const toLowerCase = str => str.replace(/^\p{Lu}/u, x => x.toLowerCase());
 
@@ -999,7 +999,7 @@
     if (term.tags.has('ProperNoun') || term.tags.has('Acronym')) {
       return true
     }
-    return term.text.length === 1 || !isTitleCase$2(term.text)
+    return term.text.length === 1 || !isTitleCase$3(term.text)
   };
 
   // the first word of a sentence lends its capital to a new first word
@@ -1023,7 +1023,7 @@
   const isJoiner = post => /^[-–]$/.test(post);
 
   // "dogs' bowls" - with no opening quote before it, an apostrophe belongs to its word
-  const isPossessive = function (terms, i) {
+  const isPossessive$1 = function (terms, i) {
     if (!/^['’]/.test(terms[i].post)) {
       return false
     }
@@ -1034,7 +1034,7 @@
   const passClosing = function (terms, i, to) {
     const from = terms[i];
     // nothing to move, or it is part of the word
-    if (!from.post || isJoiner(from.post) || isPossessive(terms, i)) {
+    if (!from.post || isJoiner(from.post) || isPossessive$1(terms, i)) {
       return false
     }
     let post = from.post;
@@ -1302,7 +1302,7 @@
     return {
       pre: terms[0].pre,
       post: last.post,
-      isTitleCase: isTitleCase$2(terms[0].text),
+      isTitleCase: isTitleCase$3(terms[0].text),
       text: terms[0].text,
       isPossessive: last.tags.has('Possessive'),
       tags: terms.map(term => Array.from(term.tags)),
@@ -1579,7 +1579,7 @@
     return ptrs.filter(ptr => ptr[2] - ptr[1] > 0)
   };
 
-  const methods$j = {
+  const methods$k = {
     // {agree: false} skips moving any capitals or punctuation
     remove: function (reg, opts) {
       const { indexN } = this.methods.one.pointer;
@@ -1628,7 +1628,7 @@
   };
 
   // aliases
-  methods$j.delete = methods$j.remove;
+  methods$k.delete = methods$k.remove;
 
   // set or append the pre/post of the first/last term of each match
   const setSide = function (view, side, str, concat) {
@@ -1653,7 +1653,7 @@
     return view
   };
 
-  const methods$i = {
+  const methods$j = {
     /** add this punctuation or whitespace before each match: */
     pre: function (str, concat) {
       if (str === undefined && this.found) {
@@ -1723,8 +1723,8 @@
   };
 
   // aliases
-  methods$i.deHyphenate = methods$i.dehyphenate;
-  methods$i.toQuotation = methods$i.toQuotations;
+  methods$j.deHyphenate = methods$j.dehyphenate;
+  methods$j.toQuotation = methods$j.toQuotations;
 
   /** alphabetical order */
   const alpha = (a, b) => {
@@ -1758,7 +1758,7 @@
     return arr
   };
 
-  var methods$h = { alpha, length, wordCount: wordCount$1, sequential, byFreq };
+  var methods$i = { alpha, length, wordCount: wordCount$1, sequential, byFreq };
 
   // aliases
   const seqNames = new Set(['index', 'sequence', 'seq', 'sequential', 'chron', 'chronological']);
@@ -1804,12 +1804,12 @@
     }
     // sort by frequency
     if (freqNames.has(input)) {
-      arr = methods$h.byFreq(arr);
+      arr = methods$i.byFreq(arr);
       return this.update(arr.map(o => o.pointer))
     }
     // apply sort method on each phrase
-    if (typeof methods$h[input] === 'function') {
-      arr = arr.sort(methods$h[input]);
+    if (typeof methods$i[input] === 'function') {
+      arr = arr.sort(methods$i[input]);
       return this.update(arr.map(o => o.pointer))
     }
     return this
@@ -1919,10 +1919,10 @@
   };
   var harden$1 = { harden, soften };
 
-  const methods$g = { ...caseFns, ...fns$3, ...fns$2, ...methods$j, ...methods$i, ...sort$1, ...concat, ...harden$1 };
+  const methods$h = { ...caseFns, ...fns$3, ...fns$2, ...methods$k, ...methods$j, ...sort$1, ...concat, ...harden$1 };
 
   const addAPI$2 = function (View) {
-    Object.assign(View.prototype, methods$g);
+    Object.assign(View.prototype, methods$h);
   };
 
   const compute$5 = {
@@ -1939,7 +1939,7 @@
   };
 
   // one 'word:out words' per line - decoded once into { [key]: word, out: [...] }
-  const parse$3 = (str, key) =>
+  const parse$4 = (str, key) =>
     str
       .trim()
       .split('\n')
@@ -1952,7 +1952,7 @@
     // that's and let's are decided here, before any tagging
     // (step 1 of the 's decision - the list is in 2-two/contraction-two/compute/index.js)
     // simple mappings
-    ...parse$3(
+    ...parse$4(
       `
 @:at
 arent:are not
@@ -1996,7 +1996,7 @@ o'er:over
       'word'
     ),
     // contraction-part mappings
-    ...parse$3(
+    ...parse$4(
       `
 ll:will
 ve:have
@@ -2006,7 +2006,7 @@ m:am
       'after'
     ),
     // french contractions - t'aime
-    ...parse$3(
+    ...parse$4(
       `
 c:ce
 m:me
@@ -2018,7 +2018,7 @@ t:tu
       'before'
     ),
     // missing apostrophes, apostrophe-d
-    ...parse$3(
+    ...parse$4(
       `
 shouldnt:should not
 couldnt:could not
@@ -2643,7 +2643,7 @@ er
     return { lex, _multi }
   };
 
-  var methods$f = {
+  var methods$g = {
     one: {
       expandLexicon: expand,
     }
@@ -2694,7 +2694,7 @@ er
 
   var lexicon$2 = {
     model: model$4,
-    methods: methods$f,
+    methods: methods$g,
     compute: compute$2,
     lib: lib$5,
     hooks: ['lexicon'],
@@ -2982,7 +2982,7 @@ er
     return asView(this, doMatch(this, regs, group, opts, true))
   };
 
-  const has$3 = function (regs, group, opts) {
+  const has$4 = function (regs, group, opts) {
     // support view as input
     if (isView(regs)) {
       return this.intersection(regs).fullPointer.length > 0
@@ -3019,7 +3019,7 @@ er
     return view
   };
 
-  var match$2 = { matchOne, match: match$1, has: has$3, if: ifBy(true), ifNo: ifBy(false) };
+  var match$2 = { matchOne, match: match$1, has: has$4, if: ifBy(true), ifNo: ifBy(false) };
 
   // the words before (or after) each match, in its sentence
   const lookaround = function (view, isAfter, regs, group, opts) {
@@ -3199,14 +3199,14 @@ er
     return view.update(res)
   };
 
-  const methods$e = {};
+  const methods$f = {};
   // [before], [match], [after]
-  methods$e.splitOn = function (m, group) {
+  methods$f.splitOn = function (m, group) {
     return split(this, m, group, all => all.flatMap(o => [o.passthrough, o.before, o.match, o.after]))
   };
 
   // [before], [match after]
-  methods$e.splitBefore = function (m, group) {
+  methods$f.splitBefore = function (m, group) {
     return split(this, m, group, all => {
       // repair matches to favor [match, after]
       // - instead of [before, match]
@@ -3232,7 +3232,7 @@ er
   };
 
   // [before match], [after]
-  methods$e.splitAfter = function (m, group) {
+  methods$f.splitAfter = function (m, group) {
     return split(this, m, group, all => all.flatMap(o => {
       if (o.before && o.match) {
         return [o.passthrough, combine(o.before, o.match), o.after]
@@ -3240,7 +3240,7 @@ er
       return [o.passthrough, o.before, o.match, o.after]
     }))
   };
-  methods$e.split = methods$e.splitAfter;
+  methods$f.split = methods$f.splitAfter;
 
   // check if two pointers are perfectly consecutive
   const isNeighbour = function (ptrL, ptrR) {
@@ -3287,7 +3287,7 @@ er
     return doc.update(res)
   };
 
-  const methods$d = {
+  const methods$e = {
     //  merge only if conditions are met
     joinIf: function (lMatch, rMatch) {
       return mergeIf(this, lMatch, rMatch)
@@ -3298,17 +3298,17 @@ er
     },
   };
 
-  const methods$c = { ...match$2, ...lookaround$1, ...methods$e, ...methods$d };
+  const methods$d = { ...match$2, ...lookaround$1, ...methods$f, ...methods$e };
   // aliases
-  methods$c.lookBehind = methods$c.before;
-  methods$c.lookBefore = methods$c.before;
+  methods$d.lookBehind = methods$d.before;
+  methods$d.lookBefore = methods$d.before;
 
-  methods$c.lookAhead = methods$c.after;
-  methods$c.lookAfter = methods$c.after;
+  methods$d.lookAhead = methods$d.after;
+  methods$d.lookAfter = methods$d.after;
 
-  methods$c.notIf = methods$c.ifNo;
+  methods$d.notIf = methods$d.ifNo;
   const matchAPI = function (View) {
-    Object.assign(View.prototype, methods$c);
+    Object.assign(View.prototype, methods$d);
   };
 
   // Split parenthesized match blocks without retrying long rejected prefixes or
@@ -3425,7 +3425,7 @@ er
   };
 
   // any whitespace separates terms, the same as the tokenizer
-  const byWord = /\s+/;
+  const byWord$1 = /\s+/;
 
   const isBlock = str => {
     return /^[![^]*(<[^<]*>)?!?\(/.test(str) && /\)[?\]+*$~{},0-9]*$/.test(str)
@@ -3461,7 +3461,7 @@ er
       if (isBlock(str) || isRegex(str)) {
         return str
       }
-      return str.split(byWord)
+      return str.split(byWord$1)
     });
     return cleanUp(final)
   };
@@ -4086,7 +4086,7 @@ er
   /** search the term's 'pre' punctuation  */
   // const hasPre = (term, punct) => term.pre.indexOf(punct) !== -1
 
-  const methods$b = {
+  const methods$c = {
     /** does it have a quotation symbol?  */
     hasQuote: term => startQuote.test(term.pre) || endQuote.test(term.post),
     /** does it have a comma?  */
@@ -4121,7 +4121,7 @@ er
     isUpperCase: term => /^\p{Lu}+$/u.test(term.text),
   };
   // aliases
-  methods$b.hasQuotation = methods$b.hasQuote;
+  methods$c.hasQuotation = methods$c.hasQuote;
 
   //declare it up here
   let wrapMatch = function () { };
@@ -4176,7 +4176,7 @@ er
     }
     //support @method
     if (reg.method !== undefined) {
-      if (typeof methods$b[reg.method] === 'function' && methods$b[reg.method](term) === true) {
+      if (typeof methods$c[reg.method] === 'function' && methods$c[reg.method](term) === true) {
         return true
       }
       return false
@@ -5014,9 +5014,9 @@ er
     return results
   };
 
-  const methods$a = {
+  const methods$b = {
     one: {
-      termMethods: methods$b,
+      termMethods: methods$c,
       parseMatch: syntax,
       match: runMatch$1,
     },
@@ -5036,7 +5036,7 @@ er
 
   var match = {
     api: matchAPI,
-    methods: methods$a,
+    methods: methods$b,
     lib: lib$3,
   };
 
@@ -5382,7 +5382,7 @@ er
     })
   };
 
-  const methods$9 = {
+  const methods$a = {
     /** return data */
     json: function (n) {
       const res = toJSON$1(this, n);
@@ -5392,7 +5392,7 @@ er
       return res
     },
   };
-  methods$9.data = methods$9.json;
+  methods$a.data = methods$a.json;
 
   // Output the requested format, or the default tags view
   const debug$1 = function (fmt) {
@@ -5570,7 +5570,7 @@ er
     return this.text()
   };
 
-  const methods$8 = {
+  const methods$9 = {
     /** */
     debug: debug$1,
     /** */
@@ -5618,10 +5618,10 @@ er
     },
   };
 
-  const methods$7 = { ...methods$8, ...text, ...methods$9, ...html$1 };
+  const methods$8 = { ...methods$9, ...text, ...methods$a, ...html$1 };
 
   const addAPI$1 = function (View) {
-    Object.assign(View.prototype, methods$7);
+    Object.assign(View.prototype, methods$8);
   };
 
   /* eslint-disable no-console */
@@ -6170,7 +6170,7 @@ er
   // flat list of terms from nested document
   const termList = docs => docs.flat();
 
-  var methods$6 = {
+  var methods$7 = {
     one: {
       termList,
       getDoc,
@@ -6291,26 +6291,26 @@ er
     return toView(this, fn(this.fullPointer, m.fullPointer))
   };
 
-  const methods$5 = {};
+  const methods$6 = {};
 
   // all parts, minus duplicates
-  methods$5.union = setOp(getUnion);
-  methods$5.and = methods$5.union;
+  methods$6.union = setOp(getUnion);
+  methods$6.and = methods$6.union;
 
   // only parts they both have
-  methods$5.intersection = setOp(getIntersection);
+  methods$6.intersection = setOp(getIntersection);
 
   // only parts of a that b does not have
-  methods$5.not = setOp(subtract);
-  methods$5.difference = methods$5.not;
+  methods$6.not = setOp(subtract);
+  methods$6.difference = methods$6.not;
 
   // get opposite of a match
-  methods$5.complement = function () {
+  methods$6.complement = function () {
     return toView(this, subtract(this.all().fullPointer, this.fullPointer))
   };
 
   // remove overlaps
-  methods$5.settle = function () {
+  methods$6.settle = function () {
     let ptrs = this.fullPointer;
     ptrs.forEach(ptr => {
       ptrs = getUnion(ptrs, [ptr]);
@@ -6321,11 +6321,11 @@ er
 
   const addAPI = function (View) {
     // add set/intersection/union
-    Object.assign(View.prototype, methods$5);
+    Object.assign(View.prototype, methods$6);
   };
 
   var pointers = {
-    methods: methods$6,
+    methods: methods$7,
     api: addAPI,
   };
 
@@ -6525,7 +6525,7 @@ er
     return { wants, count }
   };
 
-  const parse$2 = function (matches, world) {
+  const parse$3 = function (matches, world) {
     const parseMatch = world.methods.one.parseMatch;
     matches.forEach(obj => {
       resolveAliases(obj, world.model.one.tagAliases);
@@ -6602,7 +6602,7 @@ er
   // do some indexing on the list of matches
   const buildNet = function (matches, world) {
     // turn match-syntax into json
-    matches = parse$2(matches, world);
+    matches = parse$3(matches, world);
 
     // collect by wants and needs
     const hooks = {};
@@ -6904,7 +6904,7 @@ er
     })
   };
 
-  var methods$4 = {
+  var methods$5 = {
     buildNet,
     bulkMatch: sweep$1,
     bulkTagger: tagger$2
@@ -6914,7 +6914,7 @@ er
     lib: lib$2,
     api: api$e,
     methods: {
-      one: methods$4,
+      one: methods$5,
     }
   };
 
@@ -7466,7 +7466,7 @@ er
     return res
   };
 
-  var methods$3 = {
+  var methods$4 = {
     one: {
       setTag,
       unTag,
@@ -7587,7 +7587,7 @@ er
     compute: {
       tagRank
     },
-    methods: methods$3,
+    methods: methods$4,
     api: tagAPI,
     lib: lib$1
   };
@@ -7596,7 +7596,7 @@ er
   // whitespace repeatedly rescans long runs that have no following whitespace.
   const stops = new Set('.!?\u203D\u2E18\u203C\u2047\u2048\u2049\u0964\u0965\u061F\u06D4\u0589\u1362\u1367\u104B\u17D4\u3002');
   const cjkStops = new Set('。！？｡');
-  const openers$1 = new Set('「『（【〔《〈“');
+  const openers$2 = new Set('「『（【〔《〈“');
   const closers = new Set('」』）】〕》〉”');
   const whitespace = /\s/;
   const splitsOnly = /^[.!?‽⸘‼\u2047-\u2049।॥؟۔։።፧။។。]+\s$/;
@@ -7640,7 +7640,7 @@ er
           while (j < i && cjkStops.has(line[j])) j++;
           let end = j;
           while (end < line.length && closers.has(line[end])) end++;
-          if (end === j || end === line.length || whitespace.test(line[end]) || openers$1.has(line[end])) {
+          if (end === j || end === line.length || whitespace.test(line[end]) || openers$2.has(line[end])) {
             emit(from, end);
             if (end > i) i = end;
           }
@@ -8001,20 +8001,20 @@ er
   //we have slightly different rules for start/end - like #hashtags.
   const isLetter = /\p{Letter}/u;
   const isMark = /\p{Mark}/u;
-  const isNumber = /[\p{Number}\p{Currency_Symbol}]/u;
+  const isNumber$1 = /[\p{Number}\p{Currency_Symbol}]/u;
   const hasAcronym = /^[a-z]\.([a-z]\.)+/i;
   const chillin = /[sn]['’]$/;
   // a leading apostrophe that stands for letters - 'tis, 'em, 'cause
   const elision = /^['’](tis|twas|em|cause|til|bout|round)\b/i;
   const isFullNumber = /^[(+\-]?\d+(th|st|nd|rd)?[)+\-]?$/;
-  const openers = { ')': '(', ']': '[', '}': '{' };
+  const openers$1 = { ')': '(', ']': '[', '}': '{' };
 
   // does this closing bracket close one inside the word, like 'foo(bar)'
   const closesInside = function (chars, start, end) {
     const close = chars[end - 1];
     let depth = 0;
     for (let i = start; i < end - 1; i += 1) {
-      if (chars[i] === openers[close]) {
+      if (chars[i] === openers$1[close]) {
         depth += 1;
       } else if (chars[i] === close) {
         depth -= 1;
@@ -8051,7 +8051,7 @@ er
         break//done
       }
       // start of word
-      if (isLetter.test(c) || isNumber.test(c)) {
+      if (isLetter.test(c) || isNumber$1.test(c)) {
         break //done
       }
       // keep an elided apostrophe - 'tis
@@ -8070,7 +8070,7 @@ er
         break//keep it
       }
       // start of word
-      if (isLetter.test(c) || isNumber.test(c)) {
+      if (isLetter.test(c) || isNumber$1.test(c)) {
         break //done
       }
       // Keep marks attached to letters, but not variation selectors after symbols.
@@ -8097,7 +8097,7 @@ er
       if ((c === '+' || c === ')') && isFullNumber.test(trimmed)) {
         break//done
       }
-      if (Object.hasOwn(openers, c) && closesInside(chars, start, end)) {
+      if (Object.hasOwn(openers$1, c) && closesInside(chars, start, end)) {
         break//keep it
       }
       // punctuation
@@ -8209,7 +8209,7 @@ er
   };
 
   // turn a string input into a 'document' json format
-  const parse$1 = function (input, world) {
+  const parse$2 = function (input, world) {
     const { methods, model } = world;
     const { splitSentences, splitTerms, splitWhitespace } = methods.one.tokenize;
     input ||= '';
@@ -8269,7 +8269,7 @@ er
     return true
   };
 
-  var methods$2 = {
+  var methods$3 = {
     one: {
       killUnicode,
       tokenize: {
@@ -8277,7 +8277,7 @@ er
         isSentence,
         splitTerms: splitWords,
         splitWhitespace: parseTerm$1,
-        fromString: parse$1,
+        fromString: parse$2,
       },
     },
   };
@@ -8442,7 +8442,7 @@ co
 `);
 
   // streets, then states/provinces (not ct)
-  var places = toList(`
+  var places$1 = toList(`
 rd
 st
 dist
@@ -8538,7 +8538,7 @@ yb
     [honorifics$1, 'Honorific'],
     [months, 'Month'],
     [organizations, 'Organization'],
-    [places, 'Place'],
+    [places$1, 'Place'],
   ];
   // create key-val for sentence-tokenizer
   const abbreviations$1 = {};
@@ -8789,7 +8789,7 @@ designate
   // cheat-method for a quick loop
   const termLoop = (view, fn) => eachTerm(view.docs, term => fn(term, view.world));
 
-  const methods$1 = {
+  const methods$2 = {
     alias: (view) => termLoop(view, addAliases),
     machine: (view) => termLoop(view, doMachine),
     normal: (view) => termLoop(view, normalize),
@@ -8800,8 +8800,8 @@ designate
   };
 
   var tokenize$2 = {
-    compute: methods$1,
-    methods: methods$2,
+    compute: methods$2,
+    methods: methods$3,
     model: model$3,
     hooks: ['alias', 'machine', 'index', 'id'],
   };
@@ -9532,7 +9532,7 @@ designate
     return m
   };
 
-  const parse = function (m) {
+  const parse$1 = function (m) {
     const res = {};
     res.firstName = m.match('#First+');
     res.lastName = m.match('#Last+');
@@ -9644,14 +9644,14 @@ designate
      */
     class People extends View {
       parse(n) {
-        return this.getNth(n).map(parse, [])
+        return this.getNth(n).map(parse$1, [])
       }
       json(n) {
         return jsonWith(this, n, 'person', p => {
           // read the names from a copy, without its possessive - "Biden's" → 'biden'
           const tmp = p.clone();
           tmp.possessives().strip();
-          const parsed = parse(tmp);
+          const parsed = parse$1(tmp);
           return {
             firstName: parsed.firstName.text('normal'),
             lastName: parsed.lastName.text('normal'),
@@ -10705,7 +10705,7 @@ designate
     }
   };
 
-  var version = '0.3.2';
+  var version = '0.4.0';
 
   /*! spencermountain/suffix-thumb 6.1.0 MIT */
   // the four parts of a model, in the order they are packed
@@ -13517,14 +13517,14 @@ designate
     subjunctive: subjunctive$1,
   } = model$1;
 
-  const persons$5 = ['first', 'second', 'third', 'firstPlural', 'secondPlural', 'thirdPlural'];
+  const persons$7 = ['first', 'second', 'third', 'firstPlural', 'secondPlural', 'thirdPlural'];
 
   const doEach = function (str, m, tense) {
     // known-irregular verb?
     const table = irregular$1.paradigms[str];
     if (table && table[tense]) {
       const res = {};
-      persons$5.forEach((p, i) => {
+      persons$7.forEach((p, i) => {
         res[p] = table[tense][i];
       });
       return res
@@ -13552,7 +13552,7 @@ designate
     const table = irregular$1.paradigms[str];
     if (table && table.imperfectSubjunctive) {
       const res = {};
-      persons$5.forEach((p, i) => {
+      persons$7.forEach((p, i) => {
         res[p] = table.imperfectSubjunctive[i];
       });
       return res
@@ -13804,7 +13804,7 @@ designate
   // the short forms of these - "da'", "fa'", "sta'", "va'"
   const short = { da: 'dare', di: 'dire', fa: 'fare', sta: 'stare', va: 'andare' };
 
-  const has$2 = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
+  const has$3 = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
 
   const toImperative = function (str) {
     const pres = toPresent(str);
@@ -13817,7 +13817,7 @@ designate
       secondPlural: pres.secondPlural,
       thirdPlural: subj.thirdPlural,
     };
-    if (has$2(irregulars$1, str)) {
+    if (has$3(irregulars$1, str)) {
       res.second = irregulars$1[str][0];
       res.secondPlural = irregulars$1[str][1];
     }
@@ -13833,7 +13833,7 @@ designate
         const table = irregular$1.paradigms[inf];
         const list = (table.present || []).concat(table.subjunctive || []);
         list.forEach((w) => {
-          if (w && !has$2(known$1, w)) {
+          if (w && !has$3(known$1, w)) {
             known$1[w] = inf;
           }
         });
@@ -13844,7 +13844,7 @@ designate
         });
       });
     }
-    return has$2(known$1, str) ? known$1[str] : null
+    return has$3(known$1, str) ? known$1[str] : null
   };
 
   const forms = [
@@ -13860,7 +13860,7 @@ designate
   const fromImperative = function (str, isVerb) {
     str = str.replace(/’/g, "'");
     const bare = str.replace(/'$/, '');
-    if (str !== bare && has$2(short, bare)) {
+    if (str !== bare && has$3(short, bare)) {
       return short[bare]
     }
     const isOk = (inf) => Boolean(inf) && inf !== str && /(are|ere|ire|rre)$/.test(inf) && (!isVerb || isVerb(inf));
@@ -13880,10 +13880,10 @@ designate
 
   // an imperative, with its object-pronouns attached
   // 'dammelo' -> dare + me + lo, 'guardami' -> guardare + mi, 'andiamoci' -> andare + ci
-  const clitics$1 = /(glie(lo|la|li|le|ne)|[mtcvs]e(lo|la|li|le|ne)|gli|lo|la|li|le|ne|mi|ti|ci|vi|si)$/;
+  const clitics$3 = /(glie(lo|la|li|le|ne)|[mtcvs]e(lo|la|li|le|ne)|gli|lo|la|li|le|ne|mi|ti|ci|vi|si)$/;
 
   const isInfinitive$4 = function (str, lexicon) {
-    if (!has$2(lexicon, str)) {
+    if (!has$3(lexicon, str)) {
       return false
     }
     const tags = lexicon[str];
@@ -13892,7 +13892,7 @@ designate
 
   // returns the infinitive, and the pronouns - or null
   const parseImperative = function (str, lexicon) {
-    const m = str.match(clitics$1);
+    const m = str.match(clitics$3);
     if (!m || m.index < 2) {
       return null
     }
@@ -13900,10 +13900,10 @@ designate
     const clitic = m[0];
     // these double the consonant of their pronoun - 'dammi', 'dillo', 'facci' - but 'dagli'
     const base = stem.slice(0, -1);
-    if (has$2(short, base) && stem.slice(-1) === clitic[0] && clitic !== 'gli') {
+    if (has$3(short, base) && stem.slice(-1) === clitic[0] && clitic !== 'gli') {
       return { root: short[base], clitic }
     }
-    if (has$2(short, stem) && /^gli/.test(clitic)) {
+    if (has$3(short, stem) && /^gli/.test(clitic)) {
       return { root: short[stem], clitic }
     }
     // only the tu, noi and voi forms take a pronoun
@@ -13926,7 +13926,7 @@ designate
   //
   // (this file is the same in each of the *-compromise libraries - the list of tenses is not)
 
-  const persons$4 = ['first', 'second', 'third', 'firstPlural', 'secondPlural', 'thirdPlural'];
+  const persons$6 = ['first', 'second', 'third', 'firstPlural', 'secondPlural', 'thirdPlural'];
 
   // tenses is a list of { name, to(infinitive), from(word, person) }
   // opts.extra(word) may give more infinitives to try
@@ -13949,7 +13949,7 @@ designate
       const forms = table(inf, only);
       const hits = [];
       Object.keys(forms).forEach((tense) => {
-        persons$4.forEach((person) => {
+        persons$6.forEach((person) => {
           if (forms[tense][person] === str) {
             hits.push({ tense, person });
           }
@@ -13967,7 +13967,7 @@ designate
         roots = roots.concat(opts.extra(str) || []);
       }
       pick(only).forEach((o) => {
-        persons$4.forEach((person) => {
+        persons$6.forEach((person) => {
           // 'rad fahren' -> 'fahren'
           const inf = (o.from(str, person) || '').split(' ').pop();
           if (inf && inf !== str && shape.test(inf)) {
@@ -14119,14 +14119,14 @@ designate
   // generated in ./lib/lexicon
   var lexData = {
     "Determiner": "true¦alGciascEdeCgDiBlAmolt9nessEogni,p6qu3t1un0;!a,o;a0ropp5utt7;l4nt6;alche,e0;g8i,l0stC;!lB;arecchi1och0;e,i;!e;a,e,i;!a,e,o;!l;g0i,lle;li;un0;!a;cun1tr0;a,e,i,o;!a,e,i",
-    "Pronoun": "true¦cGeEio,lDmAn8ognu7qual5s3t1v0;i,o8;e,i,u0;!a,e,o9;i,u0é;a,e,o7;c0e;osa,u0;no;e,o0;i,str5;e,i0;!a,e0o;!i;ei,i,oro,ui;gli,lla,ss0;a,e,i,o;hi1i0osì,ui;!ò;!unque",
+    "Pronoun": "true¦cFeDio,lCm9n7ognu6qualc5s3t1v0;i,o7;e,i,u0;!a,e,o8;i,u0é;a,e,o6;osa,u0;no;e,o0;i,str5;e,i0;!a,e0o;!i;ei,i,oro,ui;gli,lla,ss0;a,e,i,o;hiunque,i0ui;!ò",
     "Possessive": "true¦loro,mi3n1su0tu0v1;a,e,o3;ostr0;a,e,i,o;a,e0o;!i",
     "Condition": "true¦nel caso che",
-    "Conjunction": "true¦:aPde,eBi5o4èoic,é0ìsneb,òr2;hc0n;iz4n1r0;ep;eb,iffa;!dna3nemmen;d1ttafBz0;na; 1ni0;uq;a0opD;mDsuac a;!hc6moccis,nebbes,r0s,uqnud;t3up0;!p0;e0o;!n;lo0nem;ni;! 1na0;!en;am3o0ísoc;p1ts0;iv,ottuip;od;irp; eizarg,i0m,neppa,rolla;sso,vattut",
-    "Negative": "true¦mai,n0;essuno,iente,on,ulla",
+    "Conjunction": "true¦:aMde,eAi5o4èoic,é0ìsneb,òr2;hc0n;iz4n1r0;ep;eb,iffa;!dna3;d1ttaf9z0;na; 1ni0;uq;aBopA;!hc5moccis,nebbes,r0s,uqnud;t2up0;!p0;e,o;lo0nem;ni;! 0;a3o0ísoc;p1ts0;iv,ottuip;od;mirp;i0m,neppa,rolla;sso,vattut",
+    "Negative": "true¦mai,n0;e0iente,on,ulla;anche,mme0ppure,ssu0;no",
     "PresentTense": "true¦:aEe8i5o0è,òup;h,i3maiBn0sEts,vJ;a1na5o0;i1sCvH;bbGiDssC;lgE;a1es,ou0vE;p,v;h,s,ts;louv,t0vB;a1e0;is,l8p7t5v2;i0ts;bb0lg6pp5s2ts;a,od;bb5h,i2s0ts;!s0;op;bba,lg1pp0s,ts;as;ov;ed",
-    "Date": "true¦domani,ieri,oggi",
-    "Noun": "true¦!1:#$%&()*+-./<=>?@[]^_`~:or,ia,er,le,ca,ol,ri,co,tt,ra,la,ti,ta,ma,en,te,to,si,me,es,st,lo;0:7D;1:7B;2:5X;3:6P;4:74;5:6I;6:6H;7:6Z;8:6B;9:6N;a6Xb6Ic5Ad4Ze4Wf4Eg3Xi3Ol3Dm2Pn2Io28p12qua11r0QsXtKuGvAzucche8;aDeCiA)1M;a32deo(s4Ino,s5tA;a,t#$;n1rdu6;(nz2lAs(;i0u5;cc67ffic3niCoA;mAv60;ini,o;+,v%]tà;aKeDit)7rAu-'u9;aAe9i^1T;f1U>,-A;a1o;cn5S&FmpDnda,oCr6sA;su1tA;aZi,o;do6X*0;_5oA;!.&;fo9vis56;c0sAv)5M;(,s5L[;a00cUeQfPiL)di,pJquad6tBus]d3vA;iluppo,)5;aGell2#iFrEudA;?tCiA;!oA;!so;e48i;ad2u-u6;a,+;nza,z4U;az3ec1F$0LoA;rt,sa;gnBnA`09;da0is3O;ifi23#A;a,e,ina;ida,#zo;c18dCgui1^10rA-i>n2;aAie,.,vo;!=;e,$;aDhBoAu2G;n1po;%A$vo;mo,zo;/,rAt)a;i0pa;bb$,l5AnA;gue,=;aIeFiA;cDfug$1mb#so,sCtBvA;is5)5;ardo,#9.t1;ch3p3Lt#43ul=1;%(,o;!c/mo,ddi1gBtA;e,=;al7no;d3gazz55ppA;#1r_?t3X;d8r<% g?%a&;a04eViPl32neu>5SoJrCuA;bb2Jls3UntA;e19i,o;anzo,eFoA;blCc_ZfBgAsp39va;et1.m>;_s32i~;emA;a,i;m3]33zzo;lCmBrtA`45;a,i0;%i0Zodo8;iA~;tAzi4I;ec53i(;aCeBoAzD;gg$;d42t4;nB`4t1zA;za;o,t2;rAsce;cFdEiDsA;i0onA;aAe;!&;c)o,od4H;ue;?1#A;so;cIe],io,lGnFrCsAu6;sAt3J;a1egge8o;+,)2tA;e,iA;!c)a4t3F;i0#ami(;+sce4GeA;`4;e,iA;fi0;biet0UcchiIggi,liHnFp%2rBspA;eda&,i@;eBga4AoA;!~g3;!cA;ch3;e4oA;m1Pre;mpi0o;!o;aDeCoBuA;^8t4;mi,-i;goz3mi0;sBtAziona&;a&,u6;ci5o,t8;aQeKiHoCuA;ro,sA;e7i(;bi&,dDm?t7nCr@,sBtAvim?1;o4[;ai0tr2;do,=gn2;ell7i,o;nBsA;ce/,u6;iMut7;c(3Kdi0l2rEsBzA;zo;i,sA;aAi0;gg3;(1;cchin2eFgo,mQnDppa,rCtA;eA<n2A;>3Mr$&;(,i1]0;iAo;!+,e6;`8;aHeEiCodBuA;dAna;ovi0;br7nAv27;ea guiRg2H;gBsU-Azi23;e6o;a,ge,no;c*BgV`4tAv#7;o,@;>;de2mpHnBsA=l$;)2;cBg&se,iz3sA;a/5egn16;aC?A;<A;vo;nt0R*0;#1ron5;aOeLiDov%9rCuA;%6iAs1;da;ado,i22;aGoCuA;bb1W.sA;]0;cCrnA`4;aAi,o;l1G=;hi,o;c(,r0Y;/1n%Ar>2B;aAe;&;eA/t2Imb2sd1M-7;li0;aOeNiI~t5oDrBuA;ngo,o0tu8;ecc$,u-A;a,i di >4;gl$,n@,rmCsB[A;!g.f$;se-e;aAu/;!gg3;gliDlCneA#i,]0;!sA;tr2;e,m;!a,o;de1W`2;bb*(,migli2ntBtA;a,tu6;as1Z;nBre1YsA;emp3=@;*0t.@;aJeHiEoAu.5;lC^1Knn2-A;#eA;!ssa;ce;fBo,p?Ava9;d?T;et1;moAna8t?u1;c.1M<0;<;a01eYhiXiT/ssSoErAuciJ;iAusc0N;`$nA<0;e]A;mo;gno^,lKmGnBp%15rAs2;da,oDpo,so;dizioDsBtA;o,r)~;egAigl3;na;ni;i0m%ciBpAuF;i1&an9os1ut%;anA;@;azA#Wpa;ioA;ne;e,i0;ascu9bo,eU-BviA;+,&;aAà;di9;avi,+,_2;nBrA;ch3ot1;a,e4t8;ffè,lc3mNnIpGrEs2uCvA;alAo;ie4~;sa;a,e;icA;a,o;elli,itAo;a9oE;cCdida1i,zA;onA;e,i;elA;~;e6pA;iWo;aJiFoDrCuA;+,r8;ro;acc3i=nZ;cHlA;/;cic&t5glie-7r6scA;ot1;.;=;g9mbinCnBrB-aA;glN;(;a,e,i,o;no;cZdr$X%VlSmOnHpFrEtCu[Bvv%sar3;io;!bus;/nUtA;i0o;a>i0che)ogi0$;e,pas]A;ona1;at4droFi>Dn7sB<A;bioO+;$;i,o;!lA;e do^sKi;ni0;alCbi1icBo4;re;a,he,i,o;*0;aBb%A&a1;go,i,o;!*0;eo,op#1;[;<0;+;c#Aqua;do",
+    "Date": "true¦do2ieri,oggi,sta0;ma0notte,sera;ni,ttina;m0podom0;ani",
+    "Noun": "true¦!1:#$%&()*+-./<=>?@[]^_`~:or,er,tt,le,ca,ol,co,ri,ra,la,cc,ti,ta,lo,ic,ma,en,st,te,to,an,si;0:7R;1:7P;2:69;3:6V;4:7I;5:73;6:7D;7:6T;8:7C;9:71;A:6M;B:7G;a7Db6Vc5Kd59e56f4Mg44i3Ul3Jm2Tn2No2Bp15qua14r0TsZtMuIvCzu/heA;aFeEiC)1P;aggi2Kdeo(s4Rno,s3tC;a,t#8;n1rdu7;(nz2lCs(;i0u3;/6Lff?5niEoC;mCv6E;ini,o;*,v$~tà;aMeFit)6rCu%'u9;aCe9ime1W;/8f1X@,%C;a1o;cn?67&HmpFnda,oEr7sC%6;su1tC;a02i,o;do7D+0;es3oC;!-&;fo9vis5J;c0sCv)60;(,s5Z_;a03cXeTfSiOoNpLquad7tDus~d5vC;iluppo,)3;aIell2#iHrGudC;[tEiC;!oC;!so;e4Ii;ad2u%u7;a,*;nza,z57;az5ec1Iia0OoC;rt,sa;gni,ldi;gnDnC]0B;da0is3X;ifi28#C;a,e,ina;ida,#zo;c1AdEgui1me12rC%i@n2;aCie,-,vo;!=;e,ia;aFhDoCu2L;n1po;$Ciavo;mo,zo;.,rCt)a;i0pa;bb8l5NnC;gue,=;aKeHiC;cFfugia1mb#so,sEtDvC;is3)3;ardo,#9-t1;ch5p3Ut#4Cul=1;$(,o;!c.mo,ddi1gDtC;e,=;al6no;d5gazz5JppC;#1res[t46;dr6r<$ g[$a&;a06eXiRl3Bneu@67oKrEuC;bb2Qls43ntC;e1Ei,o;`zo,eGoC;blEcesso,fDgCsp3Iva;e56-m@;ess3Bi>;em0W;mi0K~3Dzzo;lFmErtD]C;a,in6o;a,i0;$i14odoA;iC>,ve4;tCzi4V;ecBi(;aEeD>t0NoCzF;gg8;d54t4;nD]4t1zC;za;o,t2;rCsc2;cHdGiFsC;i0onC;aCe;!&;c)o,od4X;ue;[1#C;so;cKe~,io,lInHrEsCu7;sCt3W;a1eggeAo;*,)2tC;e,iC;!c)a4t3S;i0#ami(;*sceBeC;]4;e,iC;fi0;biet10/hiMggi,liLnJp$HrDspC;eda&,i^;eDgaBoC;!>g5;!cC;ch5;aCe;!i1U;e4oC;m1Wre;mpi0o;!o;aEeDoCumeA;mi,%i;goz5mi0;sDtCziona&;a&,u7;ci3o,tA;aUeOiLoGuC;l3ro,sC;e6?C;a,i]C;a,i;bi&,dFm[t6nEr^,sDtCvim[1;o4_;ai0tr2;do,=gn2;ell6i,o;nDsC;ce.,u7;iOut6;c(Bdi0l2rGsDzC;zo;i,sC;aCi0;gg5;(1;/hin2eHgo,mSnFppa,rEtC;eC<n2K;@3Y+a&;(,i1~0;iCo;!*,e7;]A;aJeGiEodDuC;dCna;ovi0;br6nCs3v2H;ea guiUg2R;gDsY%Czi2E;e7o;a,ge,no;c+DgZ]4tCv#6;o,^;@;de2mpKnDsC=l8;)2;cEgDiz5sC;a.3egn1C;egn20&se;aE[C;<C;vo;nt0W+0;#1ron3;aReOiGoFrEuC;$7iCs1;da;ado,i2C;/8v$9;aIoEuC;bb24-sC;~0;cErnC]4;aCi,o;l2D=;hi,o;c(,r16;.1n$Cr@B;aCe;&;eC.t2Smb2sd1U%6;li0;aSeRiM>t3oGrDuC;ngo,o0tuA;eDu%C;a,i di @4;/8t3;gl8nGrmEsD_C;!g-f8;se%e;aCu.;!gg5;do,^;gliFlEneC#i,~0;!sC;tr2;e,m;!a,o;de24]2;bb+(,migli2ntDtC;a,i(,tu7;as27;nDre26sC;emp5=^;+0t-^;aLeJiGoCu-3;/8lce,mEnn2%C;#eC;!ssa;`d2eB;fDo,p[CsegSva9;d[V;et1;moCnaAt[u1;c-1U<0;<;a07e04hi03iZ.ssYoGrCuciU;iCusc0T;s<`C<0;e~C;mo;gnSlMmInDp$BrCs2;da,oOpo,so;dizioFsEtC;adinCo,r)>;a,i,o;egKigl5;ni;i0m$ciDpCuK;i1&`9os1ut$;`C;^;azFlC#0Rpa;aDegC;a,h0P;na;ioC;ne;atRome;e,i0;ascu9bo,e>,%DviC;*,&;aCà;di9;avi,*,es2;nDrC;ch5ot1;a,e4tA;ffè,lc5mOnLpJrGs2uEvC;alCo;ie4>;sa;a,e;a%Dce4?C;a,o;$04;elli,itCo,poS;a9oX;cDdida1i,zC;on00;elU;e7pC;i02o;aNiHoFrEuC;*,rA;ro;a/5i=nB;cLlC;.;c?&t3glieFr7sC;cCog9;ot1;-;%6;=;c5g9lFmbinEnDrD%aC;gl8;(;a,e,i,o;>;no;c01d+aZ$XlUmQnKpIrHtFu_Dvv$sar5;io;!bus,mobilC;e,i;.nVtC;i0o;a@i0che)ogi0ia;e,pas~C;ona1;at4droBi@En6s8<bioQ;ia;i,o;!lC;e domesMi;ni0;alEbi1?Do4;re;a,he,i,o;+0;aDb$C&a1;go,i,o;!+0;eo,op#1;_;<0;*;c#Cqua;do",
     "Verb": "true¦avvenuTdebboSf8ottenne,utilizzaTv0;a,e0ienK;n1rr0;aCe3à,ò;g3i1n5ut0;a,e,i,o;a0mJsEte,vD;mo,te;aKoK;a1ec0;eEi;!c6i,n5r1t0;e,to;a2e0à,ò;bbeAi,m0st7te;mo,o;i,n0;no;ci8e0;m6s1v0;a7i,o;s1t0;e,i;e1i0;!mo;!ro;mo;a0o;!mo,no,te;!no;ta",
     "PastTense": "true¦aveHdoveFeBf8pot6s1vol0;eGlF;apeFeppEt0;a1e0;mLsGttC;t0vD;a,i,o;e0é;i,mHr2sCvA;osBu0;!i,mFr0;ono;bb4r0;a0i,o;!no,va0;mo,te;m9s4tt0v2;e7i;m7s2v0;a0i,o;!mo,no,te;s1t0;e,i;e1i0;!mo;!ro;mo",
     "Adjective": "true¦:!1:#$%&()*+./<=>?@[]^_`~:et,ne,ts,re,na,ar,ro,se,id,il,rt,tn,ir,mi,er,tt,ni,em,om,no,oc;0:6M;1:6I;2:6P;3:5L;4:68;5:5R;cte,eCit$+1kBlAn9o8p5*6s,[ut,ulboll0N’%eE;f,i6]m,r*h;gg15lgim;d(u]2Zt&p~ la;a/ati,epo,oub;at^,eb;nup,rad;c6Dd67h5Kl1Vm1Rn1Kpic]1r0Ts06t8uqnula7v6;aw,e/,/,ruc;uq;a>avs,n6+lec,t>cs;aOe6i%.;)2QcKdIgGiElu6Ematelpm0nDrAss5%is8u7v6;iv,&f;ges4Nlffa,ti%0;e6n0sa;!e1];e7_,*c6;!>,n0;da,ff.2M;#ra25im?,op?;cipso1l6p6;as;g@,i6nup,&me;r.,v;@c,i+r,$cs6;a,.;af7]v,od,s6;an,@c,u;!s.dos;cca[a,d(m0gorra,iHlFnCrBssap,t6un#+,vi[a1H;/im,lus4n9or,r5s6;!aved,e7it(,o6;cric,[os;r,to1;ac,_;bmog2ellPg3A;g@,i6oiznuf;fn0m6;ode1r#ed;o6rap;cric,v;gge6rav,v*uf;llM(ip;e7$6;cr#sic,tinuta%;c(rf,dNgev*n,hgMiLk*ywen,lInBr8=_eip,v7zz6;~s,urba;/1Io$g;a6ehgnu;rr6vab;ef;aBeAgolob,i8$iv,o6;g)a,libab,pp6;aig;c,d`l,r6s+m,%elap;ot;d_,s;bZd,lim;ap7l6;ag;!en;lgup,n#a;otr5*b;a(c,e7(l6;]f,o,ri;vs;aGbeDo7%@r#6ug/;!)txe;cdrah,i6`s,s$f.,[ur27;gg9r#6;lu,n7s6;e,op;a,i;am,ep;l7n6;uf;ec;eK/HlBn9t$m6;elp7/6;a,laf;m0pus;/6_l5ul;l0pics.;a,l#s,o6;c9ev8gn6p,s;a6is;!i<,[Z;la;es,i<n3ricimes,sum;i6ucC;bo6m;m?,n;lcun,n/;i9$7ossasolg6;(;c.es,r6=3;ep;f7l6;c2`;fa;i7*f6;ed,i7n0;(6rp;nu;aYg2Si9l8ove6;dol,g6n(g2*vafs;a,e1;eb4_;b7de,ga,?sor3ss#,t6v~s3;asr3(c&m,tat;aKi6_?,ulos;cHdDgCm#,nB&9s6%ubm0;&v@7+6;cca;!ri;fe1p6;@;#to,op?;>.,nuigg);ev@p8n6;#6of`c2;ta;!?;so6ud6;`c4;cifit$di,dimC^&p?,iAli?ssa,r9s$psQt8v&sso,zz6;@6/itu;ppa;ad,n0+rra2;=~s4ucY;cc)=4lgi33r6;av;*f;br3c1Td1Ne1Kf`i<,g1Ii0Vm0Qn08p07rWsStJu8v6;an,e6o,ral;.^,o.^;dEge,sBt6;>,*p9s#,t6;)7e6;cn0go1;=0;!o&a;iv,+s7u6;!];!_o;!iv6;.2;a%,eg3ibXn6ot,s5tela.;e7o6;rf,zziV;dicco9i*8m6;i6un_;csan4g*s4t$s;-d7d7;!-d6;*n,us;a8r6sol0;ev6od;s)t;b,n;eCips,oAt8u6;lp,t6;an(rpos,tur%;n3s6;a,ehcG;c,t6;sap,t1C;b8]m,s,t6;al6tel;!l0;/;ap,icinum,~sipe;aMeLiG$Eo7&6um0;f2v2;g/5i7m6;*;di&m,ga%,<n#tRs$m.iBz6;a8o7*po1uti6;%i;mo1vR;nn0tiv)g;cPi6;b,<;d8f,grVmo7ps,<tod,%6;#2;dda,n;r6utig`l;ac,o;p,r;!ig0L;i7r6;#,o(rR;cEs6;#t6sL;ab;cRdOgell0hccorrNnKrCvulf,z6;aps,$6un;m9`p8&ff7%i8uq6;es;.;+;ed;eBot6;a9i6t3;d6rr#;e,$rp6;?;ma,uqe;gan6s;am;a7eg6o?<8;!n0;rc;ap;),e?tlCic7n6;_;im;alg,]vo1;@,uin0;<;rr7s6;um;us;)%Ai7$iza,u6;ac,ef;l7m)6;ip;os;!otua;adBcAi8o7s6ud;if;f,v;ss6tr3;el;ob;]s;ev;c6gnul;c4ePi6+d#;dNfIgGlEmDnCpit,rAs9t6;/5(,s6;itT;op;if,salc;oN[6;ele;accGc#,(t>b,o[#ihcO;ihc,o`ce;bb6latE;up;am,olo6;eg;)gotamen9i6;ce7t$i6;cs;ps;ic;^;rg;>;a8io(mu,(rg)7o%6;uc;%;c7m6;on;ra;aDi6~e1;lpud,<6v;av&9i7_,tudo1;rp;cn6de;iv;sn0;~;n8pac2uq6;ol;];#",
@@ -14139,16 +14139,17 @@ designate
     "MaleNoun": "true¦:e0;l7m6na5r3se2tn0;ed,o0;m,p;ap,m;am,dap,o0;if,uc;c,p;on,uif;as,os",
     "FutureTense": "true¦a2do2potr3s0vorr3;a0tar2;pr1r1;vr0;a1e0à,ò;mo,te;i,nno",
     "ConditionalVerb": "true¦av2dov2pot2s0vor2;a0ta1;p0re1;re0;bbe1i,mmo,st0;e,i;!ro",
-    "Preposition": "true¦a9co7d3f2in,ne1p0su6tra;er,rima;gAi,l8;ino,ra;a2el0i,opo;!l0;!a,o;!g5i,l3;i,l,n0;!tro;!d,g2i,l0;!l0;!a,e,o;li",
-    "Adverb": "true¦:!1:#$%&():ni,na,tt,ce,lo,uq;'hc$,a06c&,eYiUnTo7r6sitarg,à5ì4ù0;i0ss2;g0p;!g0;al;l,s;ig,l;oc$,up;cKiI(s,nDpportCr9s7t0;ibus,(m,n3s2t0;os,ut0;!re05tarpos;eFo%uip;a0uV;cca,t0);!lW#;revar%a,se0;da,ps;evvZt0;eid0la5;!#;!rup;!em3i1rot0;#,ta;civ,f0s0;rep;!la;hc&rap,lgem,rpo0;rp;&,op;eb,is;a2drEl1$modopod,op,r0s1t$va6);agam,eitne(v,ouf;a);mro,ssa;&vGi&ps,m5n4r3srof,%onE)nu1vo0;!d,rtla;moc,vo0;!d;pmFt(;eb,ifB;eis0oc;#,sa;cric,dnocBiv,m7#%am6r3t0),z$tsabba;(vl1so0;ppa;at;es2o1p0u%iridda;os;!c6#f,%ut;ats;ir1mos0;#;pp0;ad;es;$",
-    "Expression": "true¦:a6etulas,h3i1o0éhcc9;aic,g1locce,ttiz,varb;aug,comairug0he;if;a1o0;!b;elb,up;ffu,i1latnaip,ti0v 2zrof;nif allaf,psac;ggann0ha;am",
+    "QuestionWord": "true¦chi,dove,qua0;l1nt0;a,e,i,o;!e,i",
+    "Preposition": "true¦:a9da,e6i4l3n2o0rep,us;darglam,llBnif,pod,rtnoc,s0ttecce;rev,se9;i,oc;aAe9l8oc,us;a9d0en,lg3oc,us;! asuac a;ll1nnart,tna0;idem,rud,tsonon;a5en,us;! eizarg,d,ll2mi1r0znes;f,t;rp;a1e0us;d,n;!d",
+    "Adverb": "true¦:!1:#$%&:ni,na,ce,lo;'hc$,a06c%,eXiUnTo7r6sitarg,à5ì4ù0;i0ss2;g0p;!g0;al;l,sW;ig,l;oc$,up;cKiI&s,nDpportCr9s7t0;ibus,&m,n3s2t0;os,ut0;!re04tarpos;eFottuip;a0uV;cca,t0;!lW#;revartta,se0;da,ps;evvYt0;eid0la5;!#;!rup;!em3i1rot0;#,ta;civ,f0s0;rep;!la;hc%rap,lgem,rpo0;rp;%,op;eb,is;a1drEop,r0sauq,t$va5uq;agam,eitne&v,ouf;mro,ssa;%vGhcKi%ps,m6n5r4srof,uqnu1vo0;!rtla;m1vo0;!d;oc;pmEt&;eb,ifA;eis0oc;#,sa;cric,dnocAiv,m6r3t0uq,z$tsabba;&vl1so0;ppa;at;o1p0uttiridda;os;!c5#f,ttut;ir1mos0;#;pp0;ad;es;$",
+    "Expression": "true¦:aHeCh9i5o0éhccTìs;aic,g3iggiremop2locce,nroig1t0varb;iteppa1tiz,uH; nLnL; nK;erp,if;aug,c2he,noizalutargn1rugua,sFt0;nemilpm0uC;oc;omairugif,rH;a1o0;!b;elb,up;i3llim ei3r2t0v1;as7ton8u0;las;ecaipCovafC;zarg;ffu,i9l7nutrof 5res4s3t0v Bzrof;i1u0;nevneb;nif allaf,psac;ucs; 0an1;an0;oub;atnaip,r0;edevirra;ggann1ha,setroc0; rep;am",
     "Cardinal": "true¦cQdHmilEnovRottDqu9se8tre1uAvent0ze6;i3otLu2;!dHnt0;a1otJu0;no;!cinq2d2nKquatt1se0tré;i,tI;ro;ue;dAssaJttI;a1i0;nd8;raGtt0;ord6ro;aEo;i0le;ardo,on0;e,i;i2od1ue0;!cen3mB;ici;ci0eci8;a1ot0;to;nn1sset0;te;ove;ento2inqu0;a0e;nta;!m0;ila",
     "Ordinal": "true¦:o0;dnocGmi1n9t0vatto,zret;niDraDsF;ced,rp,se0ttE;cid9drai8l8noi8t0vonna2;n2t0;essa0o0;icid;a1e0;c,rt,v;ra5ss7tt1uqnic,v0;on;es,o;lim;e2n0od,rotta1;i0u;uq;rt,s;es",
     "Unit": "true¦bHceFeDfahrenheitIgBhertz,jouleIk8liGm6p4terEy2z1°0µs;c,f,n;b,e1;b,o0;ttA;e0ouceD;rcent,t8;eg7il0³,è9;eAlili8;elvin9ilo1m0;!/h,s;!b6gr1mètre,s;ig2r0;amme5;b,x0;ab2;lsius,ntimè0;tre1;yte0;!s",
     "Month": "true¦a5dic3febbra2g1lugl2ma0nov3otto4sett3;gg1rzo;enna0iugno;io;em0;bre;gosto,prile",
     "WeekDay": "true¦:acinemod,otabas,ìd0;e0renev;locrem,nul,tram,voig",
-    "MaleAdjective": "true¦:!1:#$%&()*+-./<=>?@[]^_`~:ts,re,ar,er,ni,se,ne,na,ir,ra,el,et,mi,ep,or,om,il,ro,em,rt,iv,id;0:JB;1:KK;2:JE;3:HZ;4:KU;5:K2;6:H1;7:K0;8:JZ;9:KO;A:KN;B:KW;C:K9;D:J2;E:GQ;F:JY;G:JR;H:KR;aKRdKOeDJiCUko,muime0oJrIulb;>us,oinuj;bCRc9Pd96e8Ug8Shc4i7Pl7Fm6Zn5Yp5Xr5Fs3Lt0Uu0RvLzI;nJzI;ap,eGot;am?,?b;iIl5oun;rp,s0AtIv;aZiVnU@e,rT)RtKuI;cesIlove;e,n2;aLeJ-cs6uI;do0r#EB;cEffe,ggo90lIpsEr3to0;es,l2;!c,&,(,oI;~%,rI;p,t&;!gI;gus,~;essa,o9;eve0iCEuigga;=0nKsDt>Jut(I;!?HJ;-,m2;if6up;cP&c,gen,lOmrA6nMrKtIv05zzin1Q;iIlocH*s&pp%;ba,lauq;>o,oI.n,#i(mma;ball2c6;!gGW$I;tla,vog;&,sig/;iIude;d1fKD;av$p,iQluH9*OsKuI;ba,lcI;n2);ap,eI;ccJlH5rgIssD;ga,o0;e,us;fIt1;fo,~;c6vI;!/<I~;!oA4;cJgibma,lfrILnIq,tEN;iGT+;on1;a0Xe0Ui0Jl0Fn0Ao08r04sZtMuI;ac,b.b,ca,ffap,iKloJm,*I#a,vod;tn2v*b;ssa,ve;cson7TpmDN;aSeMiKoJuI;icsa,rb;dEr;fnoArI;cs,d,f;dKf$p,ihAn,ps7rI;!~8r2#I;!-;ac,dJeI;l4*b;is2us;da,fIiAm,pm2r#a,),t1;f64lo,s~d7;av,eLim,oJuI;b?,g+,ig8;csan,pI;po,s3;d@,no;eIo48;c8ff7pIs6;aI);!'lla;m&,nIuv;!gi;as,eKiJo0uI;f6)0;f,p3#3vn2;lItta,urc;!o`;a,oJuI;cco,da;c,f,iApFvnI;i2oA;cQdOlNnLrKsJtnIutaG;>,uF8;!iuqs,oF7;efe0uap=;egH6ifI;!ed8(;lHos8up;eIn2;d,(;eCU[pI;=,);[,lpmG2*v,rIuDM;cIgF;n2s3;c0Nd0Mg0Ji0Fl0Dm0Bn04?c,p02rVsUtSuRvOzI;nMzI;iIobba;laJnI;ag];ice9$*g;ava,?bba;/e,iJoI$sE;nnErp;rp,t@;geda8tiba;ad,ei9iI*mr0Fod,s4Ut>sa1;lib15=l;iceBPnFo9s&FT;apNdauq,eLgKoJucI;ca,issa;bale,d,l2;!<1;b[6dIgCNps3;iD0@;es,s3;puz1uccoI;!e0;gNiL(,oI]t,ut]f5V;en,izI;eI~nBMnFH]4R;ffa,lF;d]Iff%,lc1m$t6ps;!bus1s3;ab,>=,~1;aIi+,onE.;!ffa;am,loffa,ocI.p;it.,l5;bb%.,cKd^=,g/`i0lgaJrIz`;av1p?DW;bs,tt6;caihg,?c;eIi45;ip,lI;!ed;if,la11nof;ap,ca8YiIn4ofs,r4ud/4;d6fi#uig,lK#I;^Iif7;odda;ed,pm2;e19i18lHn16oVrSsKuI;fIihc,lc1N;!f3n2;aOeLif,oJuI;csA1r;dot],rI;!g;lDWnnJrpI#;ed,);a,oc;b,rg;aAeIoA;p,vI;~,(,?DNva;c0P/o,fANi05l01mZnYrPssag,tMuIv$n;r#@,ssul,tI;nIr`;/at,oI;m,s;eip,ip&CsItef3;e4oc,ugI;!s3;bmo,ePoL#KuI;ap,me0t*vI;va;as3;giKlJmI;alc,ur;av,od;r,v;dCHis*p,mun,*g;/ev,gog$v,imul,+d;af,&c,mI;og;ad+AeKoI;cIgi9pDtt&f,vH;%im,i$p;g,p;cYdXgUhTlgSn@RoQrNsMzI;aKe0iI*lBo;bma,dFlIv;am,ed;ps,rg;aFU+;e#im,oJuI;c,f;lg,tt`;ig,n;is.p,.;`a$m,og];csE;aCLgaJiI;do0l&,#e0;r2t+v;i#H+Go;cIudif;-p5oI;m,r;cJiIs`;cciBXtH;iAus;ap),eI;d,m=,t1;ce0vvo90;cca,f8Dps7rCBtI;(,ta;aYcas,eSgRoQpsa,rPtNuI;cKd,e,p,taI;mIrud;!e0=;is,sI;!o;n6sIuen;ed,inB;azzib,uzza;'d,n7vinr5;am,/la,ip;b[,cnBgg/,iLm,nKp3Tsim,tJvIzz`s;!es,op;(,);!<;f,nI#2;%Coigi0;c,ihc,ma,r;poz,uc;aVeTgSiN+m]n,oub,rIut]ppo;eKutI;icIton;at;d@,~o,tI;aCSe,(,);g-ap,hc)m,pla,.LtIu*g,v3;al,nI)d+lc,tede*b;azib,eI;g.,]if;c,m;ed,i*b;iIm.,rF;la,p;b03cXiPlossoGmNrMsLtIv;eJ[op?t^,noI;l,m;bit,l4G;!ip;#,v7;lusum,oIu;r,tto;dOlL.BIsK#-c,vJzI;e*v,ige,+;[ob,oig;<r5$p;aJe%si,iI;cBs%b;r#ua,ti;itouq,(;iJsI;ecn%f,ot;nKrIs)m;^aIfa;!d]n,?fa;^od,$p2;ru,uc;eViIl5on4X$f,u#D;nTr$b/ec,sMtI;luK(,tI;iIo;gCCr4;!'#euq;en*,sI;am,iIo0;d+GhLlleb,=0+8Ts@HtIv&b;lJnI;atr6U<D;a,@;cDgnul;im,o+;!rI;pus,#e;amo+,/l9KlOoJpiIud-C;_,tlum;cKgnBngaJvI;/4-f;m?,ps;cip,iIsu(m;dErga;aJeIiuqn%t,un;b,ns;f,ig,t^;a$po,bbud,c0Hd^0Gg0Ehc0Dlgevs,p0CrNub,vMziI;lJtn&rI;ot;atan,iI;de,t*g;e0vo;aNes,oI;s`4JtI;aJt~dI;%9N;co4GgiI(m-8Arips&;lbbo;c+b,dnZiX=0nTrQs4JtIv;eMiIno7Eub-t;c[bbup,de$,l7nIs9T;as,uI;!mI;=,oc;-JnI;alp,@;po0;e4BoJtI;ib.,n2;it+,no;iIoizulovE;d]JgIru;am=,-o;!%C;v?$f,zI;~uig,n45;egg/,ocF;!ma,pod;cev,s4;avl4&,gaIiG;s,vlF;!r9S;ciss4ifitnD+lib,r4sI;[,n5Volf;ud;av,nIo3Z.l;[as5ul;d[cSnLp?SrJsIta,uqca;?,so;acl5be,oIua;mr4pr2;aJegoI[itt&,odi;mo;rJtnI;a#i,o9;opm<J$tI;~^,t7;!n2;ue;d&f,iRl5nN@LrJuI;n,rc;aIos,ussa;bognol,s,t;ocI;!s;aKeJoI;fo0ib;c3m&t,puC;lb,tiga;br@,cOd*l9gElLmKpJrbi,vI;`,ur;%,-,si,uC;it,u;av,eg,laIos;p,uI;qs;aIs`,ul;!lp;ai2Gc2De2CiO+N?pic&,rMsI;amag$b,eJurI;b,te;d<,iz[Drf,tI;+gig,toG;o9ut;ib,#;a24bof?#ualc,d21f1Sg1Ghc1Fl1Cm14n0Uo0Tp0Sr0Ks0ItI;a0Ae06i04lec,n02o01.,sOtJuI;ano18>a$t;aLeJoI;!-tap;cs,lce,pI;so0;d3t;aS^od,iKonJuI;ca,r;ga;cl5lMm,nLrKtIug(l;+I.,ua;uq;<t%5?$t,ut;abru,oiss87;aJiI;b@1J#;&,n]ig,rutan;i)lcce,lIn@,rd;e,oA;ac,cisp,g,);am?,eI;di,tua;lIm;a+,op;!bafla,g$*,`7lta,nJop,tI;ap,nBopi,);eIg4;g,rf;isa,mKpmBrJ#Iuqca,vlF;!o0;c@edl1Kp;<Km%d,oJrIs4Wu%t;of1;lp3tua;!sB;r5sI;alcoen,/s3ot;dOeMiLoKtI;^It/e;mBoL;d,fl7ttip;l,tas;fs@ta,mun,nI#i;eg;i,(lic;e,it;n5R$;aPiOoIte;c(l4/LfJi,m.,n5rItt<ihc.;c,i,tt/e;/<,nBoI;~%;opI;an;c,lc;m?,tI;ob;aLeKiWoI$t,s2tE;noIta;ce,r#a;dacca,lD;lK(dI;!oI;$a;si;bib,cic,lJoIu%di;bmBcla,tt5;at^,eb;iS.+;aS<2Tla#on,oLrI;e*,uI;riIt[;hc;gad>,lI;!a+,oI;ciLeKiJnI;c<,?c;b,sif;g,t;sp;m,_;%gMenLiJoI;r#at5solif;ce9lo0ng4t*icsI;!a8C;eb;!oI;cs3eg,ibJm6rUtI;ame(c,of;otua;-uig,ol^,rI;on;lc;c.,l,rbe;c,ic,rg,s(_1;alDes,-,oI;iArI;ab;dr5lliJn@6rI;bu,#ua;di;%a,r6L;c[p<l@,diuq[,ggas,hXloW(m,pma,rQss?,tI;aNnKsiI;lIn4A;aic7;apic<.p,ei*JiI;#3;vo0;-aI=V;vs;aIcVe#e;dnocFiznLlocric,(g-o,p,$JsIv;)cen;ttI;/;a(f;gnBve$mun1;cKgI;nul,oI;laK;cKitJ+I;ib;+;ev,-;as;[;c67d65l24m]*,n20r1HtJvI;aG&b;i1EnI]f,s-t;a0GeI;%tta,c08d01gZiWlUm-pTnRrNsLtJuI;lf1q&f;e41op,$v3sisIt^o0;&,$p;eIsa;!rp;aJeIoif;(,oc8;c,pI;pa,s%t;am$p,iI;mo0t$p;po;avIlecce;e0iuqe;cIlg0Qm]d,*4Bzap3J;iffIs2;e,us8;[Iru;gen,~,l4C;aNece0iMnJuI;l6rp;eIops-r2;pIrpr7;~1;ff3ve;c6v1;aLeK(vJon1)I;loL]ulf;n2va;d,r;f>uCiI;da;ta;c0Ad06g04iZlXm.lWnQpuccoe0rNsLtIv/-27zz%ab=;eiuq1rJsI;~,oc;op=;>,s&I;<1#;ali),b`,ipJoI;lOngi;sa;gaCiLoiI;s)JzoI;me;rp=;csaffa,mI;od;la;l-b,oI;c(v,=C;ccaLggIlibN;%J&ussI;ul;oc1;ihA;avI/e,ig;%C;noJ@I;occa;bIf;ba;av,cJifiIs&fnE;ngis1taG;ip,oI;iArc,t;le,m;aOoJ#uI;lli;iK(m,pas1tI;aI~%t;de0v$08;lgim,$I;f1pus;gS[RlL(=le0tI;[im,*mI;al.p,eI;le;oJpme),uI;d@,llec;cIg0VpD;atte9/@,~nJrI;ic;>$p;imH;lov;a00iJ*l7oI;icn%a,rr4;duteuRtuI;?;a14ed13iSlof,oI;b6veI;caPdaGhcima,noiOpMrKtI;atIon;-5;ediKimma,oI;lp6no,tua,vH;aIl2;sn2;g%,ssa1B;ip;bRcQgOhcs4mNnK$Cs*m,tI;atrDnI$f,so,t7u8;af1eg;aIi3U;voI;ig;is,u;aI`;rf;af,iff3;aUiIon;c(v1d&c1llaf1nSrrRsMtI;a0XsJtHuI;cs3;eIis&V;g,mm2;`8*LsJuaI;lp;eIimma,op0M;lf;r0Ps8;<,o;e21ops3;!b?p0Hc00difZnWrPsnopsNtIvonnE;iKs8teI;cca,psE;-;rIve1;ri;&I;!ri;eJoI;da,m^;dKnJsI;im;ev,luv;is6;ed;igam=,ogI;%I;ap;fa;cLiI;lJnIta0;um2;ppa;>=;ef,urc;bolg,c1Re1Qg1Oi12m0Zn0Fpic(0r06s05tQuI;daGgu,nOsNtI;iL*Kr`,tI;aI/l0M;!f;ve;ba,ri9;ac,s&gn2;am,+;af,/,iU*Kr@JuI;rb;!=;dPiNmJ(I;tn2;!aIi$9urC;dnJt]I;pm2;of;bI];ma;!icI;ca;g3v;~;$vP;b&PeNg00oMtKuI;deco0gua1r,tI;an8luc;a<,nMte9uI;en;!m;cs`,def,talI;inu;ec;a00^o*f,iWoiI;gUsRzI;aOecNiLnJuti#I;oc8;eIuf;vn2;d%t,_I;un;ce;nrIr;<1;acJsI;efo0;co;&;giKmI;-c,rI;<;];b,=ttF;iJ]I;f8n;+,tto;cWdrUnol2rRzI;i1nJ.Iz%;m,p;aNeI;diKsJtD;op;);fn2s&I;!p;#7;>J@I#ud1;^;=;o=0;rp;e9ifKos,$mm2uI;rc;oc;fu,itKrI;>I;us;.;/I;!li;di,l,r;iIol;d%,poJsI;um;_;+GrM;rg;aQiLoI;lJrI;ef,ta;ev;ff7lI;ef8pmF;es;!(;os;ciKdJp5v`;ac;ua;fJpsrI;>;fe;rIus;ad+Con;#;ci00dZisaXloWrutazza9sTtIvitaizi1;inR(c1sI;aisutOiI;=tM(KoJzzI;%;ge;mmI;ef;to;*;(;if;?,uA;cs;ps;`;tnH;af;@;fJ#[ai$t4;am;ingB;is",
-    "FemaleAdjective": "true¦:!1:#$%&()*+-./<=>?@[]^_`~:na,re,ro,or,ni,op,ir,em,ts,et,ps,se,ar,es,ep,el,il,ne,om,ra,is,am;0:5Y;1:9Y;2:9V;3:AE;4:7G;5:AH;a6;bAJc6Gd63e5Pg5Li4Ll4Fm3Wn2Zpuc,r2Is1StYuWv6zz+;aUi6oun;rp,sLt6;aEiD]ve1^e,%/,<Ct8u6;c>6love;e,n0;a8e7u6;do1r-0;ffe,ggo18ll0;!c;!ggus;mi1(fed,s)4Jte26;cAerc,gen,l9m%n,n8r6t]<rpp=,von4zzin0S;?o,o6_n,-i(mma;m+m0val;!g?mi,$vog;er,sig@;ifing`,ude;iB]f2s6ulcn0;ap,e6;cc8l1Xr6;g6/e;ga,o1;e,us;ced,v6;!@.;lsoguj,tto;ci/0di<r,n6;eg4i2J#;a08e05iZlXnToRrNsEt8u6;ca,d$p,lo6rb,ttab;ssa,ve;aAe7if,ur6;b,-2;dd7f$p,ggos,n,/os,r6to1;idK-*;`0us;!da,ip,pm0r-a,<,t4;av,ed^,i8o7u6;b&,ig;csan,ppo;c9l7m,n6ssab,ud4ve1x_m,zan;imulli,um0;a6os;icos,noizan,tip3;`um,saf6;!it#;auq,e6oc;c7p6;a,oc;!(;mer,n6/eCuv;!gi;e7i6o1u0V;p2v;l6tta;!oiv;a,)>,u6;da;bio1c[/e,deAics,l8n7s6ut=g;!)pa,s2W;eg^i1if4u;o6up;p^s0s;d,(;l0O]v,r6;c6g>;n0s2;cSgRiPlNmMnJ&c,pma-,rDssap,tBut]cca,v9z6;#va,%f,zi6;laice/,n6;ag%;@e,i1o6;n(r,rp;i6nocs,te/a4ummi;bas2m[;aAdauq,e8o7$6;!f;d,l0;d`n0p6;m.,s2;ihc2p>;id%,(,o7%igga,ut%f6;!s;d#bba,en;i#,o(r,_;o6_p;cit5si;c&c,d+mi,ga,lga6;bs,tted;@,nulo1;ci/,i6#m,_m;fit%f,l6;ed,p6;m0pa;eTiRlaf,]QoErCs7u6;ff2ihc;ab,e8if,o6ur;b,dot%,r6;!g,ollaig;l6n#,/,-;f*,pm0;acs,ev6;id,(,&0G;iBloAmaf,(9r7t6utn^,v$n;lociff2s0;+un,o6;g*,lod,malc;mul,ug#s;ci$p,p);cc&,f~,gi9r8z6;e1ib6;ma;e-im,ottiv,uc;ler,t6;<1;d,mmi,t4;ce6vv&pmi;d,rp;r6t;pm0;aLbmu,cXeDoC/a,ruzza,u6;c9d,p,t6;a6uf;m6rud;!e1;`,s6;!o;nos,vinr3;bCf[&t?,gg@,iBmAn8t7v6zzivs;!>,);(,<;!.,o6;c#ib,ss&;!us;n69-0;[,$b;c,ihc,ma,r;!aLeJged,iC#m%n,oBr6ut%ppo;e7u6;id,tton;d^,ido,t6;a6e,(,<;m,p;n,ub;cBdaAg*ap,llatJpla,r44t6v2;al,n6<d#lc;azib,e6;l6%if;as;tn0;iv;cip,gid4i6m5$s;la,p;bruLcGdap,er0gap,i8m7pm3r-,t6;e45[)&t+,nol;&,u;dCgi1Hl9s$p,t7voig,z6;e]v,ige,#,_m;si6;rc;a7i6;c`,s=b;r5Wti;+,itouq,(;i6sot;l8n$p0r6ss+;+a6fa;!&fa;bbuper,g#;!=txe;erLi6on28$f,u-);nIr$b@ec,sAt6;lu8(,t6;>,i6o;g@,_m;!n?;eCs6;~,?,i6o1;d#rg,h8lleb,#voig,ssab,t6;av@e,la,#t%pmi,r6;of;cit#,gn6;ul;d+,n];im,o6;mo,#;p7t6;<;us;@lAl9o6;c7g(s,nga6s;m&,/;cip,*ga;aig,eb,iuq#rt;=ap;a$po,bbud,c02d+01g00hccZpYr7ve1zi6;ge;a8>,o6po1;sivvo1ta6;g[bbo,%;dnRiOmi1nIrEsBt6v;e9i6nolov;c[bbup,de$,los,n6%nFs$vinu;as,u6;!m0;icos,n^;$v7<c6;en;va;e7ga,t6um;ib5n0;n6ttH;im;i7oiz6;=f,ulov*;d%8g6;~6i%;mi;!=-;v&r7z6;iduig,#(f;ef;egg6oc>;@;ma,pod;ev;gavl>,*g;!$t4;c`sFifitn);ud;po;l8n7ola#,r6;al;[as3ul;eb;nCpo9r6;be,ea,o6;mr6pr0;~;]6rue;tr6;ap;a6eg^o,g[,odi;r7tn6;a-i,)s;)m.7$t6;id+,tos;!n0;oc;deHiDl3noA_7u6;n,rc;b6t;m6ogn6;ol;f7t6;&;!o1;b%m,dn@/,g*,l8mu,p7u6;lf,q[;=,*;av,os;rf;!ai33c30erg,iC#B&picAr9s6;e6urte;d.,rf,tn6;agig,ec.t>;)s,ut;er;ib;a2Rba5d2L.o1f26g1Thc1Rl1Gm16n0Ro$,p0Pr09s07t6vic;aXeSiRlQnMoLs7t6uec~_f;at,[le;aH+Gi6;cl3lBm,n8rut,t6ug(l;#6_;uq;a7@le,o6;ga;bru,mu;a8i6;b^6-;otua;er,n%ig,rutan;od;i<lcce,l6n^,t#f;e,ocs,p;ac,g;a7e6;di,tua;!m6;>,&;ec;la#,m,rc;!g$9iv8lYn7),t6;)i,<;eg,g~&t04ic;os;];m8pe,r6-;co6p;med,t0R;e9m=8o7%f4;(;lp2rc,tua;d,g;lbo1t6;~,s`;if6r3saZ;!at+;bJd(lic,eEiCo9t6;+oeg,t@e6;!&6;di;.,t6;s,t6;ip;l,p6;me;bi,f7m6]g,ttab;un;i$p,s6;!^6;ta;eg6;la;e,it,m[o;$;aHeGiF#tiEo6te,u;br3eBf9m5n3r6tt.ihc5;c,i,t6;te6;le;@.,nToid6;=;l)6;an;rb;lc;cs;cluv,g7m6;&,rT;%;aCen,iVo8rYs7t6;*;`,oc;c,no7ta6;!#;ce,rt6;sa;l7(d6;!o$a;si;aEbC.otB`ab,lAo6;bm8t6;so6t3;pa;`;at+,eb;si5;b6ib;up;c6ti;ov;iHr=6;eg;aH.Uol9ru6;ri7t6;[;hc;aCo6;c9e8fr7ib,nc6%.Vtno;.;^;g,hc5t;e,i6;sp;#;m,rt;=gCi7osol6;if;c8t]ics6;!atn6;af;ap,e6;/;!itAo6;cs2eg,mQt6;~en6of;ic;id;=6;-;rp;+,*uAo7r6;on;*7l6;+;?;ig;c5l,rbe;rg;al7>,*,&6;ab;);dr3n^8r6;-6;ua;ed;ac;a5r6;>;_",
+    "MaleAdjective": "true¦:!1:#$%&()*+-./<=>?@[]^_`~:ts,re,er,ni,ar,se,na,ne,ir,ra,el,mi,et,il,ro,ep,or,om,em,rt,iv,id;0:JD;1:KM;2:JG;3:I1;4:KV;5:K4;6:H3;7:K2;8:K1;9:KP;A:KX;B:KB;C:J4;D:GS;E:K0;F:JT;G:F3;H:KS;aKTdKQeDKiCVko,muime0oJrIulb;@us,oinuj;bCSc9Pd96e8Ug8Shc4i7Ol7Em6Yn5Xp5Wr5Es3Kt0Uu0RvLzI;nJzI;ap,eFot;am[,[b;iIl5oun;rp,s0AtIv;aZiVnU]e,rT)RtKuI;cesIlove;e,n2;aLeJ-cs6uI;do0r#ED;cDffe,ggo90lIpsDr3to0;es,l2;!c,%,&,oI;~(,rI;p,t%;!gI;gus,~;essa,o9;eve0iCFuigga;<0nKsCt@Jut&I;![HL;-,m2;if6up;cP%c,gen,lOmrA7nMrKtIv05zzin1P;iIlocH+s%pp(;ba,lauq;@o,oI.n,#i&mma;ball2c6;!gGY$I;tla,vog;%,sig/;iIude;d1fKE;av$p,iQluHB+OsKuI;ba,lcI;n2);ap,eI;ccJlH7rgIssC;ga,o0;e,us;fIt1;fo,~;c6vI;!/=I~;!oA5;cJgibma,lfrINnIq,tEQ;iGV*;on1;a0We0Ti0Il0En09o07r03sYtLuI;ac,b.b,ca,ffap,iJloIm,+GS#a,vod;ssa,ve;cson7UpmDQ;aSeMiKoJuI;icsa,rb;dDr;fnoGrI;cs,d,f;dKf$p,ihGn,ps7rI;!~8r2#I;!-;ac,dJeI;l4+b;is2us;da,fIiGm,pm2r#a,),t1;f64lo,s~d7;av,eLim,oJuI;b[,g*,ig8;csan,pI;po,s3;d],no;eIo48;c8ff7pIs6;aI);!'lla;m%,nIuv;!gi;as,eKiJo0uI;f6)0;f,p3#3vn2;lItta,urc;!o`;a,oJuI;cco,da;c,f,iGpEvnI;i2oG;cQdOlNnLrKsJtnIutaF;@,uFB;!iuqs,oFA;efe0uap<;egH9ifI;!ed8&;lHos8up;eIn2;d,&;eCY>pI;<,);>,lpmG5+v,rIuDP;cIgE;n2s3;c0Nd0Mg0Ji0Fl0Dm0Bn04[c,p02rVsUtSuRvOzI;nMzI;iIobba;laJnI;ag?;ice9$+g;ava,[bba;/e,iJoI$sD;nnDrp;rp,t];geda8tiba;ad,ei9iI+mr0Fod,s4Ut@sa1;lib15<l;iceBSnEo9s%FW;apNdauq,eLgKoJucI;ca,issa;bale,d,l2;!=1;b>6dIgCRps3;iD3];es,s3;puz1uccoI;!e0;gNiL&,oI?t,ut?f5W;en,izI;eI~nBPnFK?4R;ffa,lE;d?Iff(,lc1m$t6ps;!bus1s3;ab,@<,~1;aIi*,onD.;!ffa;am,loffa,ocI.p;it.,l5;bb(.,cKd^<,g/`i0lgaJrIz`;av1p[DZ;bs,tt6;caihg,[c;eIi45;ip,lI;!ed;if,la11nof;ap,ca90iIn4ofs,r4ud/4;d6fi#uig,lK#I;^Iif7;odda;ed,pm2;e19i18lHn16oVrSsKuI;fIihc,lc1N;!f3n2;aOeLif,oJuI;csA3r;dot?,rI;!g;lDZnnJrpI#;ed,);a,oc;b,rg;aGeIoG;p,vI;~,&,[DQva;c0P/o,fAQi05l01mZnYrPssag,tMuIv$n;r#],ssul,tI;nIr`;/at,oI;m,s;eip,ip%BsItef3;e4oc,ugI;!s3;bmo,ePoL#KuI;ap,me0t+vI;va;as3;giKlJmI;alc,ur;av,od;r,v;dCKis+p,mun,+g;/ev,gog$v,imul,*d;af,%c,mI;og;ad*GeKoI;cIgi9pCtt%f,vH;(im,i$p;g,p;cYdXgUhTlgSn]RoQrNsMzI;aKe0iI+lAo;bma,dElIv;am,ed;ps,rg;aFW*;e#im,oJuI;c,f;lg,tt`;ig,n;is.p,.;`a$m,og?;csD;aCOgaJiI;do0l%,#e0;r2t*v;i#H*Fo;cIudif;-p5oI;m,r;cJiIs`;cciC0tH;iGus;ap),eI;d,m<,t1;ce0vvo93;cca,f8Fps7rCEtI;&,ta;aYcas,eSgRoQpsa,rPtNuI;cKd,e,p,taI;mIrud;!e0<;is,sI;!o;n6sIuen;ed,inA;azzib,uzza;'d,n7vinr5;am,/la,ip;b>,cnAgg/,iLm,nKp3Usim,tJvIzz`s;!es,op;&,);!=;f,nI#2;(Boigi0;c,ihc,ma,r;poz,uc;aVeTgSiN*m?n,oub,rIut?ppo;eKutI;icIton;at;d],~o,tI;aCVe,&,);g-ap,hc)m,pla,.LtIu+g,v3;al,nI)d*lc,tede+b;azib,eI;g.,?if;c,m;ed,i+b;iIm.,rE;la,p;b03cXiPlossoFmNrMsLtIv;eJ>op[t^,noI;l,m;bit,l4I;!ip;#,v7;lusum,oIu;r,tto;dOlL.BLsK#-c,vJzI;e+v,ige,*;>ob,oig;=r5$p;aJe(si,iI;cAs(b;r#ua,ti;itouq,&;iJsI;ecn(f,ot;nKrIs)m;^aIfa;!d?n,[fa;^od,$p2;ru,uc;eViIl5on4Z$f,u#C;nTr$b/ec,sMtI;luK&,tI;iIo;gCFr4;!'#euq;en+,sI;am,iIo0;d*FhLlleb,<0*8Ws]HtIv%b;lJnI;atr6X=C;a,];cCgnul;im,o*;!rI;pus,#e;amo*,/l9NlOoJpiIud-B;_,tlum;cKgnAngaJvI;/4-f;m[,ps;cip,iIsu&m;dDrga;aJeIiuqn(t,un;b,ns;f,ig,t^;bbud,c0Hd^0Gg0Ehc0Dlgevs,p0CrNub,vMziI;lJtn%rI;ot;atan,iI;de,t+g;e0vo;aNes,oI;s`4LtI;aJt~dI;(9Q;co4IgiI&m-8Drips%;lbbo;c*b,dnZiX<0nTrQs4LtIv;eMiIno7Iub-t;c>bbup,de$,l7nIs9W;as,uI;!mI;<,oc;-JnI;alp,];po0;e4DoJtI;ib.,n2;it*,no;iIoizulovD;d?JgIru;am<,-o;!(B;v[$f,zI;~uig,n47;egg/,ocE;!ma,pod;cev,s4;avl4%,gaIiF;s,vlE;!r9V;ciJifitnC*lib,r4sI;>,n5Yolf;r,ss4;ud;av,nIo40.l;>as5ul;d>cSnLp[SrJsIta,uqca;[,so;acl5be,oIua;mr4pr2;aJegoI>itt%,odi;mo;rJtnI;a#i,o9;opm=J$tI;~^,t7;!n2;ue;d%f,iRl5nN]LrJuI;n,rc;aIos,ussa;bognol,s,t;ocI;!s;aKeJoI;fo0ib;c3m%t,puB;lb,tiga;b?m,cOd+l9gDlLmKpJrbi,vI;`,ur;(,-,<l,si,uB;it,u;av,eg,laIos;p,uI;qs;aIs`,ul;!lp;ai2Hc2Ee2DiO*N[pic%,rMsI;amag$b,eJurI;b,te;d=,iz>Crf,tI;*gig,toF;o9ut;ib,#;a25bof[#ualc,d22f1Tg1Hhc1Gl1Dm15n0Vo0Up0Tr0Ls0JtI;a0Be07i05lec,n02o01.,sOtJuI;ano19@a$t;aLeJoI;!-tap;cs,lce,pI;so0;d3t;aS^od,iKonJuI;ca,r;ga;cl5lMm,nLrKtIug&l;*I.,ua;uq;=t(5[$t,ut;abru,oiss89;aJiI;b]1K#;%,n?ig,rutan;i)lcce,lIn],rd;e,oG;ac,cisp,g,);aJeI;di,tua;!m[;lIm;a*,op;!bafla,g$+,`7lta,nJop,tI;ap,nAopi,);eIg4;g,rf;isa,mKpmArJ#Iuqca,vlE;!o0;c]edl1Kp;=Km(d,oJrIs4Xu(t;of1;lp3tua;!sA;r5sI;alcoen,/s3ot;dOeMiLoKtI;^It/e;mAoL;d,fl7ttip;l,tas;fs]ta,mun,nI#i;eg;i,&lic;e,it;n5S$;aPiOoIte;c&l4/LfJi,m.,n5rItt=ihc.;c,i,tt/e;/=,nAoI;~(;opI;an;c,lc;m[,tI;ob;aLeKiWoI$t,s2tD;noIta;ce,r#a;dacca,lC;lK&dI?*p;!oI;$a;si;bib,cic,lJoIu(di;bmAcla,tt5;at^,eb;iS.*;aS=2Ula#on,oLrI;e+,uI;riIt>;hc;gad@,lI;!a*,oI;ciLeKiJnI;c=,[c;b,sif;g,t;sp;m,_;(gMenLiJoI;r#at5solif;ce9lo0ng4t+icsI;!a8C;eb;!oI;cs3eg,ibJm6rUtI;ame&c,of;otua;-uig,ol^,rI;on;lc;c.,l,rbe;c,ic,rg,s&_1;alCes,-,oI;iGrI;ab;dr5lliJn]6rI;bu,#ua;di;(a,r6M;c>p=l],diuq>,ggas,hXloW&m,pma,rQss[,tI;aNnKsiI;lIn4B;aic7;apic=.p,ei+JiI;#3;vo0;-aI<V;vs;aIcVe#e;dnocEiznLlocric,&g-o,p,$JsIv;)cen;ttI;/;a&f;gnAve$mun1;cKgI;nul,oI;laK;cKitJ*I;ib;*;ev,-;as;>;c68d66l25m?+,n22r1JtJvI;aF%b;i1GnI?f,s-t;a0GeI;(tta,c08d01gZiWlUm-pTnRrNsLtJuI;lf1q%f;e42op,$v3sisIt^o0;%,$p;eIsa;!rp;aJeIoif;&,oc8;c,pI;pa,s(t;am$p,iI;mo0t$p;po;avIlecce;e0iuqe;cIlg0Rm?d,+4Czap3K;iffIs2;e,us8;>Iru;gen,~,l4D;aNece0iMnJuI;l6rp;eIops-r2;pIrpr7;~1;ff3ve;c6v1;aLeK&vJon1)I;loL?ulf;n2va;d,r;f@uBiI;da;ta;c0Bd07g05i00lYm.lXnRpuccoe0rOsMtJv/-28zzI;(ab<,-f;eiuq1rJsI;~,oc;op<;@,s%I;=1#;ali),b`,ipJoI;lOngi;sa;gaBiLoiI;s)JzoI;me;rp<;csaffa,mI;od;la;l-b,oI;c&v,<B;ccaLggIlibN;(J%ussI;ul;oc1;ihG;avI/e,ig;(B;noJ]I;occa;bIf;ba;av,cJifiIs%fnD;ngis1taF;ip,oI;iGrc,t;cs;le,m;aOoJ#uI;lli;iK&m,pas1tI;aI~(t;de0v$07;lgim,$I;f1pus;gS>RlL&<le0tI;>im,+mI;al.p,eI;le;oJpme),uI;d],llec;cIg0UpC;atte9/],~nJrI;ic;@$p;imH;lov;aZiJ+l7oI;icn(a,rr4;duteuQtu[;a14ed13iSlof,oI;b6veI;caPdaFhcima,noiOpMrKtI;atIon;-5;ediKimma,oI;lp6no,tua,vH;aIl2;sn2;g(,ssa1B;ip;bRcQgOhcs4mNnK$Bs+m,tI;atrCnI$f,so,t7u8;af1eg;aIi3U;voI;ig;is,u;aI`;rf;af,iff3;aUiIon;c&v1d%c1llaf1nSrrRsMtI;a0XsJtHuI;cs3;eIis%V;g,mm2;`8+LsJuaI;lp;eIimma,op0M;lf;r0Ps8;=,o;e21ops3;!b[p0Hc00difZnWrPsnopsNtIvonnD;iKs8teI;cca,psD;-;rIve1;ri;%I;!ri;eJoI;da,m^;dKnJsI;im;ev,luv;is6;ed;igam<,ogI;(I;ap;fa;cLiI;lJnIta0;um2;ppa;@<;ef,urc;bolg,c1Re1Qg1Oi12m0Zn0Fpic&0r06s05tQuI;daFgu,nOsNtI;iL+Kr`,tI;aI/l0M;!f;ve;ba,ri9;ac,s%gn2;am,*;af,/,iU+K?mJuI;rb;!<;dPiNmJ&I;tn2;!aIi$9urB;dnJt?I;pm2;of;bI?;ma;!icI;ca;g3v;~;$vP;b%PeNg00oMtKuI;deco0gua1r,tI;an8luc;a=,nMte9uI;en;!m;cs`,def,talI;inu;ec;a00^o+f,iWoiI;gUsRzI;aOecNiLnJuti#I;oc8;eIuf;vn2;d(t,_I;un;ce;nrIr;=1;acJsI;efo0;co;%;giKmI;-c,rI;=;?;b,<ttE;iJ?I;f8n;*,tto;cWdrUnol2rRzI;i1nJ.Iz(;m,p;aNeI;diKsJtC;op;);fn2s%I;!p;#7;@J]I#ud1;^;<;o<0;rp;e9ifKos,$mm2uI;rc;oc;fu,itKrI;@I;us;.;/I;!li;di,l,r;iIol;d(,poJsI;um;_;*FrM;rg;aQiLoI;lJrI;ef,ta;ev;ff7lI;ef8pmE;es;!&;os;ciKdJp5v`;ac;ua;fJpsrI;@;fe;rIus;ad*Bon;#;ciZdYisaWloVrutazza9sTtIvitaizi1;inR&c1sI;aisutOiI;<tM&KoJzzI;(;ge;mmI;ef;to;+;&;if;[;ps;`;tnH;af;];fJ#>ai$t4;am;ingA;is",
+    "FemaleAdjective": "true¦:!1:#$%&()*+-./<=>?@[]^_`~:na,ro,or,re,ni,op,ir,em,ts,et,ps,se,ar,el,il,ne,om,ep,ra,am,lo,er;0:5X;1:9X;2:9U;3:AD;4:7F;5:AG;6:AF;a7;bAJc6Gd63e5Pg5Li4Ml4Gm3Xn30puc,r2Js1StZuXv7zz+;aVi7oun;rp,sMt7;aFiE@ve1[e,$/,<Dt9u7;ces7`ve;e,n0;a9e8u7;do1r-0;ffe,ggo18ll0;!c;!ggus;mi1(fed,s)4Kte27;cB~c,gen,lAm$n,n9r7t@<rpp=,von4zzin0S;]o,o7^n,-i(mma;m+m0val;!g]mi,&vog;~,sig>;ifingis,ude;iC@f2s7ulcn0;ap,e7;cc9l1Yr7;g7/e;ga,o1;e,us;ced,v7;!>.;lsoguj,tto;ci/0di<r,n7;eg4i19#;a08e05iZlXnToRrNsFt9u7;ca,d&p,`7rb,ttab;ssa,ve;aBe8if,ur7;b,-2;dd8f&p,ggos,n,/os,r7to1;idK-*;is0us;!da,ip,pm0r-a,<,t4;av,ed[,i9o8u7;b%,ig;csan,ppo;csafAl8m,n7ssab,ud4ve1x^m,zan;imulli,um0;a7os;icos,noizan,tip3;!it#;auq,e7oc;c8p7;a,oc;!(;m~,n7/eDuv;!gi;e8i7o1u0X;p2v;l7tta;!oiv;a,)6u7;da;bio1c?/e,deBics,l9n8s7ut=g;!)pa,s2Y;eg[i1if4u;o7up;p[s0s;d,(;l0Q@v,r7;c7g6;n0s2;cTgSiQlOmNnK%c,pma-,rEssap,tCut@cca,vAz7;#va,$f,zi7;laice/,n7;ag$;>e,i1o7;n(r,rp;i7nocs,te/a4ummi;bas2m?;aBdauq,e9o8&7;!f;d,l0;disn0p7;m.,s2;ihc2p6;id$,(,o8$igga,ut$f7;!s;d#bba,en;i#,o(r,^;o7^p;cit5si;c%c,d+mi,ga,lga7;bs,tted;>,nu`1;ci/,i7#m,^m;fit$f,l7;ed,p7;m0pa;eViTlaf,@SoGrDs8u7;ff2ihc;ab,e9if,o7ur;b,dot$,r7;!g,ollaig;l7n#,/,-;f*,pm0;acs,ev7;id,(,%7;tn0;iC`Bmaf,(Ar8t7utn[,v&n;`ciff2s0;+un,o7;g*,`d,malc;mul,ug#s;ci&p,p);cc%,f_,giAr9z7;e1ib7;ma;e-im,ottiv,uc;l~,t7;<1;d,mmi,t4;ce7vv%pmi;d,rp;r7t;pm0;aMbmu,cZeEoD/a,ruzza,u7;cAd,p,t7;a7uf;m7rud;!e1;is,s7;!o;nos,vinr3;bDf?%t],gg>,iCmBn9t8v7zzivs;!es,);(,<;!.,o7;c#ib,ss%;!us;n69-0;?,&b;c,ihc,ma,r;!aMeKged,iE#m$n,oDr8ut$p7;po;e8u7;id,tton;d[,ido,t7;a7e,(,<;m,p;n,ub;cBg*ap,llatJpla,r43t7v2;al,n7<d#lc;azib,e7;l7$if;as;iv;cip,gid4i7m5r6;la,p;bruMcHdap,~0gap,i9m8pm3r-,t7;e45?)%t+,nol;%,u;dDgi1HlAs&p,t8voig,z7;e@v,ige,#,^m;si7;rc;a8i7;cis,s=b;r5Wti;+,itouq,(;i7sot;l9n&p0r7ss+;+a7fa;!%fa;bbup~,g#;!=txe;~Mi7on28&f,u-);nJr&b>ec,sBt7;lu9(,t7;es,i7o;g>,^m;!@p;eDs7;_,],i7o1;d#rg,h9lleb,#voig,ssab,t7;av>e,la,#t$pmi,r7;of;cit#,gn7;ul;d+,n@;im,o7;mo,#;p8t7;<;us;>lBlAo7;c8g(s,nga7s;m%,/;cip,*ga;aig,eb,iuq#rt;=ap;bbud,c03d+02g01hccev,pZr8ve1zi7;ge;a9es,o7po1;sivvo1ta7;g?bbo,$;dnSiPmi1nJrFsCt7v;eAi7no`v;c?bbup,de&,`s,n7$nGs&vinu;as,u7;!m0;icos,n[;&v8<c7;en;va;e8ga,t7um;ib5n0;n7ttI;im;i8oiz7;=f,u`v*;d$9g7;_7i$;mi;!=-;v%r8z7;iduig,#(f;ef;egg7oc6;>;ma,pod;ev;gavl6*g;!&t4;cissFifitn);ud;l9n8ola#,r7;al;?as3ul;eb;nDpoAr7;be,ea,o7;mr7pr0;_;@7rue;tr7;ap;a7eg[o,g?,odi;r8tn7;a-i,)s;)m.8&t7;id+,tos;!n0;oc;deIiEl3noB^8u7;n,rc;b7t;m7ogn7;ol;f8t7;%;!o1;b$m,dn>/,g*,l9mu,p8u7;lf,q?;=,*;av,os;rf;!ai34c31~g,iD#C%picBrAs7;e7urte;d.,rf,tn7;agig,ec.t6;)s,ut;~;ib;a2Sba5d2M.o1f27g1Uhc1Sl1Hm17n0S%e,p0Qr0As08t7vic;aYeTiSlRnNoMs8t7uec_^f;at,?le;aI+Hi7;cl3lCm,n9rut,t7ug(l;#7^;uq;a8>le,o7;ga;bru,mu;a9i7;b[7-;otua;~,n$ig,rutan;od;i<lcce,l7n[,t#f;e,ocs,p;ac,g;a8e7;di,tua;!m7;es,%;ec;la#,m,rc;!g&Aiv9lZn8),t7;)i,<;eg,g_%t05ic;os;@;m9pe,r7-;co7p;med,t0S;eAm=9o8$f4;(;lp2rc,tua;d,g;lbo1t7;_,sis;if7r3salc;!at+;bKd(lic,eFiDoAt7;+oeg,t>e7;!%7;di;.,t7;s,t7;ip;l,p7;me;bi,f8m7@g,ttab;un;i&p,s7;![7;ta;eg7;la;e,it,m?o;&;aIeHiG#tiFo7te,u;br3eCfAm5n3r7tt.ihc5;c,i,t7;te7;le;>.,nUoid7;=;l)7;an;rb;lc;cs;cluv,g8m7;%,rU;$;aDen,iWo9rZs8t7;*;is,oc;c,no8ta7;!#;ce,rt7;sa;l8(d7;!%ea;si;aFbD.otCisab,lBo7;bm9t7;so7t3;pa;is;at+,eb;si5;b7ib;up;c7ti;ov;iIr=7;eg;aI.VolAru7;ri8t7;?;hc;aDo7;cAe9fr8ib,nc7$.Wtno;.;[;g,hc5t;e,i7;sp;#;m,rt;=gDi8osol7;if;c9t@ics7;!atn7;af;ap,e7;/;!itBo7;cs2eg,mRt7;_en7of;ic;id;=7;-;rp;+,*uBo8r7;on;*8l7;+;];ig;c5l,rbe;rg;al8es,*,%7;ab;);dr3n[9r7;-7;ua;ed;ac;a5r6;es;^",
     "Currency": "true¦$,aud,bScQdLeurKfJgbp,hkd,iIjpy,kGlFnis,p8r7s3usd,x2y1z0¢,£,¥,ден,лв,руб,฿,₡,₨,€,₭,﷼;lotySł;en,uanR;af,of;h0t6;e0il6;k0q0;elM;iel,oubleLp,upeeL;e3ound0;! st0s;er0;lingH;n0soG;ceFn0;ies,y;empi7i7;n,r0wanzaCyatC;!onaBw;ls,nr;ori7ranc9;!os;en3i2kk,o0;b0ll2;ra5;me4n0rham4;ar3;ad,e0ny;nt1;aht,itcoin0;!s",
     "SportsTeam": "true¦!2;:!1:#$%&()*+-/<=>?@[]^_`~:na,al,ts,no,et,er,ar,ra,ti,la,ro,ni, o, s, e,ma,c ,it,el,ap,lo;$liv &%a,c1Ud(inu 1Oe1K&i1Go[nyd 1Fr1Ds6t5xos 3y0zzaj hatu;-]0x$ag $;eko%,ffidHre%e0sas#k g=t<ps;ci_,h1M;d) 17(ihw0;!>1H;aehWc`mi /)t&m;$/d cf,buc1Ec^12d0Ye0Jfeihc0Ig=k0Hk08l00m*?06nQoNpac(ihw revuoc#v,r7t2y0;a0obwoc0D;j@ulb7rF;e2~c?i~pGn0oirt`17;aig 0iasV;k1LoG;ggunJj1Jkcor 12m0Rn0; nylkoorb,<h (tol+hc;aEe2o0ups>i&t#0K;ir+w (a% ned~g,tp*0;>t&<t;\\g\\h 10\\j\\e>Abmi9c` 8d7e#ccub6g2ht#p a=~1i/vacNk0lee%0C=+mZppil]5vor nrubkc$b,w)01z$b li*9;$3c` yab ne)g;+c;dod1^E#r 0+h]0B;k+p?neeuq,saxI;! 0;s_eg#?ol; yab `[t;i*0MnuosR;a#id=;t d#lt<p;csic#rf06;eb0Rugaj@lliv&skcaj;c&rb1r%a0;! 0J; revn3;a5ev*00i3o0us xineohp,worb7;c/f Uil0%ip0; -ort0;ed;hp~d0ksd)04l+m0wtQ; i[im;cilep2id=1-t@essenn0x( 0B;(; d#lev_c;?#_< 0R;a2l0;ib>/ffub,ub 0;d)0Mo0C;gnebXn0yorE;id+]0o^anU;aAs0;iuol .0;%;c2wah0; Caes0;@lttaes;abd&[id3i1u0;b@ekuawlim;nkJrevam0;?$/d;! a0;&zi+;>tnem*cBiv3; y-c?as#k;ek#yDiAkauqht+e@soj8l6rd`4t*ip3v0;*b 1~wrebm^0; atoY;atnZ; hgrubst-p;! 0;ogeid2;gae Koi<0; )om^/b; n0;as;kco5l0;lihp0zzirg?ihpmem;! E;! kS;)2ipa1+ziw0; &tg=hsaw;r>d*oN; ^an=c=c;_hta2lec0;! 0;&%ob; d#lkao;ednuht y-]amoh$ko,upstoh [hn(t0;ot;&%uoh;nu 1tu~v)0; d#lgne G;aihpled$i0;hp;k$ t/s /),rif0;>0;gaci0;hc;.c.d,at1dleiffehs,_%ac9[h %ew,re%eh0;c#m;n2o0;senn0;im;$ta;f y-c1igam>d#l<,s w)c?ubmu0;~c; k0;<y 0;wen",
     "Organization": "true¦!2;!1:#$%()*: & ,johnson,s ,er,al,ck;aKbIcHfEgun%n rosGhD$#$,lBm8n4proct(#gamble,quiznoLr3sainsbuJth1u\\c,v0w)-mart;isa,olvo;e 0in lizzy;gues%who,rolling stonD;.e.m.,e/max;a1ew 0;kid%on the blo*,york9;sa,t0;ion) academy of scienc8o;ac'%milk,cdon)d1(cedes0;!-benz;'s,s;'ore),a0;-z-boy,bour party;#m,ewlett-pa*ard;inanci)0rito-lay; tim0;es;arl'%jr,hi* fil-a;en#j(0la*#de*(;ry1;bc,lcatel-lucent,nheus(-busch,pplebee0rby0t&t;'s",
@@ -14444,7 +14445,28 @@ designate
   // console.log(toFemale(toPlural("ridicolo")))
   // console.log(toPlural("ridicolo"))
 
-  const misc$1 = {};
+  // words that the packed lexicon does not have
+  const first = ['FirstPerson', 'PresentTense'];
+  const second = ['SecondPerson', 'PresentTense'];
+  const third = ['ThirdPerson', 'PresentTense'];
+  const thirdPlural = ['ThirdPersonPlural', 'PresentTense'];
+
+  const misc$1 = {
+    // some '-ire' verbs are conjugated both ways - 'applaudisce' and 'applaude'
+    // our model makes the '-isc-' forms, so these are the plain ones
+    applaudo: first,
+    applaudi: second,
+    applaude: third,
+    applaudono: thirdPlural,
+    assorbo: first,
+    assorbi: second,
+    assorbe: third,
+    assorbono: thirdPlural,
+    inghiotto: first,
+    inghiotti: second,
+    inghiotte: third,
+    inghiottono: thirdPlural,
+  };
 
   // import models from '../methods/models.js'
 
@@ -14458,11 +14480,13 @@ designate
   };
 
   let words = {};
+  // every form of every adjective, even the ones that lose their place in the lexicon to a noun - 'pubblico', 'dolce'
+  const adjForms = new Set();
 
   // a bare 'Verb' says less than a conjugation does - 'faranno'
   // .. and so does a tense with no person - 'sapevo'
-  const bare = new Set(['Verb', 'PastTense', 'PresentTense']);
-  const isEmpty = (w) => !words[w] || bare.has(words[w]);
+  const bare$1 = new Set(['Verb', 'PastTense', 'PresentTense']);
+  const isEmpty = (w) => !words[w] || bare$1.has(words[w]);
 
   // these are nothing else - (but 'abbi' is also in our list of names)
   const ownImperatives = new Set(['sii', 'abbi', 'sappi', 'vogli']);
@@ -14565,16 +14589,21 @@ designate
       if (tag === 'MaleAdjective' || tag === 'Adjective') {
         let adj = adjective.toFemale(w);
         words[adj] = words[adj] || 'FemaleAdjective';
+        adjForms.add(w).add(adj);
         adj = adjective.toPlural(w);
         words[adj] = words[adj] || 'PluralAdjective';
+        adjForms.add(adj);
         adj = adjective.toFemalePlural(w);
         words[adj] = words[adj] || 'FemaleAdjective';
+        adjForms.add(adj);
       }
       if (tag === 'FemaleAdjective') {
         let adj = adjective.fromFemale(w);
         words[adj] = words[adj] || 'MaleAdjective';
+        adjForms.add(w).add(adj);
         adj = adjective.toPlural(w);
         words[adj] = words[adj] || 'PluralAdjective';
+        adjForms.add(adj);
       }
       if (tag === 'Infinitive') {
         addVerbs(w);
@@ -14595,6 +14624,14 @@ designate
   //     })
   //   })
   // })
+
+  // first-names, even the ones that lose their place in the lexicon to another word - 'Luca', 'Rosa'
+  const names = new Set();
+  const nameTags = ['FirstName', 'MaleName', 'FemaleName'];
+  nameTags.forEach((tag) => {
+    Object.keys(unpack(lexData[tag] || '')).forEach((w) => names.add(w));
+    Object.keys(unpack(properNouns[tag] || '')).forEach((w) => names.add(w));
+  });
 
   words = Object.assign({}, words, misc$1);
   // console.log(Object.keys(lexicon).length.toLocaleString(), 'words')
@@ -14767,10 +14804,10 @@ designate
   };
 
   // words that the lexicon knows as a singular noun, or as an adjective that can be one - 'il giovane'
-  const isNoun$1 = /^(Noun|Singular|MaleNoun|FemaleNoun)$/;
+  const isNoun$2 = /^(Noun|Singular|MaleNoun|FemaleNoun)$/;
   const isAdj = /^(Noun|Singular|MaleNoun|FemaleNoun|MaleAdjective|Adjective)$/;
-  const has$1 = (str, reg) => words.hasOwnProperty(str) && [].concat(words[str]).some((tag) => reg.test(tag));
-  const isKnown = (str) => has$1(str, isNoun$1);
+  const has$2 = (str, reg) => words.hasOwnProperty(str) && [].concat(words[str]).some((tag) => reg.test(tag));
+  const isKnown = (str) => has$2(str, isNoun$2);
   // 'problema', but not 'casa'
   const isKnownA = (str) => maleWords.has(str) || (isKnown(str) && isMaleA(str));
 
@@ -14782,7 +14819,7 @@ designate
     const hard = stem.replace(/([cg])h$/, '$1');
     const found = [];
     // 'giovane' - but 'le case' is 'casa', before it is 'i casi', and 'tedesche' is no singular
-    if (hard === stem && has$1(stem + 'e', isAdj) && !(isKnown(stem + 'a') && !isMaleA(stem + 'a'))) {
+    if (hard === stem && has$2(stem + 'e', isAdj) && !(isKnown(stem + 'a') && !isMaleA(stem + 'a'))) {
       found.push(stem + 'e');
     }
     // a feminine '-i' plural is an '-e' noun
@@ -14843,7 +14880,7 @@ designate
     all
   };
 
-  var methods = {
+  var methods$1 = {
     verb,
     noun,
     adjective,
@@ -15033,7 +15070,7 @@ designate
   var lexicon = {
     methods: {
       two: {
-        transform: methods,
+        transform: methods$1,
       }
     },
     words,
@@ -15493,7 +15530,7 @@ designate
     return null
   };
 
-  const isTitleCase$1 = function (str) {
+  const isTitleCase$2 = function (str) {
     return /^[A-ZÄÖÜ][a-z'\u00C0-\u00FF]/.test(str) || /^[A-ZÄÖÜ]$/.test(str)
   };
 
@@ -15509,7 +15546,7 @@ designate
     if (i === 0) {
       return
     }
-    if (isTitleCase$1(term.text)) {
+    if (isTitleCase$2(term.text)) {
       setTag([term], 'Noun', world, false, `1-titlecase`);
     }
   };
@@ -15574,9 +15611,12 @@ designate
   const noPeriodAcronym = /[A-ZÄÖÜ]{2,}('s|,)?$/;
   const lowerCaseAcronym = /([a-zäöü]\.)+[a-zäöü]\.?$/;
 
+  // 'E poi?', 'A domani', 'I gatti', 'O questo o quello'
   const oneLetterWord = {
     I: true,
     A: true,
+    E: true,
+    O: true,
   };
   // just uppercase acronyms, no periods - 'UNOCHA'
   const isNoPeriodAcronym = function (term, model) {
@@ -15589,7 +15629,7 @@ designate
     if (str.length > 5) {
       return false
     }
-    // 'I' is not a acronym
+    // 'E' is not an acronym
     if (oneLetterWord.hasOwnProperty(str)) {
       return false
     }
@@ -15741,13 +15781,19 @@ designate
     if (pre) {
       const base = term.normal.slice(pre[0].length);
       const lexicon = world.model.one.lexicon || {};
-      if (base.length > 3 && lexicon[base] !== undefined) {
+      // (only our own words - 'constructor' is on every object)
+      if (base.length > 3 && Object.prototype.hasOwnProperty.call(lexicon, base)) {
         setTag([term], lexicon[base], world, false, '2-prefix-compound');
         return true
       }
     }
     if (cliticInfinitive.test(term.normal)) {
       setTag([term], 'Infinitive', world, false, '2-clitic-infinitive');
+      return true
+    }
+    // '-iere' is a noun, of a job or a thing - 'cameriere', 'bicchiere', 'quartiere'
+    if (/iere$/.test(term.normal)) {
+      setTag([term], ['Noun', 'MaleNoun', 'Singular'], world, false, '2-iere-noun');
       return true
     }
     if (infinitive.test(term.normal)) {
@@ -15759,6 +15805,39 @@ designate
       const lexicon = world.model.one.lexicon || {};
       if (lexicon[term.normal + 'e'] === 'Infinitive') {
         setTag([term], 'Infinitive', world, false, '2-truncated-infinitive');
+        return true
+      }
+    }
+    return null
+  };
+
+  // a word that we do not know may be the plural of a noun that we do - 'lettere', 'collane', 'pesche'
+  // - this runs before the endings are looked at, where '-ere' is an infinitive, and '-che' an adjective
+
+  const has$1 = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
+  const isNoun$1 = (tags) => [].concat(tags).some((tag) => tag === 'Noun' || tag === 'MaleNoun' || tag === 'FemaleNoun');
+
+  const nounPlural = function (terms, i, world) {
+    const term = terms[i];
+    const str = term.normal;
+    if (term.tags.size > 0 || term.implicit !== undefined || str.length < 5 || !/[ei]$/.test(str)) {
+      return null
+    }
+    const lexicon = world.model.one.lexicon || {};
+    const fromPlural = world.methods.two.transform.noun.fromPlural;
+    // an '-e' plural is feminine - 'le lettere' - and an '-i' plural is mostly masculine
+    const genders = str.endsWith('e') ? ['f'] : ['m', 'f'];
+    for (let n = 0; n < genders.length; n += 1) {
+      const singular = fromPlural(str, genders[n]);
+      if (singular && singular !== str && has$1(lexicon, singular) && isNoun$1(lexicon[singular])) {
+        const tags = ['Noun', 'PluralNoun'];
+        const known = [].concat(lexicon[singular]);
+        if (genders[n] === 'f' && !known.includes('MaleNoun')) {
+          tags.push('FemaleNoun');
+        } else if (known.includes('MaleNoun') || (genders[n] === 'm' && singular.endsWith('o'))) {
+          tags.push('MaleNoun');
+        }
+        world.methods.one.setTag([term], tags, world, false, '2-noun-plural');
         return true
       }
     }
@@ -16019,6 +16098,7 @@ designate
   const secondPass = function (terms, world) {
     for (let i = 0; i < terms.length; i += 1) {
       let found = isAcronym(terms, i, world);
+      found = found || nounPlural(terms, i, world);
       found = found || imperative(terms, i, world);
       found = found || verbLike(terms, i, world);
       found = found || suffixCheck(terms, i, world);
@@ -16366,6 +16446,13 @@ designate
       pica: jj,
       sima: jj,
       iosa: jj,
+      losa: jj, //scivolosa
+      nosa: jj, //luminosa
+      rosa: jj, //generosa
+      mosa: jj, //famosa
+      dosa: jj, //fangosa
+      gosa: jj,
+      uosa: jj, //affettuosa
       tosa: jj,
       siva: jj,
       nghe: jj,
@@ -16382,6 +16469,9 @@ designate
       dese: jj,
       lese: jj,
       iose: jj,
+      lose: jj,
+      mose: jj,
+      gose: jj,
       nose: jj,
       rose: jj,
       tose: jj,
@@ -16397,10 +16487,24 @@ designate
       timi: jj,
       iori: jj,
       rosi: jj,
+      losi: jj,
+      nosi: jj,
+      iosi: jj,
+      uosi: jj,
       sivi: jj,
       gico: jj,
       tico: jj,
       lido: jj,
+      // 'limpido', 'timido', 'rigido', 'morbido', 'nitido', 'torrido', 'fluido', 'livido', 'placido'
+      pido: jj,
+      mido: jj,
+      gido: jj,
+      bido: jj,
+      tido: jj,
+      rido: jj,
+      uido: jj,
+      vido: jj,
+      cido: jj,
       anea: jj,
 
       teca: nn,
@@ -17007,6 +17111,53 @@ designate
     suffixPatterns
   };
 
+  // roughly split each sentence into its clauses - at a comma, a colon or a semicolon
+  // (this is quickSplit from compromise, without its english words. it will come from compromise/shared in its next release)
+  const hasComma$1 = /[,:;、，：；]/;
+  const isNumber = /^[0-9]+$/;
+
+  // is the comma before this term the end of a clause?
+  const isSplit = function (terms, i) {
+    const term = terms[i];
+    const before = terms[i - 1];
+    // a place or a date goes on, over its comma - 'toronto, canada', 'tuesday, march 2nd'
+    if (term.tags.has('Place') || term.tags.has('Date') || before.tags.has('Date')) {
+      return false
+    }
+    // so does a list of adjectives - 'pretty, nice, and fun'
+    if (term.tags.has('Adjective') || before.tags.has('Adjective')) {
+      return false
+    }
+    // .. and a list of small numbers - '1, 2, 3'
+    const len = term.normal.length;
+    if ((len === 1 || len === 2 || len === 4) && isNumber.test(term.normal)) {
+      return false
+    }
+    return true
+  };
+
+  // turn a list of sentences into a list of clauses
+  const quickSplit = function (document) {
+    const clauses = [];
+    document.forEach(terms => {
+      let start = 0;
+      for (let i = 0; i < terms.length - 1; i += 1) {
+        if (hasComma$1.test(terms[i].post) && isSplit(terms, i + 1)) {
+          clauses.push(terms.slice(start, i + 1));
+          start = i + 1;
+        }
+      }
+      if (start < terms.length) {
+        clauses.push(terms.slice(start));
+      }
+    });
+    return clauses
+  };
+
+  var methods = {
+    two: { quickSplit },
+  };
+
   var preTagger = {
     compute: {
       preTagger: tagger$1
@@ -17014,7 +17165,248 @@ designate
     model: {
       two: model
     },
+    methods,
     hooks: ['preTagger']
+  };
+
+  // the left-right tagger - rules that change one term, by looking at the word or tag on either side of it.
+  // this is the same rule-format, and the same runner, as compromise's own 'left-right' tagger
+  // - it is copied here because compromise does not export it yet.
+  // this file has no language in it. the rules are in ./by-word.js and ./by-tag.js
+
+  // a neighbour is a word or a #Tag
+  const isContext = /^(?:#[A-Za-z][A-Za-z0-9]*|[\p{L}\p{N}][\p{L}\p{N}'’-]*)$/u;
+  // an action is a #Tag to add, or a !#Tag to remove
+  const isAction = /^!?#[a-z][a-z0-9]*$/i;
+
+  // 'foo', '#Noun', or '(foo|#Noun)' - these all describe one neighbour
+  const parseContext = function (str, fail) {
+    const isList = str.startsWith('(') && str.endsWith(')');
+    const list = isList ? str.slice(1, -1).split('|') : [str];
+    if ((isList && list.length < 2) || list.some(s => !isContext.test(s))) {
+      fail();
+    }
+    const words = new Set();
+    const tags = [];
+    list.forEach(s => {
+      if (s.startsWith('#')) {
+        tags.push(s.slice(1));
+      } else {
+        words.add(s);
+      }
+    });
+    return { words, tags }
+  };
+
+  // turn '[left] _ [right] -> #Tag | !#Tag' into an object
+  const parse = function (key, str) {
+    const fail = () => {
+      throw new Error(`Invalid left-right rule for "${key}": ${str}. Expected "[left] _ [right] -> #Tag | !#Tag".`)
+    };
+    if (typeof str !== 'string') {
+      fail();
+    }
+    const parts = str.split('->').map(s => s.trim());
+    if (parts.length !== 2) {
+      fail();
+    }
+    // every action is done, in this order
+    const actions = parts[1].split('|').map(s => {
+      s = s.trim();
+      if (!isAction.test(s)) {
+        fail();
+      }
+      return s.startsWith('!') ? { unTag: s.slice(2) } : { tag: s.slice(1) }
+    });
+    // '_' is our term, with one neighbour at most on each side
+    const terms = parts[0].split(/\s+/);
+    const index = terms.indexOf('_');
+    if (index < 0 || index > 1 || terms.length - index > 2) {
+      fail();
+    }
+    const rule = { actions, reason: str };
+    if (index === 1) {
+      let left = terms[0];
+      if (left.startsWith('^')) {
+        left = left.slice(1);
+        // how far our term is from the start of its clause
+        rule.start = left ? 1 : 0;
+      }
+      if (left) {
+        rule.pre = parseContext(left, fail);
+      }
+    }
+    if (index < terms.length - 1) {
+      let right = terms[index + 1];
+      if (right.endsWith('$')) {
+        right = right.slice(0, -1);
+        // how far our term is from the end of its clause
+        rule.end = right ? 1 : 0;
+      }
+      if (right) {
+        rule.post = parseContext(right, fail);
+      }
+    }
+    return rule
+  };
+
+  // parse all the rules once, when the model loads.
+  // a key can be several words - 'foo|bar'
+  const compile$1 = function (rules) {
+    const out = {};
+    Object.entries(rules).forEach(([key, list]) => {
+      if (typeof list !== 'string' && !Array.isArray(list)) {
+        throw new Error(`Left-right rules for "${key}" must be a string or an array.`)
+      }
+      const parsed = [list].flat().map(str => parse(key, str));
+      key.split('|').forEach(k => {
+        k = k.replace(/^#/, '');
+        out[k] = out[k] || [];
+        out[k].push(...parsed);
+      });
+    });
+    return out
+  };
+
+  // no context means anything can be on that side
+  const isMatch = function (term, context) {
+    if (context === undefined) {
+      return true
+    }
+    if (!term) {
+      return false
+    }
+    // the 'di' of 'del'
+    if (context.words.has(term.normal) || (term.machine && context.words.has(term.machine))) {
+      return true
+    }
+    return context.tags.some(tag => term.tags.has(tag))
+  };
+
+  // find the rules in this list that fit the term at i
+  const collect = function (list, terms, i, todo) {
+    for (let r = 0; r < list.length; r += 1) {
+      const rule = list[r];
+      if (rule.start !== undefined && i !== rule.start) {
+        continue
+      }
+      if (rule.end !== undefined && i !== terms.length - 1 - rule.end) {
+        continue
+      }
+      if (isMatch(terms[i - 1], rule.pre) && isMatch(terms[i + 1], rule.post)) {
+        todo.push([terms[i], rule]);
+      }
+    }
+  };
+
+  // go through the document once.
+  // every rule looks at the tags as they were, and then all the tagging is done at the end.
+  const leftRight$2 = function (document, model, world) {
+    const { byWord, byTag } = model;
+    const { setTag, unTag } = world.methods.one;
+    const todo = [];
+    document.forEach(terms => {
+      for (let i = 0; i < terms.length; i += 1) {
+        const term = terms[i];
+        if (Object.hasOwn(byWord, term.normal)) {
+          collect(byWord[term.normal], terms, i, todo);
+        }
+        // the 'il' of 'del'
+        if (term.machine && term.machine !== term.normal && Object.hasOwn(byWord, term.machine)) {
+          collect(byWord[term.machine], terms, i, todo);
+        }
+        term.tags.forEach(tag => {
+          if (Object.hasOwn(byTag, tag)) {
+            collect(byTag[tag], terms, i, todo);
+          }
+        });
+      }
+    });
+    todo.forEach(([term, rule]) => {
+      const reason = 'left-right: ' + rule.reason;
+      rule.actions.forEach(action => {
+        if (action.unTag) {
+          unTag([term], action.unTag, world.model.one.tagSet, reason);
+        } else {
+          setTag([term], action.tag, world, null, reason);
+        }
+      });
+    });
+  };
+
+  // rules for one word, by the word or tag on either side of it.
+  // '_' is our word - 'gli _ -> #Noun' means 'after the word "gli", tag this as a Noun'
+  // the syntax is in ./README.md
+  var byWord = {
+    // 'la [via] è stretta', 'in [via] Roma' - but 'e così via', 'vado via'
+    via: ['(la|una|questa|quella|della|nella|sulla|dalla|alla|ogni|in|per|#Possessive) _ -> #Noun | #FemaleNoun | #Singular'],
+    // 'gli [dei]' are the gods - not 'of the'
+    dei: ['(gli|degli|agli|dagli|negli|sugli|quegli) _ -> #Noun | #MaleNoun | #PluralNoun'],
+
+    // ==prepositions==
+    // '[secondo] me', '[secondo] il giornale' - but 'il secondo giorno'
+    secondo: ['_ (me|te|lui|lei|noi|voi|loro|il|lo|la|i|gli|le|l|#ProperNoun) -> !#Value | #Preposition'],
+    // '[lungo] il fiume' - but 'un lungo viaggio'
+    lungo: ['_ (il|lo|la|i|gli|le|l) -> #Preposition'],
+    // '[sopra] il tavolo', '[sotto] il letto' - but 'vado sopra'
+    'sopra|sotto|dentro|dietro|oltre': ['_ (il|lo|la|i|gli|le|l|un|uno|una|#Possessive) -> #Preposition'],
+
+    // '[entro] venerdì', '[entro] la fine del mese' - but 'entro in casa'
+    entro: ['_ (#Date|#Value|il|lo|la|i|gli|le|l|un|uno|una|domani|oggi|stasera|breve|quando) -> !#Verb | #Preposition'],
+    // 'passa [attraverso] un bosco' - but 'Attraverso la strada'
+    attraverso: ['(#Verb|#Noun|#Adjective|#Adverb) _ (il|lo|la|i|gli|le|l|un|uno|una|#Possessive) -> #Preposition'],
+
+    // ==set phrases==
+    // 'di [solito]', 'di [nuovo]'
+    'solito|nuovo|recente|rado': ['di _ -> #Adverb'],
+    // 'senza [dubbio]', 'un [dubbio]'
+    dubbio: ['(senza|in|un|il|alcun|nessun|ogni) _ -> #Noun'],
+
+    // 'due anni [fa]', 'tempo [fa]' is 'ago' - but 'lui fa il medico'
+    fa: ['(anno|anni|mese|mesi|giorno|giorni|settimana|settimane|ora|ore|minuti|secoli|tempo|poco|molto) _ -> #Adverb'],
+    // '[piano] piano'
+    piano: ['_ piano -> #Adverb'],
+    // 'il [solo] modo' - but 'non solo lui'
+    'solo|sola|soli': ['(il|lo|la|i|gli|le|un|una|l) _ #Noun -> #Adjective'],
+    // 'in [quanto] studente' - but 'quanto costa?'
+    quanto: ['in _ -> #Conjunction'],
+    // 'il [bene] comune' - but 'sto bene'
+    bene: ['(il|un|del|al|ogni|suo|mio|tuo|nostro) _ -> #Noun'],
+    // 'il [perché] non importa'
+    perché: ['(il|un) _ -> #Noun'],
+    // 'un tessuto [fino]' - but 'fino a domani'
+    fino: ['#Noun _ $ -> #Adjective'],
+  };
+
+  // rules for any word that has this tag, by the word or tag on either side of it.
+  // '_' is our word - 'una _ -> #FemaleNoun' means 'after the word "una", tag this as a FemaleNoun'
+  // the syntax is in ./README.md
+  var byTag = {
+    '#Noun': [
+      // gender from the indefinite article - 'una [lezione]', 'un [libro]'
+      'una _ -> #FemaleNoun',
+      '(un|uno) _ -> #MaleNoun',
+    ],
+
+    '#Infinitive': [
+      // 'è mio [dovere]', 'il tuo [potere]' - an infinitive after a possessive is a noun
+      '(mio|tuo|suo|nostro|vostro|loro) _ -> #Noun',
+    ],
+  };
+
+  // this is called by the postTagger, before its other rules
+  var leftRight$1 = {
+    model: {
+      two: {
+        leftRight: {
+          byWord: compile$1(byWord),
+          byTag: compile$1(byTag),
+        },
+      },
+    },
+    methods: {
+      two: { leftRight: leftRight$2 },
+    },
   };
 
   // verbs that build their passato prossimo with 'essere' - 'sono andato'
@@ -17032,21 +17424,21 @@ designate
   // 'ho sempre [mangiato]', 'lei è già [partita]', 'non ho mai [visto]'
   // - the participle is often mis-read as a noun, an adjective, or a present-tense verb
 
-  const avere = new Set([
+  const avere$1 = new Set([
     'ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno', 'avevo', 'avevi', 'aveva', 'avevamo', 'avevate', 'avevano',
     'ebbi', 'avesti', 'ebbe', 'avemmo', 'aveste', 'ebbero', 'avrò', 'avrai', 'avrà', 'avremo', 'avrete', 'avranno',
     'abbia', 'abbiano', 'avessi', 'avesse', 'avessimo', 'avessero', 'avrei', 'avresti', 'avrebbe', 'avremmo',
     'avreste', 'avrebbero', 'avere', 'aver',
   ]);
-  const essere = new Set([
+  const essere$1 = new Set([
     'sono', 'sei', 'è', 'siamo', 'siete', 'ero', 'eri', 'era', 'eravamo', 'eravate', 'erano', 'fui', 'fosti', 'fu',
     'fummo', 'foste', 'furono', 'sarò', 'sarai', 'sarà', 'saremo', 'sarete', 'saranno', 'sia', 'siano', 'fossi',
     'fosse', 'fossimo', 'fossero', 'sarei', 'saresti', 'sarebbe', 'saremmo', 'sareste', 'sarebbero', 'essere',
   ]);
   // words that go in the middle
-  const fillers$1 = new Set(['sempre', 'mai', 'già', 'ancora', 'appena', 'anche', 'più', 'proprio', 'spesso', 'solo', 'quasi', 'pure', 'ormai', 'davvero']);
-  const reflexives$1 = new Set(['mi', 'ti', 'si', 'ci', 'vi']);
-  const persons$3 = ['FirstPerson', 'SecondPerson', 'ThirdPerson', 'FirstPersonPlural', 'SecondPersonPlural', 'ThirdPersonPlural'];
+  const fillers$2 = new Set(['sempre', 'mai', 'già', 'ancora', 'appena', 'anche', 'più', 'proprio', 'spesso', 'solo', 'quasi', 'pure', 'ormai', 'davvero']);
+  const reflexives$2 = new Set(['mi', 'ti', 'si', 'ci', 'vi']);
+  const persons$5 = ['FirstPerson', 'SecondPerson', 'ThirdPerson', 'FirstPersonPlural', 'SecondPersonPlural', 'ThirdPersonPlural'];
 
   // every irregular participle, mapped back to its infinitive
   let irregulars = null;
@@ -17092,21 +17484,21 @@ designate
     return null
   };
 
-  const word = (term) => (term.text === '' && term.implicit ? term.implicit : term.normal);
+  const word$7 = (term) => (term.text === '' && term.implicit ? term.implicit : term.normal);
 
   const tagCompounds = function (doc) {
     const world = doc.world;
     const { setTag, unTag } = world.methods.one;
     doc.docs.forEach((terms) => {
       terms.forEach((term, i) => {
-        const str = word(term);
-        const isAvere = avere.has(str);
-        if ((!isAvere && !essere.has(str)) || !term.tags.has('Verb')) {
+        const str = word$7(term);
+        const isAvere = avere$1.has(str);
+        if ((!isAvere && !essere$1.has(str)) || !term.tags.has('Verb')) {
           return
         }
         // skip over any adverbs
         let n = i + 1;
-        while (terms[n] && (fillers$1.has(terms[n].normal) || terms[n].tags.has('Adverb') || terms[n].tags.has('Negative'))) {
+        while (terms[n] && (fillers$2.has(terms[n].normal) || terms[n].tags.has('Adverb') || terms[n].tags.has('Negative'))) {
           n += 1;
         }
         const next = terms[n];
@@ -17121,12 +17513,12 @@ designate
         if (!isAvere) {
           // skip back over the host of a contraction - "s'è alzato"
           const before = terms[i - 1] || {};
-          if (!essereVerbs.has(inf) && !reflexives$1.has(before.implicit || before.normal)) {
+          if (!essereVerbs.has(inf) && !reflexives$2.has(before.implicit || before.normal)) {
             return
           }
         }
         if (!next.tags.has('PastParticiple')) {
-          persons$3.forEach((tag) => unTag([next], tag, world.model.one.tagSet));
+          persons$5.forEach((tag) => unTag([next], tag, world.model.one.tagSet));
           setTag([next], ['Verb', 'PastParticiple'], world, false, 'compound-participle');
         }
         setTag([term], 'Auxiliary', world, false, 'compound-aux');
@@ -17145,10 +17537,10 @@ designate
   const p = 'PluralNoun';
 
   // the gender and number that each noun-introducer gives its noun
-  const dets = {};
+  const dets$1 = {};
   const add = (str, gender, number) => {
     str.split(' ').forEach((w) => {
-      dets[w] = [gender, number];
+      dets$1[w] = [gender, number];
     });
   };
   // articles, and preposition+article contractions
@@ -17161,6 +17553,9 @@ designate
   add('questa quella', f$1, s);
   add('questi quei quegli', m$1, p);
   add('queste quelle', f$1, p);
+  // .. and so are the feminine ones - 'quella grigia', 'queste rosse' - unless the adjective is a kind of person - 'quella vecchia'
+  const bareDemonstratives = new Set(['questa', 'quella', 'queste', 'quelle']);
+  const people = new Set(['vecchia', 'vecchie', 'giovane', 'giovani', 'piccola', 'piccole', 'povera', 'povere', 'ricca', 'ricche', 'malata', 'malate', 'anziana', 'anziane']);
   // quantifiers - 'tutti' and 'pochi' are left out, they often sit before a real adjective ('sono tutti felici')
   add('nessun ciascun', m$1, s);
   add('nessuna ciascuna', f$1, s);
@@ -17194,7 +17589,31 @@ designate
     if (term.implicit) {
       return elided$2.hasOwnProperty(term.implicit) ? elided$2[term.implicit] : null
     }
-    return dets.hasOwnProperty(term.normal) ? dets[term.normal] : null
+    return dets$1.hasOwnProperty(term.normal) ? dets$1[term.normal] : null
+  };
+
+  // adjectives that go before their noun - 'la bella italiana', 'i giovani studenti', 'un grande amico'
+  const prenominal = new Set(
+    ('bello bella belli belle bel bei begli buono buona buoni buone buon grande grandi gran piccolo piccola piccoli piccole ' +
+      'giovane giovani vecchio vecchia vecchi vecchie nuovo nuova nuovi nuove primo prima primi prime ultimo ultima ultimi ultime ' +
+      'altro altra altri altre stesso stessa stessi stesse vero vera veri vere caro cara cari care povero povera poveri povere ' +
+      'brutto brutta brutti brutte lungo lunga lunghi lunghe breve brevi grosso grossa grossi grosse santo santa certo certa ' +
+      'certi certe solo sola soli sole unico unica unici uniche proprio propria propri proprie vario varia vari varie ' +
+      'diverso diversa diversi diverse numeroso numerosa numerosi numerose semplice semplici doppio doppia prossimo prossima ' +
+      'prossimi prossime scorso scorsa antico antica antichi antiche famoso famosa noto nota celebre ricco ricca ricchi ricche ' +
+      'alto alta alti alte basso bassa bassi basse mezzo mezza tale tali simile simili seguente seguenti').split(' ')
+  );
+  const hasPunct$5 = (term) => /[,;:.!?]/.test(term.post || '');
+  // 'i [piatti] puliti', 'un [italiano] simpatico' - two adjectives after a determiner, and no noun: the first one is the noun
+  const isPair = function (terms, i) {
+    const term = terms[i];
+    const next = terms[i + 1];
+    const after = terms[i + 2];
+    if (!next || !next.tags.has('Adjective') || hasPunct$5(term) || prenominal.has(term.normal)) {
+      return false
+    }
+    // 'i giovani italiani simpatici', 'le calde giornate'
+    return hasPunct$5(next) || !after || !(after.tags.has('Noun') || after.tags.has('Adjective') || after.tags.has('Value'))
   };
 
   // would this word be the noun of the phrase, instead?
@@ -17219,8 +17638,17 @@ designate
         if (!term.tags.has('Adjective')) {
           return
         }
-        const det = getDet(terms[i - 1]);
-        if (!det || isHead(terms[i + 1])) {
+        let det = getDet(terms[i - 1]);
+        // 'la bella [italiana]', 'i giovani [italiani]' - the second of two adjectives is the noun, when the first goes before its noun
+        const before = terms[i - 1];
+        if (!det && before && before.tags.has('Adjective') && prenominal.has(before.normal) && !hasPunct$5(before) && !isHead(terms[i + 1])) {
+          det = getDet(terms[i - 2]);
+        }
+        if (!det || (isHead(terms[i + 1]) && !isPair(terms, i))) {
+          return
+        }
+        // 'di quella [grigia]', 'preferisco queste [rosse]' - the demonstrative is the pronoun, there
+        if (before && !before.implicit && bareDemonstratives.has(before.normal) && !people.has(term.normal)) {
           return
         }
         const wasFemale = term.tags.has('FemaleAdjective');
@@ -17241,7 +17669,7 @@ designate
   };
 
   // imperatives that look like something else
-  const persons$2 = ['FirstPerson', 'SecondPerson', 'ThirdPerson', 'FirstPersonPlural', 'SecondPersonPlural', 'ThirdPersonPlural'];
+  const persons$4 = ['FirstPerson', 'SecondPerson', 'ThirdPerson', 'FirstPersonPlural', 'SecondPersonPlural', 'ThirdPersonPlural'];
   // 'dagli il libro' - give him the book
   const daForms = new Set(['dagli', 'dalle', 'dallo', 'dalla']);
   const afterDa = new Set(['il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'uno', 'una', 'a', 'subito', 'tu', 'tutto', 'questo', 'questa']);
@@ -17256,7 +17684,7 @@ designate
     const { setTag, unTag } = world.methods.one;
     const lexicon = world.model.one.lexicon;
     const tag = function (term, reason) {
-      persons$2.concat(['PastParticiple', 'PastTense']).forEach((t) => unTag([term], t, world.model.one.tagSet));
+      persons$4.concat(['PastParticiple', 'PastTense']).forEach((t) => unTag([term], t, world.model.one.tagSet));
       term.tags.clear();
       setTag([term], 'Imperative', world, false, reason);
     };
@@ -17307,9 +17735,9 @@ designate
   ]);
   // 'di giorno', 'di solito'
   const diWords = new Set(['giorno', 'notte', 'sera', 'mattina', 'pomeriggio', 'solito', 'più', 'meno', 'rado', 'nuovo', 'corsa', 'fretta']);
-  const joins = new Set(['e', 'o', 'ma', 'poi']);
+  const joins$1 = new Set(['e', 'o', 'ma', 'poi']);
   const tenses = { present: 'PresentTense', imperfect: 'ImperfectVerb', future: 'FutureTense' };
-  const persons$1 = {
+  const persons$3 = {
     first: 'FirstPerson',
     second: 'SecondPerson',
     third: 'ThirdPerson',
@@ -17323,11 +17751,119 @@ designate
     const tags = Object.prototype.hasOwnProperty.call(lexicon, str) ? lexicon[str] : null;
     return tags === 'Infinitive' || (Array.isArray(tags) && tags.includes('Infinitive'))
   };
-  const isFinite$2 = (term) => term.tags.has('Verb') && term.tags.size > 1 && !nonFinite.some((tag) => term.tags.has(tag));
+  const isFinite$4 = (term) => term.tags.has('Verb') && term.tags.size > 1 && !nonFinite.some((tag) => term.tags.has(tag));
   const isNoun = (term) => Boolean(term) && term.tags.has('Noun') && !term.tags.has('Pronoun');
   // something that a verb can lead into - 'porto [il] libro', 'gioco [a] calcio', 'vive [qui]'
   const isObject = function (term) {
-    return Boolean(term) && (term.tags.has('Determiner') || term.tags.has('Preposition') || term.tags.has('Adverb') || term.tags.has('Value'))
+    return Boolean(term) && (term.tags.has('Determiner') || term.tags.has('Preposition') || term.tags.has('Adverb') || term.tags.has('Value') || term.tags.has('Date'))
+  };
+
+  // 'verso il latte [in] una tazza' - a place to pour it
+  const places = new Set(['in', 'nel', 'nello', 'nella', 'nei', 'negli', 'nelle', 'su', 'sul', 'sullo', 'sulla', 'sui', 'sugli', 'sulle', 'dentro', 'sopra']);
+  // 'verso' is 'toward', far more often than 'i pour'
+  // .. so it is only a verb before something that can be poured - 'Verso il paese nel bosco' is no recipe
+  const pourable = new Set(
+    ('latte acqua vino olio caffè tè birra succo brodo salsa sugo zucchero sale farina liquido bevanda contenuto miscela ' +
+      'impasto panna aceto minestra zuppa benzina composto crema cioccolata spremuta tisana sciroppo detersivo pastella ' +
+      'uova uovo burro miele riso pasta sabbia cemento vernice resto tutto').split(' ')
+  );
+  const isPouring = function (terms) {
+    const after = terms[2];
+    if (!terms[1] || !terms[1].tags.has('Determiner') || !after || after.tags.has('Value') || after.tags.has('Date')) {
+      return false
+    }
+    if (!terms.slice(2, 4).some((t) => pourable.has(t.normal))) {
+      return false
+    }
+    return terms.slice(3).some((t) => places.has(t.implicit || t.normal))
+  };
+  // 'la mia [vicina] porta fuori il cane', 'la [vecchia] legge il giornale' - an adjective that stands for a noun
+  const isNounLike = function (terms, i) {
+    const term = terms[i];
+    const det = terms[i - 1];
+    if (!term || !det || !term.tags.has('Adjective')) {
+      return false
+    }
+    return det.tags.has('Determiner') || det.tags.has('Possessive')
+  };
+  // .. and what follows its verb - not a preposition, as in 'la vecchia porta di legno'
+  const isClearObject = (term) => Boolean(term) && (term.tags.has('Determiner') || term.tags.has('Adverb') || term.tags.has('Particle'));
+
+  // a clause begins after one of these - 'il negozio [dove] lavoro', '[se] studi', 'il sentiero [che] porta al rifugio'
+  const openers = new Set(['che', 'dove', 'quando', 'se', 'perché', 'perchè', 'mentre', 'finché', 'appena']);
+  // .. and a relative clause, that the main clause carries on after
+  const relatives = new Set(['che', 'dove', 'cui']);
+  // 'guida tutta la notte [e] dorme di giorno'
+  const splits = new Set(['e', 'ed', 'ma', 'o', 'oppure', 'però']);
+  // 'domani [mattina]', 'ieri [sera]' - these are never the verb
+  const dayParts = new Set(['mattina', 'mattino', 'sera', 'pomeriggio', 'notte', 'giorno', 'settimana']);
+  const comparing$1 = new Set(['più', 'meno', 'meglio', 'peggio', 'piuttosto', 'tanto']);
+  const hasComma = (term) => /[,;:]/.test(term.post || '');
+
+  // the clause that each word is in - split on commas, on 'e' and 'ma', and on the words that begin a clause
+  const getClauses = function (terms) {
+    const list = [];
+    let clause = { start: 0, end: 0, opener: null, hasVerb: false, late: -1 };
+    const close = function (end) {
+      clause.end = end;
+      clause = { start: end, end, opener: null, hasVerb: false, late: -1 };
+    };
+    terms.forEach((term, i) => {
+      const str = term.normal;
+      const isOpener = openers.has(str) && term.implicit === undefined && (term.tags.has('Conjunction') || term.tags.has('Adverb') || term.tags.has('Pronoun') || term.tags.has('QuestionWord'));
+      const isSplit = splits.has(str) && term.tags.has('Conjunction');
+      if ((isOpener || isSplit) && i > clause.start) {
+        close(i);
+      }
+      list.push(clause);
+      if (isOpener || isSplit) {
+        // the clause starts after this word
+        close(i + 1);
+        clause.opener = isOpener ? term : null;
+      } else if (hasComma(term)) {
+        close(i + 1);
+      }
+    });
+    clause.end = terms.length;
+    const all = Array.from(new Set(list));
+    all.forEach((c) => {
+      c.hasVerb = terms.slice(c.start, c.end).some(isFinite$4);
+    });
+    // 'il giornalista | che ha scritto l'articolo vive a Milano' - one verb for two clauses
+    all.forEach((c, n) => {
+      const main = all[n - 2];
+      const joiner = all[n - 1];
+      if (!c.opener || !relatives.has(c.opener.normal) || !main || main.hasVerb || !joiner || joiner.end - joiner.start !== 1) {
+        return
+      }
+      // the main clause is a noun-phrase, and nothing else in the sentence has a verb
+      const subject = terms[joiner.start - 1];
+      if (!subject || hasComma(subject) || !(subject.tags.has('Noun') || subject.tags.has('Adjective')) || all.some((o) => o !== c && o.hasVerb)) {
+        return
+      }
+      const finite = [];
+      for (let i = c.start; i < c.end; i += 1) {
+        if (isFinite$4(terms[i])) {
+          finite.push(i);
+        }
+      }
+      if (finite.length !== 1) {
+        return
+      }
+      // after the verb, and its object - a word that a verb may hide in
+      for (let i = finite[0] + 2; i < c.end; i += 1) {
+        const term = terms[i];
+        const prev = terms[i - 1];
+        const next = terms[i + 1];
+        const open = (term.tags.has('Noun') || term.tags.has('Adjective')) && !term.tags.has('Pronoun') && !term.tags.has('ProperNoun');
+        const afterNoun = prev.tags.has('Noun') || prev.tags.has('Adverb') || prev.tags.has('PastParticiple') || prev.tags.has('Adjective');
+        if (open && afterNoun && !prev.tags.has('Possessive') && (i + 1 === c.end || isObject(next))) {
+          c.late = i;
+          return
+        }
+      }
+    });
+    return list
   };
 
   const homographVerbs = function (doc) {
@@ -17338,54 +17874,90 @@ designate
     const lookup = function (term) {
       // a verb with no tense is only a guess - 'non [mente]'
       const isGuess = term.tags.has('Verb') && term.tags.size === 1;
-      if (term.implicit !== undefined || !(isGuess || term.tags.has('Noun') || term.tags.has('Adjective'))) {
+      const isVerso = term.normal === 'verso' && term.tags.has('Preposition');
+      if (term.implicit !== undefined || !(isGuess || isVerso || term.tags.has('Noun') || term.tags.has('Adjective'))) {
         return null
       }
       if (term.tags.has('Verb') && !isGuess) {
         return null
       }
-      if (term.tags.has('Pronoun') || term.normal.length < 3) {
+      if (term.tags.has('Pronoun') || term.normal.length < 3 || dayParts.has(term.normal)) {
         return null
       }
       return verb.lookup(term.normal, { isVerb, known: true, tenses: Object.keys(tenses) })
     };
     const tag = function (term, hit, reason) {
       term.tags.clear();
-      world.methods.one.setTag([term], ['Verb', tenses[hit.tense], persons$1[hit.person]], world, false, reason);
+      world.methods.one.setTag([term], ['Verb', tenses[hit.tense], persons$3[hit.person]], world, false, reason);
     };
     doc.docs.forEach((terms) => {
-      if (terms.some(isFinite$2)) {
-        return
-      }
+      const clauses = getClauses(terms);
+      const isQuestion = terms.length > 0 && /\?/.test(terms[terms.length - 1].post || '');
       let person = null;
       for (let i = 0; i < terms.length; i += 1) {
         const term = terms[i];
-        const prev = terms[i - 1];
-        const next = terms[i + 1];
+        const clause = clauses[i];
+        const isFirst = i === clause.start;
+        const prev = isFirst ? undefined : terms[i - 1];
+        const next = i + 1 < clause.end ? terms[i + 1] : undefined;
+        // 'il negozio dove [lavoro] chiude tardi', 'se [studi] con attenzione' - the first word of a clause like this is its verb
+        const opener = clause.opener && isFirst ? clause.opener : null;
+        if (clause.hasVerb && !opener) {
+          // 'il giornalista che ha scritto l'articolo [vive] a Milano' - the verb of the main clause, after a relative one
+          if (i === clause.late) {
+            const found = lookup(term);
+            const hit = found ? found.hits.find((o) => o.person === 'third' || o.person === 'thirdPlural') : null;
+            if (hit) {
+              tag(term, hit, 'homograph-verb-main');
+            }
+          }
+          continue
+        }
         const found = lookup(term);
         if (!found) {
+          continue
+        }
+        if (opener) {
+          // 'Che lavoro fai?', 'non so che lavoro fa' - there, the noun is asked about
+          // .. and 'Che bello!', 'Che freddo!'
+          const asks = opener.normal === 'che' && (opener === terms[0] || opener.tags.has('QuestionWord') || isQuestion || (terms[i + 1] && isFinite$4(terms[i + 1])));
+          // 'quando [lavoro] e famiglia', 'se [pane] e acqua' are left alone
+          const isList = next && joins$1.has(next.normal);
+          // 'è più alto che [largo]' - a comparison
+          const compares = opener.normal === 'che' && terms.slice(0, i).some((t) => comparing$1.has(t.normal));
+          if (!asks && !isList && !compares) {
+            tag(term, found.hits[0], 'homograph-verb-clause');
+            person = clause.hasVerb ? person : found.hits[0].person;
+          }
           continue
         }
         // one more verb, for the same subject - 'lavoro di giorno e [studio] di notte'
         if (person !== null) {
           const hit = found.hits.find((o) => o.person === person);
-          if (hit && prev && joins.has(prev.normal)) {
+          if (hit && terms[i - 1] && joins$1.has(terms[i - 1].normal)) {
             tag(term, hit, 'homograph-verb-and');
           }
           continue
         }
         let hit = null;
-        if (!prev) {
+        if (term.normal === 'verso' && term.tags.has('Preposition')) {
+          // 'Verso il latte in una tazza.'
+          hit = i === 0 && isPouring(terms) ? found.hits[0] : null;
+        } else if (!prev) {
           // 'Porto il libro.', 'Gioco a calcio.'
           // .. but 'Lavoro di squadra' is a noun-phrase, unlike 'Lavoro di notte'
           const after = terms[i + 2];
           const isOf = next && next.normal === 'di' && !(after && diWords.has(after.normal));
-          hit = isObject(next) && !isOf ? found.hits[0] : null;
+          // only the first clause of a sentence starts this way - not each part of 'pane, burro e marmellata'
+          hit = i === 0 && isObject(next) && !isOf ? found.hits[0] : null;
         } else if (subjects$2.has(prev.normal) || before.has(prev.normal)) {
           // 'lei vive a Roma', 'non vive più qui', 'dove vivi?'
           hit = found.hits[0];
         } else if (isNoun(prev) && isObject(next)) {
           // 'mia madre cucina la cena', 'il gatto sale sull'albero'
+          hit = found.hits.find((o) => o.person === 'third' || o.person === 'thirdPlural');
+        } else if (term.tags.has('Noun') && isNounLike(terms, i - 1) && isClearObject(next)) {
+          // 'la mia vicina porta fuori il cane'
           hit = found.hits.find((o) => o.person === 'third' || o.person === 'thirdPlural');
         }
         if (hit) {
@@ -17453,13 +18025,13 @@ designate
   const vowel = /^[aeiouàèéìòù]/;
 
   const subjects$1 = { io: 'FirstPerson', tu: 'SecondPerson', lui: 'ThirdPerson', lei: 'ThirdPerson', egli: 'ThirdPerson', ella: 'ThirdPerson', noi: 'FirstPersonPlural', voi: 'SecondPersonPlural', loro: 'ThirdPersonPlural' };
-  const persons = ['FirstPerson', 'SecondPerson', 'ThirdPerson', 'FirstPersonPlural', 'SecondPersonPlural', 'ThirdPersonPlural'];
+  const persons$2 = ['FirstPerson', 'SecondPerson', 'ThirdPerson', 'FirstPersonPlural', 'SecondPersonPlural', 'ThirdPersonPlural'];
   // 'me lo dai', 'non le leggi'
   const beforeVerb = new Set(['non', 'me', 'te', 'ce', 've']);
   // 'tutte le leggi'
   const beforeNoun = new Set(['tutto', 'tutta', 'tutti', 'tutte', 'entrambi', 'entrambe', 'ambedue']);
   // 'le luci della città'
-  const ofWords = new Set(['di', 'del', 'dello', 'della', 'dei', 'degli', 'delle']);
+  const ofWords$1 = new Set(['di', 'del', 'dello', 'della', 'dei', 'degli', 'delle']);
   // 'gli sbagli [si] pagano', 'le leggi [non] servono', 'la porta [la] chiudo io'
   const skip = new Set(['non', 'si', 'ci', 'mi', 'ti', 'vi', 'ne', 'lo', 'la', 'li', 'le', 'gli']);
   const lookupTenses = { present: 'PresentTense', imperfect: 'ImperfectVerb', future: 'FutureTense' };
@@ -17468,10 +18040,10 @@ designate
   const has = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
   // the word of a term - the parts of "l'acquisto" keep theirs in .implicit
   const getStr = (term) => (term.implicit !== undefined ? term.implicit : term.normal);
-  const isTitleCase = (str) => str.charAt(0) !== str.charAt(0).toLowerCase();
-  const hasPunct = (term) => /[,;:.!?]/.test(term.post || '');
+  const isTitleCase$1 = (str) => str.charAt(0) !== str.charAt(0).toLowerCase();
+  const hasPunct$4 = (term) => /[,;:.!?]/.test(term.post || '');
   const isAdverb = (term) => term.tags.has('Adverb') || term.tags.has('Negative') || term.tags.has('Date');
-  const isFinite$1 = (term) => term.tags.has('Verb') && !term.tags.has('Infinitive') && !term.tags.has('Gerund');
+  const isFinite$3 = (term) => term.tags.has('Verb') && !term.tags.has('Infinitive') && !term.tags.has('Gerund');
 
   const getArticle = function (term) {
     if (term.implicit !== undefined) {
@@ -17601,7 +18173,7 @@ designate
 
   // 'tu le leggi', 'non lo sbaglio' - words that an object-pronoun follows
   const verbBefore = function (prev, verb) {
-    if (!prev || hasPunct(prev)) {
+    if (!prev || hasPunct$4(prev)) {
       return false
     }
     const str = getStr(prev);
@@ -17612,13 +18184,13 @@ designate
       return false
     }
     // 'io le leggi' is not a verb - but a subjunctive is every person
-    const found = persons.filter((tag) => verb.includes(tag));
+    const found = persons$2.filter((tag) => verb.includes(tag));
     return found.length === 0 || verb.includes('Subjunctive') || found.includes(subjects$1[str])
   };
 
   // 'con le leggi', 'tutti gli uffici', 'vedo le luci' - words that a noun-phrase follows
   const nounBefore = function (prev) {
-    if (!prev || hasPunct(prev)) {
+    if (!prev || hasPunct$4(prev)) {
       return false
     }
     return prev.tags.has('Preposition') || prev.tags.has('Verb') || beforeNoun.has(getStr(prev))
@@ -17630,12 +18202,12 @@ designate
     while (n < terms.length && (isAdverb(terms[n]) || skip.has(getStr(terms[n])))) {
       n += 1;
     }
-    return n < terms.length && isFinite$1(terms[n])
+    return n < terms.length && isFinite$3(terms[n])
   };
 
   // what do the words after it say?
   const lookAfter = function (terms, i) {
-    if (hasPunct(terms[i])) {
+    if (hasPunct$4(terms[i])) {
       return 'Noun'
     }
     const next = terms[i + 1];
@@ -17648,7 +18220,7 @@ designate
       return 'Verb'
     }
     // 'le luci della città'
-    if (ofWords.has(str)) {
+    if (ofWords$1.has(str)) {
       return 'Noun'
     }
     // 'le leggi il giornale', 'le offri due caffè', 'lo senti cantare'
@@ -17692,7 +18264,7 @@ designate
         const isVerb = term.tags.has('Verb');
         const isNoun = term.tags.has('Noun') && !isVerb;
         // 'gli Usa', 'la Stampa' are names
-        if (!art || !(isVerb || isNoun) || term.tags.has('Pronoun') || isTitleCase(term.text)) {
+        if (!art || !(isVerb || isNoun) || term.tags.has('Pronoun') || isTitleCase$1(term.text)) {
           continue
         }
         const str = getStr(term);
@@ -17712,6 +18284,11 @@ designate
           if (isNoun && !isPhrase) {
             toVerb(terms, i, verb);
           }
+          continue
+        }
+        // 'a tutte le [telefonate]', 'con le [risate]' - no object-pronoun goes after a preposition
+        if (!gender && isVerb && prev && !hasPunct$4(prev) && (prev.tags.has('Preposition') || beforeNoun.has(getStr(prev))) && !term.tags.has('Infinitive') && !term.tags.has('Gerund')) {
+          toNoun(terms, i, art, null);
           continue
         }
         if (gender) {
@@ -17738,6 +18315,1093 @@ designate
       }
     });
   };
+
+  // interrogatives are in the lexicon as #QuestionWord - 'dove', 'chi', 'quale', 'quanto'
+  // - but mid-sentence, outside of a question, they are a relative, or an adverb - 'la città dove vivo'
+  // and these ones are a question-word only in a question - 'Quando parti?', 'Che fai?', 'Cosa mangi?'
+
+  // what a lexicon question-word is, when it does not ask anything
+  const strong = {
+    dove: 'Adverb',
+    chi: 'Pronoun',
+    quale: 'Pronoun',
+    quali: 'Pronoun',
+    qual: 'Pronoun',
+    quanto: 'Adverb',
+    quanta: 'Pronoun',
+    quanti: 'Pronoun',
+    quante: 'Pronoun',
+  };
+  // found anywhere in a question - 'Il treno quando parte?'
+  const anywhere = new Set(['quando', 'perché', 'perchè']);
+  // found only at the start of a question - 'Come stai?', but 'Pensi che venga?'
+  const atStart = new Set(['come', 'che', 'cosa']);
+
+  // an indirect question follows these - 'non so [dove] abita', 'dimmi [quando] arrivi', 'mi chiedo [perché]'
+  const askVerb =
+    /^(so|sai|sa|sappiamo|sapete|sanno|sapev[oia]|sapevamo|sapevano|sapere|saprei|saprà|chied\p{L}+|chies[eio]|domand\p{L}+|capisc\p{L}+|capire|capito|spieg\p{L}+|indovin\p{L}+|immagin\p{L}+|scopr\p{L}+|decid\p{L}+|chissà|dimmi|dimmelo|ditemi|dica|dirmi|dirti|dirci)$/u;
+  // asked without a question-mark, too
+  const indirect = new Set(['quando', 'perché', 'perchè', 'come', 'cosa']);
+  const clitics$2 = new Set(['mi', 'ti', 'si', 'ci', 'vi', 'lo', 'la', 'li', 'le', 'gli', 'ne']);
+
+  const word$6 = (term) => (term.text === '' && term.implicit ? term.implicit : term.implicit || term.normal);
+
+  // is this the first real word of its clause? - 'E dove vai?', 'Di dove sei?', 'Ciao, come stai?'
+  const isFirst = function (terms, i) {
+    for (let n = i - 1; n >= 0; n -= 1) {
+      const t = terms[n];
+      // a new clause begins here
+      if (/[,;:–—]/.test(t.post)) {
+        return true
+      }
+      if (!t.tags.has('Preposition') && !t.tags.has('Conjunction') && !t.tags.has('Expression')) {
+        // 'che cosa'
+        return word$6(t) === 'che' && isFirst(terms, n)
+      }
+    }
+    return true
+  };
+
+  // 'non so dove', 'dimmi come' - is the word before this one a verb of asking, or knowing?
+  const afterAsk = function (terms, i) {
+    const before = terms[i - 1];
+    return Boolean(before) && !/[,;:.!?]/.test(before.post) && before.tags.has('Verb') && askVerb.test(before.normal)
+  };
+  // 'Tua madre [come] sta?' - after the subject, and before the verb
+  const midQuestion = function (terms, i) {
+    const before = terms[i - 1];
+    let n = i + 1;
+    while (terms[n] && clitics$2.has(word$6(terms[n]))) {
+      n += 1;
+    }
+    const isSubject = before && before.tags.has('Noun') && !before.tags.has('Verb');
+    return Boolean(isSubject && terms[n] && terms[n].tags.has('Verb'))
+  };
+
+  const clear = ['Noun', 'Conjunction', 'Adverb', 'Pronoun', 'Adjective'];
+
+  const tagQuestionWords = function (doc) {
+    const world = doc.world;
+    const { setTag, unTag } = world.methods.one;
+    const tagSet = world.model.one.tagSet;
+    const ask = (term, reason) => {
+      clear.forEach((tag) => unTag([term], tag, tagSet));
+      setTag([term], 'QuestionWord', world, false, reason);
+    };
+    doc.docs.forEach((terms) => {
+      if (terms.length === 0) {
+        return
+      }
+      const isQuestion = /\?/.test(terms[terms.length - 1].post);
+      let found = false;
+      terms.forEach((term, i) => {
+        const str = word$6(term);
+        if (strong.hasOwnProperty(str)) {
+          // 'il quale', 'la quale' - a relative pronoun
+          const before = terms[i - 1];
+          const afterArticle = before && before.tags.has('Determiner') && /^qual/.test(str);
+          if (!afterArticle && ((isQuestion && !found) || isFirst(terms, i) || afterAsk(terms, i))) {
+            found = true;
+            if (!term.tags.has('QuestionWord')) {
+              ask(term, 'question-word');
+            }
+            return
+          }
+          if (term.tags.has('QuestionWord')) {
+            unTag([term], 'QuestionWord', tagSet);
+            setTag([term], strong[str], world, false, 'not-question-word');
+          }
+          return
+        }
+        // 'non so come si chiama', 'dimmi che cosa vuoi'
+        if (afterAsk(terms, i)) {
+          const after = terms[i + 1];
+          if (indirect.has(str) || (str === 'che' && after && word$6(after) === 'cosa')) {
+            ask(term, 'indirect-question');
+            if (str === 'che') {
+              ask(after, 'indirect-question');
+            }
+            return
+          }
+        }
+        if (!isQuestion) {
+          return
+        }
+        // 'Tua madre come sta?'
+        if (str === 'come' && !found && midQuestion(terms, i)) {
+          found = true;
+          ask(term, 'question-mid');
+          return
+        }
+        if (anywhere.has(str) && !found) {
+          found = true;
+          ask(term, 'question-word');
+          return
+        }
+        if (atStart.has(str) && isFirst(terms, i)) {
+          // 'la cosa', 'una cosa' are caught by isFirst - a determiner is before them
+          found = true;
+          ask(term, 'question-start');
+        }
+      });
+    });
+  };
+
+  // a participle after 'to be' is most often a predicate-adjective
+  // 'la cucina è [pulita]', 'sono [stanco]', 'sembra [preoccupata]', 'il coltello è [affilato]'
+  // - but not a compound tense - 'è [andata]', 'si è [alzata]'
+  // - and not a passive - 'è stata [fondata]', 'fu [sconfitto]', 'è [amato] da tutti'
+
+  // the present, imperfect and future of essere - the tenses that describe a state
+  const essere = new Set([
+    'sono', 'sei', 'è', 'siamo', 'siete', 'ero', 'eri', 'era', 'eravamo', 'eravate', 'erano',
+    'sarò', 'sarai', 'sarà', 'saremo', 'sarete', 'saranno', 'sia', 'siano', 'sarei', 'saresti', 'sarebbe',
+    'saremmo', 'sareste', 'sarebbero',
+  ]);
+  // other verbs that take a predicate-adjective
+  const linking = new Set([
+    'sembro', 'sembri', 'sembra', 'sembriamo', 'sembrate', 'sembrano', 'sembrava', 'sembravano',
+    'pare', 'paiono', 'pareva',
+    'resto', 'resti', 'resta', 'restiamo', 'restate', 'restano', 'restava',
+    'rimango', 'rimani', 'rimane', 'rimaniamo', 'rimanete', 'rimangono', 'rimaneva',
+    'divento', 'diventi', 'diventa', 'diventiamo', 'diventate', 'diventano', 'diventava',
+  ]);
+  // adverbs of degree - 'è molto educata'
+  const fillers$1 = new Set(['molto', 'troppo', 'tanto', 'poco', 'più', 'meno', 'così', 'cosí', 'abbastanza', 'davvero', 'proprio', 'sempre', 'ancora', 'già', 'quasi', 'piuttosto', 'assai', 'non', 'mai', 'spesso', 'tutto', 'tutta', 'tutti', 'tutte']);
+  // verbs that take essere when they have no object - 'la festa è finita', 'è cambiato tutto'
+  const sometimes = new Set([
+    'finire', 'cominciare', 'iniziare', 'terminare', 'cessare', 'continuare', 'cambiare', 'passare', 'trascorrere',
+    'aumentare', 'diminuire', 'migliorare', 'peggiorare', 'scoppiare', 'esplodere', 'affondare', 'fallire',
+    'mancare', 'servire', 'toccare', 'correre', 'saltare', 'volare', 'vivere', 'piovere', 'nevicare',
+    'scadere', 'evadere', 'crollare', 'sbarcare', 'atterrare', 'decollare', 'sfuggire', 'spirare',
+  ]);
+  const reflexives$1 = new Set(['mi', 'ti', 'si', 'ci', 'vi']);
+  // 'da Maria', 'dal vento' - the agent of a passive
+  const agents = new Set(['da', 'dal', 'dallo', 'dalla', 'dai', 'dagli', 'dalle']);
+
+  const word$5 = (term) => (term.text === '' && term.implicit ? term.implicit : term.normal);
+
+  // a present passive needs no agent - 'la cena è [servita] alle otto', 'la posta è [consegnata] ogni giorno'
+  // there is no sure way to tell it from a state ('il negozio è [chiuso] ogni lunedì'), so we go by three things:
+  //  - the subject is a noun, and the verb is in the third person
+  //  - a time or a place comes right after the participle - 'alle otto', 'ogni giorno', 'domani', 'in panetteria'
+  //  - the participle is not one of these, which describe a state far more often than an event
+  const stative = new Set(
+    ('chiuso aperto rotto pulito sporcato occupato impegnato sposato fidanzato seduto sdraiato vestito abituato preoccupato ' +
+      'interessato arrabbiato annoiato emozionato innamorato ammalato malato bagnato salato educato affilato gonfiato situato ' +
+      'collocato basato composto fatto coperto riservato vietato permesso incluso compreso escluso spento acceso parcheggiato ' +
+      'affollato isolato abbandonato dedicato legato collegato connesso bloccato stupito sorpreso confuso deluso convinto ' +
+      'spaventato eccitato rilassato stressato depresso soddisfatto distratto concentrato organizzato ordinato illuminato ' +
+      'arredato ammobiliato ghiacciato gelato congelato esaurito scaduto perso smarrito nascosto appeso attaccato disposto ' +
+      'obbligato costretto destinato previsto conosciuto amato apprezzato rispettato temuto odiato diffuso usato limitato ' +
+      'stancato divorziato separato nato morto ubriacato addormentato sveglio sudato abbronzato truccato pettinato armato ' +
+      'ferito colpito commosso dispiaciuto onorato felicitato pentito impaurito infuriato agitato calmato elevato ridotto').split(' ')
+  );
+  const thirdPerson = new Set(['è', 'sono', 'era', 'erano', 'sarà', 'saranno', 'sarebbe', 'sarebbero', 'sia', 'siano']);
+  const times = new Set(['ogni', 'sempre', 'spesso', 'subito', 'presto', 'tardi', 'ovunque', 'dappertutto']);
+  const atTime = new Set(['alle', 'alla', 'all', 'a', 'verso', 'entro', 'dopo', 'durante']);
+  const inPlace = new Set(['in', 'nel', 'nello', 'nella', 'nell', 'nei', 'negli', 'nelle', 'a', 'ad', 'presso']);
+  const isPassive = function (terms, i, n) {
+    const subject = terms[i - 1];
+    const hasSubject = Boolean(subject) && subject.tags.has('Noun') && !subject.tags.has('Pronoun');
+    if (!hasSubject || !thirdPerson.has(word$5(terms[i])) || stative.has(terms[n].normal.replace(/[aie]$/, 'o'))) {
+      return false
+    }
+    const after = terms[n + 1];
+    const then = terms[n + 2];
+    if (!after || /[,;:.!?]/.test(terms[n].post || '')) {
+      return false
+    }
+    const str = word$5(after);
+    if (times.has(str) || after.tags.has('Date')) {
+      return true
+    }
+    // 'tutti i giorni', 'tutte le sere'
+    if ((str === 'tutti' || str === 'tutte') && then && then.tags.has('Determiner')) {
+      return true
+    }
+    if (!then) {
+      return false
+    }
+    // 'alle otto', 'a mezzogiorno'
+    if (atTime.has(str) && (then.tags.has('Value') || then.tags.has('Date') || /^(mezzogiorno|mezzanotte|pranzo|cena|colazione)$/.test(then.normal))) {
+      return true
+    }
+    // 'in panetteria', 'nei negozi', 'a Roma'
+    return inPlace.has(str) && then.tags.has('Noun') && !then.tags.has('Pronoun')
+  };
+
+  const tagParticipleAdjectives = function (doc) {
+    const world = doc.world;
+    const { setTag, unTag } = world.methods.one;
+    const tagSet = world.model.one.tagSet;
+    doc.docs.forEach((terms) => {
+      terms.forEach((term, i) => {
+        const str = word$5(term);
+        const isEssere = essere.has(str);
+        if ((!isEssere && !linking.has(str)) || !term.tags.has('Verb')) {
+          return
+        }
+        // 'si è alzata' - a reflexive is a compound tense
+        const before = terms[i - 1] || {};
+        if (reflexives$1.has(before.implicit || before.normal)) {
+          return
+        }
+        let n = i + 1;
+        while (terms[n] && fillers$1.has(terms[n].normal)) {
+          n += 1;
+        }
+        const next = terms[n];
+        if (!next || !next.tags.has('PastParticiple') || !/[ts][oaie]$/.test(next.normal)) {
+          return
+        }
+        // 'è andata' - these verbs make their past tense with essere
+        const inf = fromParticiple$1(next.normal, world);
+        if (inf && (essereVerbs.has(inf) || sometimes.has(inf))) {
+          return
+        }
+        // 'è amato da tutti' - a passive, with its agent
+        const after = terms[n + 1];
+        if (after && agents.has(after.normal)) {
+          return
+        }
+        // 'è servita alle otto' - a passive, with a time or a place
+        if (isEssere && isPassive(terms, i, n)) {
+          return
+        }
+        unTag([next], 'Verb', tagSet);
+        const tags = ['Adjective', /[ae]$/.test(next.normal) ? 'FemaleAdjective' : 'MaleAdjective'];
+        if (/[ie]$/.test(next.normal)) {
+          tags.push('PluralAdjective');
+        }
+        setTag([next], tags, world, false, 'participle-adjective');
+        // the verb is no auxiliary, then
+        if (term.tags.has('Auxiliary')) {
+          unTag([term], 'Auxiliary', tagSet);
+          setTag([term], 'PresentTense', world, false, 'copula-not-aux');
+        }
+      });
+    });
+  };
+  // 'una macchina [usata]', 'le finestre [chiuse]' - a participle right after its noun describes it
+  const tagAttributives = function (doc) {
+    const world = doc.world;
+    const { setTag, unTag } = world.methods.one;
+    const tagSet = world.model.one.tagSet;
+    doc.docs.forEach((terms) => {
+      terms.forEach((term, i) => {
+        const noun = terms[i - 1];
+        const det = terms[i - 2];
+        if (!noun || !det || /^stat[oaie]$/.test(term.normal)) {
+          return
+        }
+        const isPast = term.tags.has('PastParticiple') && /[ts][oaie]$/.test(term.normal);
+        // 'acqua [frizzante]', 'un film [interessante]'
+        const isPresent = term.tags.has('PresentParticiple') && /[ae]nt[ei]$/.test(term.normal);
+        // 'pesche [profumate]', 'camicie [stirate]' - the feminine plural is also the 'voi' form of its verb
+        const isVoi = term.tags.has('SecondPersonPlural') && /[aiu]te$/.test(term.normal) && noun.tags.has('PluralNoun') && /e$/.test(noun.normal);
+        if (!isPast && !isPresent && !isVoi) {
+          return
+        }
+        const isNoun = noun.tags.has('Noun') && !noun.tags.has('Pronoun') && !noun.tags.has('ProperNoun') && !/[,;:.!?]/.test(noun.post || '');
+        // the noun needs something before it - 'una macchina', 'di seta', 'due uova'
+        const isPhrase = ['Determiner', 'Possessive', 'Value', 'Preposition', 'Adjective'].some((tag) => det.tags.has(tag));
+        if (!isNoun || !isPhrase || (det.tags.has('Pronoun') && !det.tags.has('Possessive'))) {
+          return
+        }
+        unTag([term], 'Verb', tagSet);
+        if (isPresent) {
+          term.tags.clear();
+          setTag([term], term.normal.endsWith('i') ? ['Adjective', 'PluralAdjective'] : 'Adjective', world, false, 'attributive-participle');
+          return
+        }
+        if (isVoi) {
+          term.tags.clear();
+        }
+        const tags = ['Adjective', /[ae]$/.test(term.normal) ? 'FemaleAdjective' : 'MaleAdjective'];
+        if (/[ie]$/.test(term.normal)) {
+          tags.push('PluralAdjective');
+        }
+        setTag([term], tags, world, false, 'attributive-participle');
+      });
+    });
+  };
+
+  // many everyday nouns are also a form of some verb, and the lexicon gives them to the verb
+  // - 'aiuto', 'stipendio', 'anelli', 'risposta', 'fermata'
+  // here they are the noun again, in the places where no verb can go:
+  //  1. after a possessive                - 'il tuo [aiuto]', 'la sua [risposta]'
+  //  2. after a preposition               - 'in [ritardo]', 'con [calma]', 'di [corsa]'
+  //  3. after a determiner + adjective    - 'un buono [stipendio]', 'alla prossima [fermata]'
+  //  4. after a number                    - 'due [passi]'
+  //  5. right after another verb          - 'prende [appunti]', 'vende [anelli]', 'compra [vestiti]'
+  // and a name, or the name of a language:
+  //  6. 'un regalo per [Luca]', '[Chiara] e Matteo'
+  //  7. 'parlo [tedesco]', 'in [italiano]'
+
+  const persons$1 = ['FirstPerson', 'SecondPerson', 'ThirdPerson', 'FirstPersonPlural', 'SecondPersonPlural', 'ThirdPersonPlural'];
+  // forms that are always the verb - 'il mio è rotto', 'la tua ha fame'
+  const core = new Set(
+    ('è era erano ero eri sono sei siamo siete fu furono sarà saranno sia siano fosse fossero ho hai ha abbiamo avete hanno ' +
+      'avevo aveva avevano avrà abbia sto stai sta stanno stava posso puoi può possiamo possono poteva potrà devo devi deve ' +
+      'dobbiamo devono doveva dovrà voglio vuoi vuole vogliamo vogliono voleva vorrà so sai sa sanno vado vai va vanno ' +
+      'faccio fai fa fanno dico dici dice dicono viene vengono').split(' ')
+  );
+  // 'per', 'con' - but not 'prima' or 'dopo', which are adverbs too ('prima mangia, poi dorme')
+  const prepositions = new Set(['di', 'a', 'ad', 'da', 'in', 'con', 'su', 'per', 'tra', 'fra', 'senza', 'verso']);
+  // 'il', 'della', 'questo', 'ogni' - a noun-phrase begins here
+  const dets = new Set(
+    ('il lo la i gli le l un uno una del dello della dell dei degli delle al allo alla all ai agli alle dal dallo dalla dall dai ' +
+      'dagli dalle nel nello nella nell nei negli nelle sul sullo sulla sull sui sugli sulle col coi questo questa questi queste ' +
+      'quel quello quella quei quegli quelle ogni qualche nessun nessuna alcuni alcune molti molte pochi poche').split(' ')
+  );
+  // these begin a clause with a verb of its own - 'la ragazza che canta balla bene'
+  const clauseWords = new Set(['che', 'cui', 'chi', 'dove', 'quando', 'se', 'perché', 'perchè', 'come', 'mentre', 'quale', 'quali', 'quanto']);
+  // 'è stato fatto', 'viene chiuso', 'va fatto', 'ha mangiato' - a participle after these is a verb
+  const auxiliaries = new Set(
+    ('ho hai ha abbiamo avete hanno avevo avevi aveva avevamo avevate avevano ebbi ebbe ebbero avrò avrai avrà avremo avrete ' +
+      'avranno abbia abbiano avessi avesse avessero avrei avresti avrebbe avremmo avreste avrebbero sto stai sta stiamo state ' +
+      'stanno stavo stava stavano fui fu furono fosse fossero viene vengono veniva venivano venne vennero verrà verranno ' +
+      'va vanno andava andavano').split(' ')
+  );
+  // first-names that are also an adjective, a noun, or a verb
+  const nameHomographs = new Set(
+    ('chiara bianca rosa luca marina stella viola pia franco bruno angelo leone gioia serena grazia margherita vittoria gloria ' +
+      'aurora alba luce celeste fiore pietro dario mario marco pino mimmo santo felice fortunato benedetto beato clemente ' +
+      'costante modesto pio massimo primo ottavio augusto').split(' ')
+  );
+  const languages = new Set(
+    ('italiano inglese francese tedesco spagnolo portoghese russo cinese giapponese arabo greco latino polacco olandese ' +
+      'svedese turco coreano ebraico rumeno albanese ucraino danese norvegese finlandese ungherese ceco croato serbo').split(' ')
+  );
+  // 'parlo', 'studiamo', 'capisce' - verbs that take a language
+  const languageVerb = /^(parl|studi|impar|insegn|capi|tradu[cr])/;
+
+  const word$4 = (term) => (term.text === '' && term.implicit ? term.implicit : term.implicit || term.normal);
+  const hasPunct$3 = (term) => /[,;:.!?"«»()–—]/.test(term.post || '');
+  const isTitleCase = (str) => /^\p{Lu}\p{Ll}/u.test(str);
+  const hasPerson = (term) => persons$1.some((tag) => term.tags.has(tag));
+  const isThird = (term) => term.tags.has('ThirdPerson') || term.tags.has('ThirdPersonPlural');
+  // a verb with a subject - 'mangia', 'vendono', but not 'mangiare', 'mangiando'
+  const isFinite$2 = (term) => term.tags.has('Verb') && hasPerson(term) && !term.tags.has('Infinitive') && !term.tags.has('Gerund');
+  // a verb-form that a noun may hide in
+  const isForm = function (term) {
+    if (!term.tags.has('Verb') || term.tags.has('Infinitive') || term.tags.has('Gerund') || term.tags.has('Auxiliary')) {
+      return false
+    }
+    if (core.has(term.normal) || term.normal.length < 3 || term.implicit !== undefined) {
+      return false
+    }
+    // 'arriverà', 'mangerebbe', 'parlavano' - no noun looks like these
+    if (term.tags.has('FutureTense') || term.tags.has('ConditionalVerb') || term.tags.has('ImperfectVerb') || /[àòèéì]$/.test(term.normal)) {
+      return false
+    }
+    return hasPerson(term) || term.tags.has('PastParticiple')
+  };
+  const isDet = function (term) {
+    if (!term) {
+      return false
+    }
+    return dets.has(word$4(term)) || term.tags.has('Possessive') || (term.tags.has('Determiner') && !term.tags.has('Pronoun'))
+  };
+  const isPossessive = function (terms, i) {
+    const term = terms[i];
+    if (!term || !term.tags.has('Possessive')) {
+      return false
+    }
+    // 'loro mangiano', but 'il loro lavoro'
+    if (term.normal === 'loro') {
+      return isDet(terms[i - 1])
+    }
+    return true
+  };
+
+  const tagNounHomographs = function (doc) {
+    const world = doc.world;
+    const setTag = world.methods.one.setTag;
+
+    const toNoun = function (terms, i, reason) {
+      terms[i].tags.clear();
+      setTag([terms[i]], 'Noun', world, false, reason);
+      nounGender(terms, i, world);
+      nounNumber(terms, i, world);
+    };
+    const toName = function (term, reason) {
+      const tags = names.has(term.normal) || nameHomographs.has(term.normal) ? ['Person', 'FirstName'] : ['ProperNoun'];
+      term.tags.clear();
+      setTag([term], tags, world, false, reason);
+    };
+
+    doc.docs.forEach((terms) => {
+      const finite = terms.filter(isFinite$2);
+      // 'il mio [lavora] e il tuo [dorme]' - are there verbs, other than the ones after a possessive?
+      const hasOtherVerb = terms.some((t, n) => isFinite$2(t) && !isPossessive(terms, n - 1));
+      let keptVerb = false;
+      // 'Il Nome Della Rosa' - a title says nothing about names
+      const isTitle = terms.slice(1).some((t) => isTitleCase(t.text) && (t.tags.has('Preposition') || t.tags.has('Determiner') || t.tags.has('Conjunction')));
+      let inClause = false;
+      terms.forEach((term, i) => {
+        const prev = terms[i - 1];
+        const next = terms[i + 1];
+        const str = word$4(term);
+        if (clauseWords.has(str)) {
+          inClause = true;
+        }
+        const tags = term.tags;
+        const isOpen = tags.has('Verb') || tags.has('Adjective');
+
+        // 6. names
+        if (!isTitle && isTitleCase(term.text) && term.implicit === undefined && !core.has(str)) {
+          if (i > 0 && isOpen && !hasPunct$3(prev) && !/["«(]/.test(term.pre || '') && !tags.has('Auxiliary')) {
+            // 'un regalo per Luca', 'la signora Rossi'
+            toName(term, 'titlecase-name');
+            return
+          }
+          const isName = names.has(str) || nameHomographs.has(str);
+          if (i === 0 && isName && next && (isOpen || !tags.has('ProperNoun')) && (tags.has('Noun') || isOpen) && !tags.has('Pronoun') && !hasPunct$3(term)) {
+            // 'Chiara e Matteo', 'Luca mangia'
+            const after = terms[i + 2];
+            const isPair = (next.normal === 'e' || next.normal === 'ed') && after && isTitleCase(after.text);
+            if (isPair || (isOpen && isFinite$2(next))) {
+              toName(term, 'first-name');
+              return
+            }
+          }
+        }
+        // '[Aiuti] arrivano da tutto il mondo' - a plural before its verb is the subject
+        if (i === 0 && next && isForm(term) && !tags.has('PastParticiple') && !tags.has('ThirdPersonPlural') && /[ie]$/.test(str) && !hasPunct$3(term)) {
+          if (isFinite$2(next) && next.tags.has('ThirdPersonPlural')) {
+            toNoun(terms, i, 'plural-subject');
+            return
+          }
+        }
+        if (!prev || hasPunct$3(prev)) {
+          return
+        }
+
+        // 7. languages
+        if (languages.has(str) && tags.has('Adjective') && !(next && next.tags.has('Noun') && !hasPunct$3(term))) {
+          // 'parlo bene tedesco'
+          const before = prev.tags.has('Adverb') && terms[i - 2] ? terms[i - 2] : prev;
+          const afterVerb = before.tags.has('Verb') && languageVerb.test(before.normal);
+          if (afterVerb || prev.normal === 'in') {
+            toNoun(terms, i, 'language-noun');
+            return
+          }
+        }
+
+        // 1. 'il mio [dovere]', 'il suo [potere]'
+        if (tags.has('Infinitive') && !tags.has('Auxiliary') && isPossessive(terms, i - 1) && isDet(terms[i - 2])) {
+          toNoun(terms, i, 'possessive-infinitive');
+          return
+        }
+        if (!isForm(term)) {
+          return
+        }
+        // 1. 'il tuo [aiuto]' - but 'il mio lavora in banca'
+        // .. and 'il mio lavora e il tuo dorme' - the possessive is a pronoun, when these are the only verbs
+        if (isPossessive(terms, i - 1)) {
+          const hasMore = (next && !hasPunct$3(term)) || keptVerb;
+          const isVerb = isThird(term) && !tags.has('PastParticiple') && hasMore && (finite.length === 1 || (!hasOtherVerb && isDet(terms[i - 2])));
+          if (isVerb) {
+            keptVerb = true;
+            return
+          }
+          toNoun(terms, i, 'possessive-noun');
+          return
+        }
+        // 2. 'in [fretta]', 'con [calma]'
+        if (prepositions.has(word$4(prev)) && prev.tags.has('Preposition')) {
+          toNoun(terms, i, 'preposition-noun');
+          return
+        }
+        // 3. 'un buono [stipendio]' - but 'la piccola mangia la mela'
+        if (prev.tags.has('Adjective') && isDet(terms[i - 2]) && !hasPunct$3(terms[i - 2])) {
+          const isOnlyVerb = isThird(term) && finite.length === 1;
+          if (!isOnlyVerb) {
+            toNoun(terms, i, 'adjective-noun');
+            return
+          }
+        }
+        // 4. 'due [passi]'
+        if (prev.tags.has('Cardinal') && !/^(uno|una|sei)$/.test(prev.normal) && /[ie]$/.test(str) && finite.length > 1) {
+          toNoun(terms, i, 'number-noun');
+          return
+        }
+        // 5. 'ha mangiato [torta]', 'ho preso [appunti]'
+        const before = terms[i - 2];
+        if (prev.tags.has('PastParticiple') && !/^stat[oaie]$/.test(prev.normal) && before && auxiliaries.has(before.normal) && !inClause) {
+          toNoun(terms, i, 'participle-noun');
+          return
+        }
+        // 5. 'prende [appunti]' - two verbs do not sit side-by-side
+        if (isFinite$2(prev) && !inClause && !essere.has(prev.normal) && !linking.has(prev.normal)) {
+          // 'ho bisogno', 'ha fretta' - but 'ha mangiato'
+          if (tags.has('PastParticiple') && (auxiliaries.has(prev.normal) || prev.tags.has('Auxiliary'))) {
+            return
+          }
+          // '[Aiuti] arrivano' - there, the first word is the noun
+          if (!isThird(prev) && isThird(term) && !tags.has('PastParticiple')) {
+            return
+          }
+          toNoun(terms, i, 'verb-noun');
+        }
+      });
+    });
+  };
+
+  // the word after 'to be' is not a second verb - 'sono [contento]', 'è [gonfio]', 'sembra [stanca]'
+  // - the lexicon knows these as a form of 'contentare', 'gonfiare', 'stancare'
+  // and some adjectives are a noun in the lexicon - 'è molto [dolce]', 'è più [caldo]'
+
+  const persons = ['FirstPerson', 'SecondPerson', 'ThirdPerson'];
+  const plurals = new Set(['sono', 'siamo', 'siete', 'eravamo', 'eravate', 'erano', 'saremo', 'sarete', 'saranno', 'siano', 'sembrano', 'restano', 'rimangono', 'diventano']);
+  const females = new Set(['lei', 'essa', 'ella']);
+  // 'sono contenta', 'sei stanca?' - the speaker, or the listener
+  const firstSecond = new Set(['sono', 'sei', 'ero', 'eri', 'sarò', 'sarai', 'sembro', 'sembri']);
+  // adverbs that only an adjective follows - 'è così [dolce]', but 'è molto tempo', 'è proprio ora'
+  const degrees = new Set(['così', 'cosí', 'più', 'meno', 'abbastanza', 'piuttosto', 'assai']);
+  // nouns that are just as often an adjective, when they follow 'to be' with no article
+  const nounAdjectives$1 = new Set(['dolce', 'dolci', 'fine', 'fini', 'pubblico', 'pubblica', 'pubblici', 'pubbliche', 'amaro', 'amara']);
+
+  const word$3 = (term) => (term.text === '' && term.implicit ? term.implicit : term.normal);
+  const hasPunct$2 = (term) => /[,;:.!?]/.test(term.post || '');
+
+  const tagPredicateAdjectives = function (doc) {
+    const world = doc.world;
+    const setTag = world.methods.one.setTag;
+    const toAdjective = function (terms, n, reason) {
+      terms[n].tags.clear();
+      setTag([terms[n]], 'Adjective', world, false, reason);
+      adjGender(terms, n, world);
+      adjNumber(terms, n, world);
+    };
+    doc.docs.forEach((terms) => {
+      terms.forEach((term, i) => {
+        const str = word$3(term);
+        if ((!essere.has(str) && !linking.has(str)) || !term.tags.has('Verb') || hasPunct$2(term)) {
+          return
+        }
+        let n = i + 1;
+        let hasFiller = false;
+        let hasDegree = false;
+        while (terms[n] && fillers$1.has(terms[n].normal) && !hasPunct$2(terms[n])) {
+          hasFiller = hasFiller || terms[n].normal !== 'non';
+          hasDegree = hasDegree || degrees.has(terms[n].normal);
+          n += 1;
+        }
+        const next = terms[n];
+        if (!next || next.implicit !== undefined || next.normal.length < 4) {
+          return
+        }
+        const tags = next.tags;
+        // 'sono [contento]' - a present-tense verb can not follow 'to be'
+        if (tags.has('Verb') && tags.has('PresentTense') && persons.some((tag) => tags.has(tag)) && !tags.has('Auxiliary')) {
+          const before = terms[i - 1];
+          const isFemale = before && (before.tags.has('FemaleNoun') || females.has(before.normal));
+          const isPlural = plurals.has(str) || (before && before.tags.has('PluralNoun'));
+          // '-o' is the surest - but 'è [colpa] mia', 'è [festa]'
+          const fits = next.normal.endsWith('o') || hasFiller || (next.normal.endsWith('a') && (isFemale || firstSecond.has(str))) || (/[ie]$/.test(next.normal) && isPlural);
+          if (fits) {
+            toAdjective(terms, n, 'copula-verb-adjective');
+          }
+          return
+        }
+        // 'la frutta è [marcia]' - an adjective that is also a first-name
+        if (tags.has('Person') && next.text === next.text.toLowerCase()) {
+          const lexicon = world.model.one.lexicon;
+          const found = [].concat(lexicon.hasOwnProperty(next.normal) ? lexicon[next.normal] : []);
+          if (found.some((tag) => /Adjective$/.test(tag))) {
+            toAdjective(terms, n, 'copula-name-adjective');
+          }
+          return
+        }
+        // 'è molto [dolce]' - a bare noun, in the place of an adjective
+        const isNoun = tags.has('Noun') && !tags.has('Pronoun') && !tags.has('ProperNoun') && !tags.has('Possessive');
+        if (isNoun && (hasDegree || nounAdjectives$1.has(next.normal))) {
+          // 'c'è più gente', 'ci sono più persone'
+          const before = terms[i - 1];
+          const after = terms[n + 1];
+          const isThere = before && (before.implicit || before.normal) === 'ci';
+          // 'è più [casa] mia', 'è il pubblico [ministero]'
+          const isPhrase = after && !hasPunct$2(next) && (after.tags.has('Noun') || after.tags.has('Possessive'));
+          if (!isThere && !isPhrase) {
+            toAdjective(terms, n, 'copula-noun-adjective');
+          }
+        }
+      });
+    });
+  };
+
+  // a few words that are read by the words around them
+
+  // 'prima di cena', 'prima della partenza' - before
+  const ofWords = new Set(['di', 'd', 'del', 'dello', 'della', 'dell', 'dei', 'degli', 'delle', 'che']);
+  // 'la prima volta', 'alla prima fermata' - the first
+  const feminine = new Set(['la', 'una', 'della', 'alla', 'nella', 'sulla', 'dalla', 'questa', 'quella', 'ogni']);
+  // 'il piano di lavoro', 'piano terra', 'piano e violino' - a plan, a floor, or a piano
+  const afterPiano = new Set(['di', 'd', 'del', 'dello', 'della', 'dell', 'dei', 'degli', 'delle', 'e', 'ed', 'o', 'terra', 'cottura']);
+
+  // 'è stato [scritto]', 'sono state [viste]' - the passive of a compound tense
+  const been = new Set(['stato', 'stata', 'stati', 'state']);
+
+  // 'parla forte', 'corre veloce', 'lavora sodo', 'vola alto' - an adjective that tells how
+  const flat = new Set(['forte', 'chiaro', 'veloce', 'lento', 'giusto', 'sodo', 'duro', 'alto', 'basso', 'diritto', 'dritto', 'lontano', 'vicino', 'svelto']);
+
+  // 'più forte', 'molto veloce'
+  const degree = new Set(['più', 'molto', 'troppo', 'così', 'meno', 'tanto', 'abbastanza', 'davvero', 'piuttosto']);
+
+  const avere = new Set(['ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno', 'avevo', 'avevi', 'aveva', 'avevamo', 'avevate', 'avevano']);
+
+  const word$2 = (term) => (term.text === '' && term.implicit ? term.implicit : term.normal);
+  const hasPunct$1 = (term) => /[,;:.!?]/.test(term.post || '');
+
+  const tagContext = function (doc) {
+    const world = doc.world;
+    const setTag = world.methods.one.setTag;
+    const retag = function (term, tags, reason) {
+      term.tags.clear();
+      setTag([term], tags, world, false, reason);
+    };
+    doc.docs.forEach((terms) => {
+      terms.forEach((term, i) => {
+        const prev = terms[i - 1];
+        const next = terms[i + 1];
+        const str = word$2(term);
+        // 'prima' is a preposition in the lexicon - but 'before' always takes 'di' or 'che'
+        if (str === 'prima' && term.tags.has('Preposition')) {
+          if (next && !hasPunct$1(term) && ofWords.has(word$2(next))) {
+            return
+          }
+          const isFirst = prev && !hasPunct$1(prev) && (feminine.has(word$2(prev)) || prev.tags.has('Possessive'));
+          if (isFirst) {
+            // 'la prima volta'
+            retag(term, ['TextValue', 'Ordinal'], 'la-prima');
+          } else {
+            // 'prima mangia, poi dorme', 'dovevi dirlo prima'
+            retag(term, 'Adverb', 'prima-adverb');
+          }
+          return
+        }
+        // 'è stato [scritto] nel 1990' - an irregular participle, that the lexicon has as an adjective
+        if (prev && been.has(prev.normal) && terms[i - 2] && essere.has(word$2(terms[i - 2])) && term.tags.has('Adjective') && !hasPunct$1(prev)) {
+          if (/[ts][oaie]$/.test(str) && fromParticiple$1(str, world)) {
+            retag(term, ['Verb', 'PastParticiple'], 'stato-participle');
+          }
+          return
+        }
+        // 'è stato bravo', 'sei molto brava' - not the cheer
+        if (/^brav[oaie]$/.test(str) && term.tags.has('Expression') && prev && !hasPunct$1(prev)) {
+          retag(term, 'Adjective', 'verb-bravo');
+          return
+        }
+        // '[Nessuno] risponde' - nobody, as the subject of a verb
+        if (str === 'nessuno' && term.tags.has('Negative') && next && !hasPunct$1(term) && next.tags.has('Verb')) {
+          retag(term, ['Noun', 'Pronoun'], 'nessuno-verb');
+          return
+        }
+        // 'il cane abbaia [forte]', 'lavora [sodo]' - but 'è forte', 'un vento forte'
+        if (flat.has(str) && (term.tags.has('Adjective') || str === 'sodo') && prev && !hasPunct$1(prev)) {
+          // 'parla più [forte]', 'corre molto [veloce]' - look past a word of degree
+          let v = i - 1;
+          while (v > 0 && degree.has(word$2(terms[v])) && !hasPunct$1(terms[v - 1])) {
+            v -= 1;
+          }
+          const verb = terms[v];
+          const before = terms[v - 1];
+          // 'ha parlato [forte]' - the participle is still an adjective, this early
+          const afterAvere = before && avere.has(word$2(before)) && !hasPunct$1(before) && /[ts][oaie]$/.test(verb.normal);
+          const isVerb = verb.tags.has('Verb') || (afterAvere && verb.tags.has('Adjective'));
+          if (!isVerb || degree.has(word$2(verb))) {
+            return
+          }
+          const isCopula = essere.has(word$2(verb)) || linking.has(word$2(verb)) || (verb.tags.has('Auxiliary') && !afterAvere) || avere.has(word$2(verb));
+          // 'tiene [alto] il morale', 'ha reso [forte] la squadra' - it describes the thing after it
+          const isLast = !next || hasPunct$1(term) || !(next.tags.has('Noun') || next.tags.has('Adjective') || next.tags.has('Determiner') || next.tags.has('Possessive')) || /^tutt[oaie]$/.test(word$2(next));
+          // 'ha parlato forte' - but 'è diventato forte'
+          const isCompound = (verb.tags.has('PastParticiple') || afterAvere) && !(before && avere.has(word$2(before)));
+          if (!isCopula && isLast && !isCompound) {
+            retag(term, 'Adverb', 'verb-forte');
+          }
+          return
+        }
+        // 'piange piano', 'va piano', 'piano piano' - quietly, slowly - but 'suona il piano'
+        if (str === 'piano' && term.tags.has('Noun')) {
+          const after = next && !hasPunct$1(term) ? next : null;
+          if (after && (afterPiano.has(word$2(after)) || after.tags.has('Noun') || after.tags.has('Adjective') || after.tags.has('Value'))) {
+            return
+          }
+          const afterVerb = prev && !hasPunct$1(prev) && (prev.tags.has('Verb') || prev.tags.has('Adverb') || word$2(prev) === 'piano');
+          const beforeVerb = !prev && after && (word$2(after) === 'piano' || after.tags.has('Verb'));
+          if (afterVerb || beforeVerb) {
+            retag(term, 'Adverb', 'verb-piano');
+          }
+        }
+      });
+    });
+  };
+
+  // the small words of a noun-phrase, and the words that the lexicon gives to the wrong side of it
+  //  1. an adjective after its noun      - 'un parco [pubblico]', 'i capelli [ricci]', 'delle fragole [dolci]'
+  //  2. the name of a subject            - 'un esercizio di [matematica]', 'studia [chimica]'
+  //  3. 'di' + article                   - 'il letto [dei] miei genitori' is 'of the', 'compro [delle] fragole' is 'some'
+  //  4. a quantifier before its noun     - '[molto] denaro', '[troppo] zucchero'
+  //  5. a word that stands for its noun  - '[quello] fresco', 'ascolta [tutti]', 'non ho mangiato [niente]', "l'[altro]"
+  //  6. 'altro' between an article and a noun - "un'[altra] città"
+  //  7. 'ho dormito [male]'
+
+  // nouns that are just as often an adjective - and that our list of adjectives does not have
+  const nounAdjectives = new Set(['dolce', 'dolci', 'amaro', 'amara', 'amari', 'amare', 'fine', 'fini', 'pubblico', 'pubblica', 'pubblici', 'pubbliche']);
+  // 'lo beve [dolce]', 'lo prende [amaro]'
+  const bare = new Set(['dolce', 'amaro', 'amara']);
+  // 'studia [chimica]', 'insegna [matematica]'
+  const studyVerb = /^(studi|insegn|impar|ama|amo|odi|adoro|adora|preferisc|ripass|ripet)/;
+  // 'di matematica', 'in fisica'
+  const subjectPreps = new Set(['di', 'in', 'per', 'con', 'a']);
+
+  // 'di' + article
+  const diPlural = new Set(['dei', 'degli', 'delle']);
+  const diSingular = new Set(['del', 'dello', 'della']);
+  // verbs that take 'di' - 'parlo del film', 'si occupa dei bambini', 'ho bisogno della macchina'
+  const diVerb =
+    /^(parl|discut|discuss|tratt|ricord|dimentic|occup|fid|accorg|accort|innamor|lament|vergogn|pent|dubit|soffr|soffert|preoccup|interess|approfitt|abus|content|accontent|riemp|copr|copert|priv|liber|necessit|manc|god|stuf|stanc|ringrazi|avverti|inform|convin|sbarazz|impadron|burl|rid[oeia]|ris[oeia]$|mor[eio]|muoi|muor|viv[oeia]|vissut|bisogn)/;
+  // adverbs that take 'di' - 'prima della cena', 'invece del treno', 'più del solito'
+  const diAdverb = new Set(['prima', 'invece', 'fuori', 'più', 'meno', 'meglio', 'peggio']);
+  // quantifiers that stand before 'of the' - 'alcuni dei ragazzi', 'uno degli studenti'
+  const partOf = new Set(['uno', 'una', 'alcuni', 'alcune', 'molti', 'molte', 'pochi', 'poche', 'nessuno', 'nessuna', 'ognuno', 'ognuna', 'ciascuno', 'ciascuna', 'qualcuno', 'tanti', 'tante', 'parecchi', 'troppi', 'tutti', 'tutte', 'quello', 'quella', 'quelli', 'quelle', 'entrambi', 'entrambe']);
+  const joins = new Set(['e', 'ed', 'o', 'oppure', 'né', 'ma']);
+
+  // 'molto', as a quantifier - these are adverbs in the lexicon
+  const quantifiers = new Set(['molto', 'poco', 'tanto', 'troppo', 'parecchio']);
+  // demonstratives that can stand alone - 'quel' and 'quei' can not
+  const demonstratives = new Set(['quello', 'quella', 'quelli', 'quelle', 'questo', 'questa', 'questi', 'queste']);
+  const everyone = new Set(['tutti', 'tutte']);
+  const nothing = new Set(['niente', 'nulla']);
+  const others = new Set(['altro', 'altra', 'altri', 'altre']);
+  // an article, or another word that begins a noun-phrase
+  const beforeOther = new Set(
+    ('il lo la i gli le l un uno una del dello della dell dei degli delle al allo alla all ai agli alle dal dallo dalla dall dai ' +
+      'dagli dalle nel nello nella nell nei negli nelle sul sullo sulla sull sui sugli sulle col coi questo questa questi queste ' +
+      'quel quello quella quei quegli quelle ogni qualche nessun nessuna qualcun').split(' ')
+  );
+
+  const word$1 = (term) => (term.text === '' && term.implicit ? term.implicit : term.implicit || term.normal);
+  const hasPunct = (term) => /[,;:.!?]/.test(term.post || '');
+  const isLowerCase = (str) => str !== '' && str.charAt(0) === str.charAt(0).toLowerCase();
+  // a noun that is no pronoun, and no name
+  const isCommonNoun = (term) => Boolean(term) && term.tags.has('Noun') && !term.tags.has('Pronoun') && !term.tags.has('Possessive') && !term.tags.has('Verb');
+  const isFinite$1 = (term) => term.tags.has('Verb') && !term.tags.has('Infinitive') && !term.tags.has('Gerund') && !term.tags.has('PastParticiple');
+
+  // does this adjective agree with this noun? - by their endings
+  const agrees = function (noun, str) {
+    const isPlural = noun.tags.has('PluralNoun');
+    const n = noun.normal;
+    if (isPlural) {
+      if (!/[ie]$/.test(str)) {
+        return false
+      }
+      // 'fragole dolci', 'scarpe nuove' - but not 'ragazzi belle'
+      return !(n.endsWith('i') && str.endsWith('e'))
+    }
+    if (!/[oae]$/.test(str)) {
+      return false
+    }
+    // 'un parco pubblico', 'una piazza pubblica', 'un caffè dolce'
+    if (str.endsWith('a')) {
+      return n.endsWith('a') || n.endsWith('e') || noun.tags.has('FemaleNoun')
+    }
+    if (str.endsWith('o')) {
+      return !noun.tags.has('FemaleNoun') || n.endsWith('o')
+    }
+    return true
+  };
+
+  const tagNounPhrases = function (doc) {
+    const world = doc.world;
+    const setTag = world.methods.one.setTag;
+    const retag = function (term, tags, reason) {
+      term.tags.clear();
+      setTag([term], tags, world, false, reason);
+    };
+    const toAdjective = function (terms, i, reason) {
+      retag(terms[i], 'Adjective', reason);
+      adjGender(terms, i, world);
+      adjNumber(terms, i, world);
+    };
+    const toNoun = function (terms, i, reason) {
+      retag(terms[i], 'Noun', reason);
+      nounGender(terms, i, world);
+      nounNumber(terms, i, world);
+    };
+
+    doc.docs.forEach((terms) => {
+      // what the last 'di' + article was, in this sentence - for 'delle fragole e [delle] pesche'
+      let lastDi = null;
+      terms.forEach((term, i) => {
+        const str = word$1(term);
+        const tags = term.tags;
+        const prev = terms[i - 1] && !hasPunct(terms[i - 1]) ? terms[i - 1] : null;
+        const next = terms[i + 1] && !hasPunct(term) ? terms[i + 1] : null;
+        const isSplit = term.implicit !== undefined;
+
+        // 1. 'i capelli [ricci]' - a surname is not written in lowercase
+        if ((tags.has('LastName') || tags.has('FirstName')) && i > 0 && isLowerCase(term.text) && adjForms.has(str) && !isSplit) {
+          if (prev && (prev.tags.has('Noun') || prev.tags.has('Verb') || prev.tags.has('Adverb'))) {
+            toAdjective(terms, i, 'lowercase-adjective');
+            return
+          }
+        }
+        // 1. 'un parco [pubblico]', 'delle fragole [dolci]' - a noun, after a noun that it agrees with
+        if (isCommonNoun(term) && !tags.has('ProperNoun') && !isSplit && (adjForms.has(str) || nounAdjectives.has(str))) {
+          if (prev && isCommonNoun(prev) && !prev.tags.has('ProperNoun') && agrees(prev, str)) {
+            // 'il medico [chirurgo] opera' is left alone - but there is no such pair in our list of adjectives
+            toAdjective(terms, i, 'noun-adjective');
+            return
+          }
+          // 'lo beve [dolce]', 'lo prende [amaro]' - with no article, at the end
+          if (prev && isFinite$1(prev) && !next && bare.has(str)) {
+            const before = terms[i - 2];
+            if (before && before.tags.has('Pronoun')) {
+              toAdjective(terms, i, 'verb-bare-adjective');
+              return
+            }
+          }
+        }
+
+        // 2. 'un esercizio di [matematica]', 'studia [chimica]' - the name of a subject
+        if (tags.has('Adjective') && /ica$/.test(str) && prev && !isSplit) {
+          const isHead = next && (isCommonNoun(next) || next.tags.has('Adjective'));
+          const afterPrep = prev.tags.has('Preposition') && subjectPreps.has(word$1(prev));
+          const afterVerb = prev.tags.has('Verb') && studyVerb.test(prev.normal);
+          if (!isHead && (afterPrep || afterVerb)) {
+            toNoun(terms, i, 'subject-noun');
+            return
+          }
+        }
+
+        // 3. 'di' + article - 'of the', or 'some'
+        if ((diPlural.has(str) || diSingular.has(str)) && !isSplit && (tags.has('Determiner') || tags.has('Preposition')) && next) {
+          const isPlural = diPlural.has(str);
+          // look back, over the adverbs - 'compro sempre delle mele'
+          let n = i - 1;
+          while (n >= 0 && !hasPunct(terms[n]) && (word$1(terms[n]) === 'non' || (terms[n].tags.has('Adverb') && !diAdverb.has(word$1(terms[n]))))) {
+            n -= 1;
+          }
+          const before = n >= 0 && !hasPunct(terms[n]) ? terms[n] : null;
+          let choice = null;
+          if (!before) {
+            // '[Dei] ragazzi giocano in cortile'
+            choice = isPlural ? 'Determiner' : null;
+          } else {
+            const b = word$1(before);
+            const t = before.tags;
+            if (diAdverb.has(b)) {
+              choice = 'Preposition';
+            } else if (t.has('Conjunction') && joins.has(b)) {
+              // 'delle fragole e [delle] pesche', 'il libro di Marco e [della] sorella'
+              choice = lastDi || (isPlural ? 'Determiner' : null);
+            } else if (t.has('Conjunction') || t.has('QuestionWord')) {
+              choice = isPlural ? 'Determiner' : null;
+            } else if (t.has('Verb')) {
+              if (essere.has(b)) {
+                // 'ci sono [delle] mele', 'sono [dei] bravi ragazzi' - but 'sono [dei] miei genitori', 'è [del] nonno'
+                choice = isPlural && !next.tags.has('Possessive') ? 'Determiner' : 'Preposition';
+              } else {
+                choice = diVerb.test(b) ? 'Preposition' : 'Determiner';
+              }
+            } else if (t.has('Preposition')) {
+              // 'con [degli] amici'
+              choice = 'Determiner';
+            } else if (t.has('Noun') || t.has('Adjective') || t.has('Value') || partOf.has(b)) {
+              // 'il letto [dei] miei genitori', 'la stazione [degli] autobus', 'uno [dei] ragazzi'
+              choice = 'Preposition';
+            }
+          }
+          if (choice) {
+            lastDi = choice;
+            if (!tags.has(choice)) {
+              retag(term, choice, choice === 'Preposition' ? 'di-article-of' : 'di-article-some');
+            }
+          }
+          return
+        }
+
+        // 4. '[molto] denaro', '[troppo] zucchero' - but 'molto bene', 'è molto caro'
+        if (quantifiers.has(str) && tags.has('Adverb') && next && isCommonNoun(next) && !next.tags.has('PluralNoun') && !next.tags.has('ProperNoun')) {
+          const noun = next.normal;
+          const isMale = !next.tags.has('FemaleNoun') || noun.endsWith('o');
+          const afterBe = prev && essere.has(word$1(prev));
+          if (isMale && !afterBe && !/a$/.test(noun)) {
+            retag(term, 'Determiner', 'quantifier-noun');
+            return
+          }
+        }
+
+        // 5. '[quello] fresco', '[questo] è mio', 'di [quelli] che ho letto'
+        if (demonstratives.has(str) && tags.has('Determiner') && !isSplit) {
+          let alone = !next || next.tags.has('Verb') || next.tags.has('Preposition') || next.tags.has('Conjunction') || next.tags.has('Adverb') || next.tags.has('Negative');
+          alone = alone || (next && next.tags.has('Pronoun') && !next.tags.has('Possessive'));
+          if (!alone && next.tags.has('Adjective')) {
+            // 'quello rosso' - but 'questa bella casa'
+            const after = hasPunct(next) ? null : terms[i + 2];
+            alone = !after || !(after.tags.has('Noun') || after.tags.has('Adjective'));
+          }
+          if (alone) {
+            retag(term, ['Noun', 'Pronoun'], 'demonstrative-pronoun');
+            return
+          }
+        }
+        // 5. 'ascolta [tutti] con pazienza', 'lo sanno [tutti]' - but 'tutti i giorni', 'sono tutti felici'
+        if (everyone.has(str) && tags.has('Determiner')) {
+          if (!next || next.tags.has('Preposition') || next.tags.has('Verb') || next.tags.has('Adverb') || next.tags.has('Conjunction') || next.tags.has('Negative')) {
+            retag(term, ['Noun', 'Pronoun'], 'tutti-pronoun');
+            return
+          }
+        }
+        // 5. 'non ho mangiato [niente]', '[niente] è cambiato' - but 'niente zucchero'
+        if (nothing.has(str) && tags.has('Negative')) {
+          if (!next || !isCommonNoun(next)) {
+            retag(term, ['Noun', 'Pronoun'], 'niente-pronoun');
+            return
+          }
+        }
+        // 6. "un'[altra] città", "l'[altro] giorno" - and 5. 'gli [altri]'
+        if (others.has(str) && tags.has('Determiner') && prev) {
+          const p = word$1(prev);
+          if (beforeOther.has(p) || prev.tags.has('Possessive') || prev.tags.has('Value')) {
+            const after = next && !hasPunct(next) ? terms[i + 2] : null;
+            const hasNoun = next && (isCommonNoun(next) || (next.tags.has('Adjective') && after && isCommonNoun(after)));
+            if (hasNoun) {
+              toAdjective(terms, i, 'article-altro');
+            } else if (!next || !next.tags.has('Adjective')) {
+              retag(term, ['Noun', 'Pronoun'], 'altro-pronoun');
+            }
+            return
+          }
+        }
+
+        // 7. 'ho dormito [male]', 'sta molto [male]' - but 'il male', 'fare del male'
+        if (str === 'male' && (tags.has('Noun') || tags.has('Verb')) && prev && !prev.tags.has('Determiner') && !prev.tags.has('Preposition')) {
+          const before = prev.tags.has('Adverb') && terms[i - 2] && !hasPunct(terms[i - 2]) ? terms[i - 2] : prev;
+          if (before.tags.has('Verb') && (!next || !next.tags.has('Preposition') || word$1(next) !== 'di')) {
+            retag(term, 'Adverb', 'verb-male');
+          }
+        }
+      });
+    });
+  };
+
+  // 'che' is a conjunction in the lexicon - 'penso [che] sia vero'
+  // but after a noun, and before a clause, it is a relative pronoun - 'la torta [che] hai preparato'
+
+  // nouns that take a clause of their own - 'il fatto che', 'ho paura che', 'in modo che'
+  const clauseNouns = new Set(
+    ('fatto modo maniera caso condizione patto punto momento paura impressione bisogno speranza sensazione dubbio certezza ' +
+      'timore voglia convinzione segno ipotesi idea notizia conferma prova rischio possibilità probabilità promessa').split(' ')
+  );
+  // 'ho detto a Maria che', 'ha spiegato agli studenti che' - the clause is what was said
+  const sayVerb =
+    /^(dic|diss|dett|dir[eòà]|pens|cred|sper|sembr|pare$|parev|raccont|spieg|promett|promis|rispond|rispos|annunci|ricord|giur|scriv|scriss|scritt|so$|sai$|sa$|sapp|sanno|sapev|saput|ripet|comunic|avvis|avvert|conferm|dimostr|mostr|insegn|grid|url)/;
+  const toWords = new Set(['a', 'ad', 'al', 'allo', 'alla', 'all', 'ai', 'agli', 'alle']);
+  // 'più libri che quaderni', 'meglio tardi che mai' - a comparison
+  const comparing = new Set(['più', 'meno', 'meglio', 'peggio', 'piuttosto', 'tanto', 'altro', 'maggiore', 'minore']);
+  // words that stand for a noun, before 'che' - 'quello che', 'ciò che', 'tutto quello che'
+  const standIns = new Set(['quello', 'quella', 'quelli', 'quelle', 'ciò', 'questo', 'questa', 'questi', 'queste', 'colui', 'colei', 'coloro', 'lui', 'lei', 'loro', 'noi', 'voi', 'io', 'tu', 'uno', 'una', 'qualcuno', 'qualcosa', 'nessuno', 'tutti', 'tutte']);
+  const clitics$1 = new Set(['mi', 'ti', 'si', 'ci', 'vi', 'lo', 'la', 'li', 'le', 'gli', 'ne', 'me', 'te', 'ce', 've', 'glielo', 'gliela', 'non']);
+
+  const word = (term) => (term.text === '' && term.implicit ? term.implicit : term.implicit || term.normal);
+  // a comma may sit before a relative clause - 'la casa, che è grande, ..'
+  const isBreak = (term) => /[;:.!?]/.test(term.post || '');
+
+  // the noun that 'che' may refer to - or null
+  const findHead = function (terms, i) {
+    const prev = terms[i - 1];
+    if (!prev || isBreak(prev)) {
+      return null
+    }
+    const str = word(prev);
+    if (standIns.has(str)) {
+      return prev
+    }
+    const tags = prev.tags;
+    const isNoun = tags.has('Noun') && !tags.has('Verb') && !tags.has('Date') && !(tags.has('Pronoun') && !tags.has('Possessive'));
+    if (isNoun) {
+      return prev
+    }
+    // 'un romanzo giallo che', 'la torta di mele che', 'un materasso nuovo che'
+    if (tags.has('Adjective') || tags.has('Value')) {
+      const before = terms[i - 2];
+      if (before && !isBreak(before) && before.tags.has('Noun') && !before.tags.has('Pronoun')) {
+        return before
+      }
+      const first = terms[i - 3];
+      if (before && first && !isBreak(before) && !isBreak(first) && before.tags.has('Adjective') && first.tags.has('Noun')) {
+        return first
+      }
+    }
+    return null
+  };
+
+  // does a clause begin after this 'che'? - 'che [hai] preparato', 'che [mi] piace', 'che [mia madre] cucina'
+  const hasClause = function (terms, i) {
+    let n = i + 1;
+    while (terms[n] && clitics$1.has(word(terms[n]))) {
+      n += 1;
+    }
+    const next = terms[n];
+    if (!next) {
+      return false
+    }
+    if (n > i + 1 || next.tags.has('Verb') || next.tags.has('Adverb')) {
+      return true
+    }
+    // a subject, and its verb further along
+    return terms.slice(n + 1).some((t) => t.tags.has('Verb') && !t.tags.has('Infinitive') && !t.tags.has('Gerund'))
+  };
+
+  const tagRelatives = function (doc) {
+    const world = doc.world;
+    const setTag = world.methods.one.setTag;
+    doc.docs.forEach((terms) => {
+      terms.forEach((term, i) => {
+        if (word(term) !== 'che' || !term.tags.has('Conjunction') || i === 0) {
+          return
+        }
+        const head = findHead(terms, i);
+        if (!head || !hasClause(terms, i)) {
+          return
+        }
+        // 'il fatto che', 'ho paura che'
+        if (clauseNouns.has(word(head)) && head === terms[i - 1]) {
+          return
+        }
+        const start = terms.indexOf(head);
+        // the clause that we are in, up to the noun
+        let from = start;
+        while (from > 0 && !/[,;:.!?]/.test(terms[from - 1].post || '') && word(terms[from - 1]) !== 'che') {
+          from -= 1;
+        }
+        const before = terms.slice(from, start);
+        // 'ha più libri che quaderni', 'è più alto che largo'
+        const next = terms[i + 1];
+        if (before.some((t) => comparing.has(word(t))) && !(next.tags.has('Verb') || clitics$1.has(word(next)))) {
+          return
+        }
+        // 'ho detto a Maria che vengo' - the one who was told, and what they were told
+        const to = terms[start - 1];
+        const told = to && toWords.has(word(to)) && to.tags.has('Preposition');
+        if (told && before.some((t) => t.tags.has('Verb') && sayVerb.test(t.normal))) {
+          return
+        }
+        term.tags.clear();
+        setTag([term], ['Noun', 'Pronoun'], world, false, 'relative-che');
+      });
+    });
+  };
+
+  // these are run in order - each list is one sweep of the document, and a function is one step.
+  // all the rules in a list look at the same tags, so a rule that needs the result of another one goes in a later list.
+  // a rule may also have a 'filter', to look at its match before it is tagged
 
   // articles that are never object-pronouns (l' splits to 'l')
   const articles = '(il|i|un|uno|una|l)';
@@ -17770,112 +19434,241 @@ designate
     '(#FirstPerson|#SecondPerson|#FirstPersonPlural|#SecondPersonPlural|#ThirdPersonPlural|#ImperfectVerb|#FutureTense|#ConditionalVerb)';
 
   // the noun of "l'amica" has no text of its own
-  const notElided = (m) => m.docs[0][0].text !== '';
+  const notElided = (terms, start) => terms[start].text !== '';
+  // an '-e' plural - 'due mele'
+  const endsInE = (terms, start) => /[^i]e$/.test(terms[start].normal);
+  // 'le offro un caffè' - is this word the only verb of its clause?
+  const isCliticVerb = function (terms, start) {
+    const term = terms[start];
+    const art = terms[start - 1];
+    const before = terms[start - 2];
+    if (/[,;:.!?]/.test(term.post || '') || /[,;:.!?]/.test(art.post || '')) {
+      return false
+    }
+    // 'dopo la corsa', 'tutte le volte'
+    if (before && !/[,;:.!?]/.test(before.post || '') && before.tags.has('Preposition')) {
+      return false
+    }
+    // 'La maestra ci legge' - a clitic goes before its verb, so that verb is still to come
+    const next = terms[start + 1];
+    if (next && /^(mi|ti|ci|vi)$/.test(next.normal) && terms[start + 2]) {
+      return false
+    }
+    // 'La commessa mi ha mostrato' - the verb is further along
+    for (let i = start + 1; i < terms.length; i += 1) {
+      const t = terms[i];
+      if (t.tags.has('Verb') && !t.tags.has('Infinitive') && !t.tags.has('Gerund') && !t.tags.has('PastParticiple')) {
+        return false
+      }
+      if (/[,;:.!?]/.test(t.post || '') || t.tags.has('Conjunction')) {
+        break
+      }
+    }
+    return true
+  };
+  // either of these lists
+  const either = (a, b) => `(${a.slice(1, -1)}|${b.slice(1, -1)})`;
 
-  const postTagger$1 = function (doc) {
-    // a word after an article is a noun - 'la pizza', 'il potere'
-    doc.match(`${articles} [#Verb]`, 0).ifNo(coreVerbs).tag('Noun', 'art-noun');
-    doc.match(`${prepArticles} [#Verb]`, 0).ifNo(coreVerbs).tag('Noun', 'prep-art-noun');
-    doc.match(`${otherDets} [#Verb]`, 0).ifNo(coreVerbs).tag('Noun', 'det-noun');
-    // ..but 'lo vedo', 'la mangiavo' - only a third-person form looks like a noun ('la porta', 'la legge')
-    doc.match(`${articleClitics} [#Verb]`, 0).ifNo(coreVerbs).ifNo(finiteVerb).tag('Noun', 'art-clitic-noun');
-    // ..unless an object follows - 'le offro un caffè', 'lo vede la sera'
-    doc.match(`${articleClitics} [#Noun] (un|uno|una|il|lo|la|i|gli|le|mi|ti|ci|vi)`, 0).tag('PresentTense', 'clitic-verb');
-    // 'lo vedo' - the clitic before a verb is a pronoun
-    doc.match(`[${articleClitics}] #Verb`, 0).tag('Pronoun', 'clitic-pron');
+  // the rules for one word, by the word or tag on either side of it - these are in ../leftRight
+  const leftRight = function (doc) {
+    const { methods, model } = doc.world;
+    // each clause, between the commas
+    const clauses = methods.two.quickSplit(doc.docs);
+    methods.two.leftRight(clauses, model.two.leftRight, doc.world);
+  };
+
+  var pipeline = [
+    // 'Dove abiti?', 'Che fai?' - but 'la città dove vivo'
+    tagQuestionWords,
+    [
+      // a word after an article is a noun - 'la pizza', 'il potere'
+      { match: `${articles} [#Verb]`, group: 0, notIf: `${coreVerbs}$`, tag: 'Noun', reason: 'art-noun' },
+      { match: `${prepArticles} [#Verb]`, group: 0, notIf: `${coreVerbs}$`, tag: 'Noun', reason: 'prep-art-noun' },
+      { match: `${otherDets} [#Verb]`, group: 0, notIf: `${coreVerbs}$`, tag: 'Noun', reason: 'det-noun' },
+      // ..but 'lo vedo', 'la mangiavo' - only a third-person form looks like a noun ('la porta', 'la legge')
+      { match: `${articleClitics} [#Verb]`, group: 0, notIf: `${either(coreVerbs, finiteVerb)}$`, tag: 'Noun', reason: 'art-clitic-noun' },
+    ],
+    [
+      // ..unless an object follows - 'le offro un caffè', 'lo vede la sera'
+      // ..but not 'La maestra ci legge una favola', 'dopo la corsa, le mie gambe' - with a verb further along, a comma, or a preposition before it
+      { match: `${articleClitics} [#Noun] (un|uno|una|il|lo|la|i|gli|le|mi|ti|ci|vi)`, group: 0, filter: isCliticVerb, tag: 'PresentTense', reason: 'clitic-verb' },
+    ],
+    [
+      // 'lo vedo' - the clitic before a verb is a pronoun
+      { match: `[${articleClitics}] #Verb`, group: 0, tag: 'Pronoun', reason: 'clitic-pron' },
+    ],
+    // 'il tuo aiuto', 'in fretta', 'prende appunti' - nouns that the lexicon gives to a verb
+    tagNounHomographs,
     // ..and choose again, by the noun, its agreement with the article, and the words around it - 'le stazioni', 'gli parla'
-    tagArticles(doc);
-    // words that are something else, without an article - "l'ora", 'la specie', 'i guai', 'gli dei'
-    doc.match(`(l|lo|la|un|una|che|ogni|qualche|questa|quella|stessa|mezzo|mezza|${prepArticles}) [ora]`, 0).tag(['Noun', 'FemaleNoun', 'Singular'], 'art-ora');
-    doc.match(`(#Determiner|${prepArticles}) [specie]`, 0).tag(['Noun', 'FemaleNoun'], 'art-specie');
-    doc.match('(#Determiner|#Preposition|#Possessive|#Adjective|#Value) [guai]', 0).tag(['Noun', 'MaleNoun', 'PluralNoun'], 'art-guai');
-    doc.match('(gli|degli|agli|dagli|negli|sugli|quegli) [dei]', 0).tag(['Noun', 'MaleNoun', 'PluralNoun'], 'gli-dei');
+    tagArticles,
+    [
+      // 'verso' is 'toward' in the lexicon - but 'il verso', and 'non verso il vino'
+      { match: '(il|un|i|del|al|nel|sul|dal|ogni|questo|quel|qualche|#Possessive) [verso]', group: 0, tag: ['Noun', 'MaleNoun', 'Singular'], reason: 'il-verso' },
+      { match: '(io|non|mi|ti|ci|vi|gli|lo|li|ne) [verso]', group: 0, tag: ['Verb', 'PresentTense', 'FirstPerson'], reason: 'io-verso' },
+      // 'tutto il giorno', 'tutto questo' - it is a determiner before another one
+      { match: '[tutto] (il|lo|l|un|uno|questo|quel|quello|ciò|#Possessive)', group: 0, tag: 'Determiner', reason: 'tutto-il' },
+      // 'il vicino bussa', 'il vicino di casa' - but 'nel vicino paese'
+      { match: '(il|un|del|al|dal|nel|sul|col|questo|quel|ogni|qualche|#Possessive) [vicino] !#Noun', group: 0, tag: ['Noun', 'MaleNoun', 'Singular'], reason: 'il-vicino' },
+      { match: '(il|un|del|al|dal|nel|sul|col|questo|quel|ogni|qualche|#Possessive) [vicino]$', group: 0, tag: ['Noun', 'MaleNoun', 'Singular'], reason: 'il-vicino' },
+      // ('la via è stretta' and 'gli dei' are done in ../leftRight/by-word.js)
+      // words that are something else, without an article - "l'ora", 'la specie', 'i guai'
+      { match: `(l|lo|la|un|una|che|ogni|qualche|questa|quella|stessa|mezzo|mezza|${prepArticles}) [ora]`, group: 0, tag: ['Noun', 'FemaleNoun', 'Singular'], reason: 'art-ora' },
+      { match: `(#Determiner|${prepArticles}) [specie]`, group: 0, tag: ['Noun', 'FemaleNoun'], reason: 'art-specie' },
+      // 'è ora di andare', 'era ora che arrivasse' - it is time
+      { match: '(è|era|sarà|sarebbe|sembra) [ora] (di|che)', group: 0, tag: ['Noun', 'FemaleNoun', 'Singular'], reason: 'è-ora-di' },
+    ],
+    [
+      { match: '(#Determiner|#Preposition|#Possessive|#Adjective|#Value) [guai]', group: 0, tag: ['Noun', 'MaleNoun', 'PluralNoun'], reason: 'art-guai' },
+    ],
+    // 'la prima volta', 'prima mangia, poi dorme', 'parla piano'
+    tagContext,
     // 'i medici', 'un italiano' - an adjective after a determiner, with no noun after it, is the noun
-    tagNounAdjectives(doc);
-    // gender from indefinite article
-    doc.match('una [#Noun]', 0).tag('FemaleNoun', 'una-noun');
-    doc.match('(un|uno) [#Noun]', 0).tag('MaleNoun', 'un-noun');
-
-    //  un libro di cucina
-    doc.match('(un|uno) #Noun di [#Verb]', 0).tag('Noun', 'un-x-di-vb');
-
-    // noun-verb homographs before an article are verbs - 'legge un libro'
-    doc.match(`#Noun [(legge|porta|guida|nota|regola|forma|causa)] ${articles}`, 0).tag('PresentTense', 'noun-vb-art');
-
-    // phrasal verbs ('su' excluded - it is usually a preposition)
-    doc
-      .match(
-        '#Verb (alzata|avanti|dietro|fuori|sotto|giu|giù|indietro|dentro|addosso)'
-      )
-      .tag('#PhrasalVerb #Particle', 'phrasal');
-
-    // noun gender aggrement - but the l' of "l'amica" says nothing
-    doc.match('(il|lo|i|gli) [#Noun]', 0).filter(notElided).tag('MaleNoun', 'm-noun');
-    doc.match('(la|le|una) [#Noun]', 0).tag('FemaleNoun', 'f-noun');
-
-    // 'vi arrabbiate' - a word right after a reflexive clitic is its verb
-    doc.match('(mi|ti|si|ci|vi) [#Adjective]', 0).tag('PresentTense', 'clitic-verb-guess');
-    // 'voi finite il lavoro' - subject pronoun + misread adjective
-    doc.match('(io|tu|noi|voi) [#Adjective]', 0).ifNo('(stesso|stessa|stessi|stesse|due|tre)').tag('PresentTense', 'pron-verb-guess');
-    // Come ti chiami? - the clitic pronoun gets the Reflexive tag
-    doc.match('[(mi|ti|si|ci|vi)] #Verb', 0).tag('Reflexive', 'si-verb');
-    // non lavoro
-    doc.match('non [#Noun]', 0).ifNo(objectPronouns).tag('Verb', 'non-verb');
-    // non lo so - but not the object-pronoun before it
-    doc.match(`non [${objectPronouns}] #Verb`, 0).tag('Pronoun', 'non-clitic-verb');
-    // i ginocchi
-    doc.match('(i|gli|le) [#Noun]', 0).tag('PluralNoun', 'i-plural');
-    // lo studente, una lezione
-    doc.match('(il|lo|la|l|un|uno|una|ogni|qualche) [#Noun]', 0).ifNo('#Pronoun').tag('Singular', 'il-singular');
-    // an '-e' plural is feminine - 'due mele'
-    doc.match('#PluralNoun').filter((m) => /[^i]e$/.test(m.docs[0][0].normal)).tag('FemaleNoun', 'e-plural');
-    // 27° - '27th'
-    doc.match('[#Value] °', 0).tag('Ordinal', 'number-ordinal');
-
-    // 'uno' and 'sei' are also number-words
-    // standalone - 'uno'
-    doc.match('^[(uno|sei)]$', 0).tag(['TextValue', 'Cardinal'], 'lone-number');
-    // 'alle sei', 'le sei di sera', 'da sei anni' - six, after a preposition or an article
-    doc.match('(#Preposition|le|ore) [sei]', 0).tag(['TextValue', 'Cardinal'], 'prep-sei');
-    // 'Dai una mano' - 'dai' is a preposition with its article, so no article can follow it
-    doc.match('[dai] (un|una|uno|il|lo|la|le|gli|i|tutto|sempre|molto|troppo|retta|fastidio)', 0).tag(['Verb', 'PresentTense', 'SecondPerson'], 'dai-verb');
-    doc.match('(tu|non|mi|ti|ci|gli|lo|la|li|ne|me|te|ce) [dai]', 0).tag(['Verb', 'PresentTense', 'SecondPerson'], 'tu-dai');
-    // 'sei anni' - six years
-    doc.match('[sei] #PluralNoun', 0).tag(['TextValue', 'Cardinal'], 'sei-plural');
-    // 'a uno è..' - one (person)
-    doc.match('[(uno|sei)] (è|sono|era|erano|fu|furono|sarà|saranno)', 0).tag(['TextValue', 'Cardinal'], 'num-copula');
-
-    // auxiliary verbs
-    // sono andato - essere + participle
-    doc.match(`[${essereForms}] #Verb`, 0).tag('Auxiliary', 'essere-aux');
-    // 'ha scritto' - a word after avere is its participle, not an adjective
-    doc.match(`${avereForms} [#Adjective]`, 0).ifNo('(caldo|freddo)').tag('PastParticiple', 'avere-pp');
-    // 'è stata fondata', 'venne sconfitto' - passive participles
-    doc.match('(fu|furono|venne|vennero|viene|vengono|è|era|erano|sarà|essere|stato|stata|stati|state) [/(at|ut|it)[oaie]$/]', 0).tag('PastParticiple', 'passive-pp');
-    // ho mangiato - avere + participle
-    doc.match(`[${avereForms}] #PastParticiple`, 0).tag('Auxiliary', 'avere-aux');
-    // sto mangiando - stare + gerund
-    doc.match(`[${stareForms}] #Gerund`, 0).tag('Auxiliary', 'stare-aux')
-    // posso camminare - modal + infinitive
-    // (root-tokens can't be or'd together in one match)
-    ;['volere', 'potere', 'dovere', 'sapere'].forEach((modal) => {
-      doc.match(`[{${modal}}] (#Infinitive|#Reflexive)`, 0).tag('Auxiliary', 'modal-aux');
-    });
-
+    tagNounAdjectives,
+    // gender from indefinite article, and the other one-word rules
+    leftRight,
+    [
+      //  un libro di cucina
+      { match: '(un|uno) #Noun di [#Verb]', group: 0, tag: 'Noun', reason: 'un-x-di-vb' },
+      // noun-verb homographs before an article are verbs - 'legge un libro'
+      { match: `#Noun [(legge|porta|guida|nota|regola|forma|causa)] ${articles}`, group: 0, tag: 'PresentTense', reason: 'noun-vb-art' },
+      // noun gender aggrement - but the l' of "l'amica" says nothing
+      { match: '(il|lo|i|gli) [#Noun]', group: 0, filter: notElided, tag: 'MaleNoun', reason: 'm-noun' },
+      { match: '(la|le|una) [#Noun]', group: 0, tag: 'FemaleNoun', reason: 'f-noun' },
+      // i ginocchi
+      { match: '(i|gli|le) [#Noun]', group: 0, tag: 'PluralNoun', reason: 'i-plural' },
+      // lo studente, una lezione
+      { match: '(il|lo|la|l|un|uno|una|ogni|qualche) [#Noun]', group: 0, notIf: '#Pronoun$', tag: 'Singular', reason: 'il-singular' },
+      // 27° - '27th'
+      { match: '[#Value] °', group: 0, tag: 'Ordinal', reason: 'number-ordinal' },
+      // 'uno' and 'sei' are also number-words
+      // standalone - 'uno'
+      { match: '^[(uno|sei)]$', group: 0, tag: ['TextValue', 'Cardinal'], reason: 'lone-number' },
+    ],
+    [
+      // phrasal verbs ('su' excluded - it is usually a preposition)
+      // ..but not 'brilla sotto la luce' - there, it is a preposition
+      { match: '#Verb (alzata|avanti|dietro|fuori|sotto|giu|giù|indietro|dentro|addosso)', notIf: '#Preposition', tag: '#PhrasalVerb #Particle', reason: 'phrasal' },
+    ],
+    [
+      // 'vi arrabbiate' - a word right after a reflexive clitic is its verb
+      { match: '(mi|ti|si|ci|vi) [#Adjective]', group: 0, tag: 'PresentTense', reason: 'clitic-verb-guess' },
+      // 'voi finite il lavoro' - subject pronoun + misread adjective
+      { match: '(io|tu|noi|voi) [#Adjective]', group: 0, notIf: '(stesso|stessa|stessi|stesse|due|tre)$', tag: 'PresentTense', reason: 'pron-verb-guess' },
+      // non lavoro
+      { match: 'non [#Noun]', group: 0, notIf: `${objectPronouns}$`, tag: 'Verb', reason: 'non-verb' },
+    ],
+    [
+      // Come ti chiami? - the clitic pronoun gets the Reflexive tag
+      { match: '[(mi|ti|si|ci|vi)] #Verb', group: 0, tag: 'Reflexive', reason: 'si-verb' },
+      // non lo so - but not the object-pronoun before it
+      { match: `non [${objectPronouns}] #Verb`, group: 0, tag: 'Pronoun', reason: 'non-clitic-verb' },
+      // an '-e' plural is feminine - 'due mele'
+      { match: '#PluralNoun', filter: endsInE, tag: 'FemaleNoun', reason: 'e-plural' },
+    ],
+    [
+      // 'alle sei', 'le sei di sera', 'da sei anni' - six, after a preposition or an article
+      { match: '(#Preposition|le|ore) [sei]', group: 0, tag: ['TextValue', 'Cardinal'], reason: 'prep-sei' },
+      // 'Dai una mano' - 'dai' is a preposition with its article, so no article can follow it
+      { match: '[dai] (un|una|uno|il|lo|la|le|gli|i|tutto|sempre|molto|troppo|retta|fastidio)', group: 0, tag: ['Verb', 'PresentTense', 'SecondPerson'], reason: 'dai-verb' },
+      // 'sei anni' - six years
+      { match: '[sei] #PluralNoun', group: 0, tag: ['TextValue', 'Cardinal'], reason: 'sei-plural' },
+      // 'a uno è..' - one (person)
+      { match: '[(uno|sei)] (è|sono|era|erano|fu|furono|sarà|saranno)', group: 0, tag: ['TextValue', 'Cardinal'], reason: 'num-copula' },
+    ],
+    [
+      { match: '(tu|non|mi|ti|ci|gli|lo|la|li|ne|me|te|ce) [dai]', group: 0, tag: ['Verb', 'PresentTense', 'SecondPerson'], reason: 'tu-dai' },
+    ],
+    // 'sono contento', 'è molto dolce' - the word after 'to be' is no second verb
+    tagPredicateAdjectives,
+    [
+      // auxiliary verbs
+      // sono andato - essere + participle
+      { match: `[${essereForms}] #Verb`, group: 0, tag: 'Auxiliary', reason: 'essere-aux' },
+      // 'ha scritto' - a word after avere is its participle, not an adjective
+      { match: `${avereForms} [#Adjective]`, group: 0, notIf: '(caldo|freddo)$', tag: 'PastParticiple', reason: 'avere-pp' },
+    ],
+    [
+      // 'è stata fondata', 'venne sconfitto' - passive participles
+      { match: '(fu|furono|venne|vennero|viene|vengono|è|era|erano|sarà|essere|stato|stata|stati|state) [/(at|ut|it)[oaie]$/]', group: 0, tag: 'PastParticiple', reason: 'passive-pp' },
+    ],
+    [
+      // ho mangiato - avere + participle
+      { match: `[${avereForms}] #PastParticiple`, group: 0, tag: 'Auxiliary', reason: 'avere-aux' },
+      // sto mangiando - stare + gerund
+      { match: `[${stareForms}] #Gerund`, group: 0, tag: 'Auxiliary', reason: 'stare-aux' },
+    ],
+    [
+      // posso camminare - modal + infinitive
+      // (root-tokens can't be or'd together in one match)
+      { match: '[{volere}] (#Infinitive|#Reflexive)', group: 0, tag: 'Auxiliary', reason: 'modal-aux' },
+    ],
+    [
+      { match: '[{potere}] (#Infinitive|#Reflexive)', group: 0, tag: 'Auxiliary', reason: 'modal-aux' },
+    ],
+    [
+      { match: '[{dovere}] (#Infinitive|#Reflexive)', group: 0, tag: 'Auxiliary', reason: 'modal-aux' },
+    ],
+    [
+      { match: '[{sapere}] (#Infinitive|#Reflexive)', group: 0, tag: 'Auxiliary', reason: 'modal-aux' },
+    ],
     // 'ho sempre mangiato', 'è già partita' - a participle, further along
-    tagCompounds(doc);
-
-    // 'fallo subito!' - do it, not 'the foul'
-    doc.match('^[fallo] (#Adverb|tu|voi|pure)', 0).tag('Imperative', 'fallo-imperative');
-
+    tagCompounds,
+    // 'la cucina è pulita' - a participle after 'to be' is an adjective, when it is no compound tense
+    tagParticipleAdjectives,
+    // 'una macchina usata' - and right after a noun
+    tagAttributives,
+    [
+      // 'ti prego', 'la prego' - the verb, not the courtesy
+      { match: '(ti|vi|la|lo|le|li|io|non) [prego]', group: 0, tag: ['Verb', 'PresentTense', 'FirstPerson'], reason: 'ti-prego' },
+      // 'la scusa', 'una scusa' - an excuse
+      { match: '(#Determiner|#Possessive|#Adjective) [scusa]', group: 0, tag: ['Noun', 'FemaleNoun', 'Singular'], reason: 'la-scusa' },
+      // 'fallo subito!' - do it, not 'the foul'
+      { match: '^[fallo] (#Adverb|tu|voi|pure)', group: 0, tag: 'Imperative', reason: 'fallo-imperative' },
+    ],
     // 'fermati!', 'dagli il libro', 'Mangia la pasta!'
-    tagImperatives(doc);
-
+    tagImperatives,
     // 'mia madre [cucina] la cena', '[Porto] il libro'
-    homographVerbs(doc);
+    homographVerbs,
+    // 'il [contadino] nutre le galline' - an adjective before that verb is the noun
+    tagNounAdjectives,
+    // 'un parco [pubblico]', 'il letto [dei] miei genitori', '[molto] denaro', 'ascolta [tutti]'
+    tagNounPhrases,
+    // 'la torta [che] hai preparato' - a relative pronoun
+    tagRelatives,
+    [
+      // Che bello!
+      { match: '^che #Adjective$', tag: 'Expression', reason: 'che-bello' },
+    ],
+  ];
 
-    // Che bello!
-    doc.match('^che #Adjective$').tag('Expression', 'che-bello');
+  let steps = null;
+
+  // turn each list of rules into a net, only once
+  const compile = function (world) {
+    return pipeline.map(step => (typeof step === 'function' ? step : world.methods.one.buildNet(step, world)))
+  };
+
+  const postTagger$1 = function (view) {
+    const { world, docs } = view;
+    const { methods } = world;
+    steps = steps || compile(world);
+    steps.forEach(step => {
+      // our hand-written steps
+      if (typeof step === 'function') {
+        step(view);
+        return
+      }
+      // find all the matches of this net
+      let found = methods.one.bulkMatch(docs, step, methods);
+      // a rule can look around its match, before it is tagged
+      found = found.filter(todo => {
+        const [n, start, end] = todo.pointer;
+        return !todo.filter || todo.filter(docs[n], start, end)
+      });
+      methods.one.bulkTagger(found, docs, world);
+    });
+    view.uncache();
+    return view
   };
 
   // the whole tagging process, for re-tagging text after a change
@@ -19557,6 +21350,7 @@ designate
   nlp.plugin(preTagger);
   // tags '1.234,56' and '5,30€' from their raw text
   nlp.plugin(europeanNumbers);
+  nlp.plugin(leftRight$1);
   nlp.plugin(postTagger);
   nlp.plugin(verbs);
   nlp.plugin(numbers);
